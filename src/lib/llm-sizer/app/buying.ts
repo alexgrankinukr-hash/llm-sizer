@@ -17,7 +17,7 @@ import { Q8_REPACK_BITS } from '../engine/constants';
 import { nominalBits } from '../engine/fix';
 import { evaluateCell } from '../engine/index';
 import { formatContext, formatDate, formatGb, formatPrice, formatTokS } from '../engine/format';
-import type { CellResult, Factors, ModelDetail, Quant, Runtime, SpecialBuild } from '../engine/types';
+import type { CellResult, Factors, Machine, ModelDetail, Quant, Runtime, SpecialBuild } from '../engine/types';
 import { isSpecialBuild } from '../engine/memory';
 import { FLAG_TEXT } from './layout';
 import { buildFor, fitColumn, fitSettingsKey } from './machine-fit';
@@ -206,10 +206,10 @@ export function markLabels(group: MachineGroup, row: GroupRow, linked: LinkedInf
   return { label, short: shortOne };
 }
 
-export function priceSourceFor(group: Pick<MachineGroup, 'kind' | 'family' | 'custom'>): string | null {
+export function priceSourceFor(group: Pick<MachineGroup, 'kind' | 'family' | 'custom'> & { rows?: { machine: Pick<Machine, 'price_source'> }[] }): string | null {
   if (group.custom) return null;
   if (group.kind === 'mac') return 'Apple';
-  return group.family.split(' ')[0] || null;
+  return group.rows?.[0]?.machine.price_source ?? (group.family.split(' ')[0] || null);
 }
 
 // ---- builds ------------------------------------------------------------------------------------------------
@@ -441,7 +441,9 @@ function captionFor(atlas: BuildAtlas, build: BuildOption, toggles: { work: stri
   const current = [...new Set(atlas.builds.get(build.key)?.marks.filter((m) => !m.custom && !m.discontinued).map((m) => m.group) ?? [])];
   const others = [...new Set(current.filter((g) => g.kind !== 'mac').map((g) => g.family))];
   const linkedSets = atlas.builds.get(build.key)?.marks.some((m) => m.linked) ?? false;
-  const set = `every current Mac${others.length ? ` and the ${others.join(', ')}` : ''}${atlas.hasOwnMachines ? (linkedSets ? ', your machines and linked pools' : ', your machines') : ''}`;
+  const many = (family: string) => (/laptop$/i.test(family) ? `${family}s` : `the ${family}`); // a family of laptops from several makers reads as a plural
+  const otherText = others.length === 0 ? '' : others.length === 1 ? ` and ${many(others[0])}` : `, ${others.slice(0, -1).map(many).join(', ')} and ${many(others[others.length - 1])}`;
+  const set = `every current Mac${otherText}${atlas.hasOwnMachines ? (linkedSets ? ', your machines and linked pools' : ', your machines') : ''}`;
   const parts = [
     `${atlas.model.name} at ${at} · ${formatContext(atlas.ctx)}`,
     runtimeName(atlas.runtime),

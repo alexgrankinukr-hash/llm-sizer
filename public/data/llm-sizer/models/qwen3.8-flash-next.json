@@ -29,7 +29,7 @@
  ],
  "featured": true,
  "tier": "studio",
- "rank": 14,
+ "rank": 19,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -232,7 +232,7 @@
    "label": "Q2_K",
    "bits": 3.69,
    "size_gb": 83.13,
-   "size_bytes": 83128768640,
+   "size_bytes": 83128768576,
    "quantizer": "ggml-org",
    "file_count": 2,
    "qat": false,
@@ -629,19 +629,6 @@
    "first_seen": "2026-09-02"
   },
   {
-   "repo": "unsloth/Qwen3.8-Flash-Next-FP8",
-   "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-FP8",
-   "format": "safetensors",
-   "label": "FP8",
-   "bits": 8.25,
-   "size_gb": 185.52,
-   "size_bytes": 185523317458,
-   "quantizer": "unsloth",
-   "file_count": 131,
-   "qat": false,
-   "first_seen": "2026-09-02"
-  },
-  {
    "repo": "Qwen/Qwen3.8-Flash-Next-FP8",
    "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8",
    "format": "safetensors",
@@ -650,6 +637,19 @@
    "size_gb": 185.52,
    "size_bytes": 185523317458,
    "quantizer": "official",
+   "file_count": 131,
+   "qat": false,
+   "first_seen": "2026-09-02"
+  },
+  {
+   "repo": "unsloth/Qwen3.8-Flash-Next-FP8",
+   "url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-FP8",
+   "format": "safetensors",
+   "label": "FP8",
+   "bits": 8.25,
+   "size_gb": 185.52,
+   "size_bytes": 185523317458,
+   "quantizer": "unsloth",
    "file_count": 131,
    "qat": false,
    "first_seen": "2026-09-02"
@@ -792,9 +792,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:24:51.887134+00:00",
-  "last_checked": "2026-11-09T11:16:39.493404+00:00",
+  "last_checked": "2026-12-10T13:17:16.253009+00:00",
   "last_changed": "2026-09-02T20:24:51.887134+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "a44541b9bd60564f"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "0bb62927a9cd8cb1"
 }

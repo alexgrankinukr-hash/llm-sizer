@@ -2,7 +2,7 @@
  * Memory math (METHODOLOGY §4 and §5): what a machine can give the model, what the model needs,
  * and the verdict. `kvCacheBytes` mirrors `scripts/llm-sizer/arch.py:kv_cache_bytes` exactly.
  */
-import { BYTES_PER_GB, CLUSTER_POLICY, GIB_IN_GB, GPU_CAP_MAX_HELD_GB, GPU_CAP_TIERS, MEMORY_POLICY, NGRAM_TABLES, PREBUILT_RESERVE_GB, RUNS_HEADROOM, type ClusterPolicy, type MemoryPolicy } from './constants';
+import { BYTES_PER_GB, CLUSTER_POLICY, GIB_IN_GB, GPU_CAP_MAX_HELD_GB, GPU_CAP_TIERS, MEMORY_POLICY, NGRAM_TABLE_FILES, NGRAM_TABLES, PREBUILT_RESERVE_GB, RUNS_HEADROOM, type ClusterPolicy, type MemoryPolicy, type NgramTableFormat } from './constants';
 import { clusterOf, type Cluster } from './cluster';
 import type { Architecture, Availability, Breakdown, KvBits, Machine, MlxContextGroup, Need, Runtime, Settings, SpecialBuild, Quant } from './types';
 
@@ -47,6 +47,17 @@ export function availableMemory(
     const binding: Availability['binding'] = byCap <= byApps ? 'cap' : 'apps';
     const capReserve = Math.max(0, n * ram - available - n * os - apps - link);
     return { availableGb: available, osGb: n * os, appsGb: apps, capReserveGb: capReserve, capPct, binding, machines: n, clusterGb: link };
+  }
+  // Windows machines with one shared memory (RTX Spark): the GPU has a share of its own, set in the NVIDIA app, and the model has to
+  // fit in it. As shipped it is about half the memory; the switch that lifts macOS's limit stands for the highest setting here.
+  const share = machine.gpu_memory_gb?.[String(settings.memoryGb)];
+  if (share) {
+    const shareGb = ramDecimalGb(settings.override === false ? share[0] : share[1]);
+    const byCap = n * shareGb;
+    const byApps = n * (ram - PREBUILT_RESERVE_GB) - apps;
+    const available = Math.max(0, Math.min(byCap, byApps) - link);
+    const capReserve = Math.max(0, n * ram - available - n * PREBUILT_RESERVE_GB - apps - link);
+    return { availableGb: available, osGb: n * PREBUILT_RESERVE_GB, appsGb: apps, capReserveGb: capReserve, capPct: shareGb / ram, binding: byCap <= byApps ? 'cap' : 'apps', machines: n, clusterGb: link };
   }
   // prebuilt unified boxes (DGX Spark, AMD Halo): no GPU limit, a fixed OS + runtime reserve per machine
   const available = Math.max(0, n * (ram - PREBUILT_RESERVE_GB) - apps - link);
@@ -111,15 +122,40 @@ export function ngramTableShare(arch: Pick<Architecture, 'model_type'> | null): 
 }
 
 /**
- * The GB of a plain file's n-gram table that stays on the SSD (METHODOLOGY §5): MLX files of a table architecture, as
- * oMLX, MTPLX and mlx-serve run them. `loader` is the runtime that loads the file: MLX on a Mac (the default, as the
- * memory view assumes), GGUF anywhere else, where an MLX file is counted whole as it always was. Plain GGUF files keep
- * the table inside the weight shards and need all of it in memory; the special builds that split it out carry their
- * own sizes.
+ * A listed GGUF file's n-gram table (`NGRAM_TABLE_FILES`): its size and format, and the table's parameters; null for
+ * any other file. llama.cpp reads such a table from the SSD on every machine, so the loader does not matter.
+ */
+export function fileTableOf(quant: Quant | SpecialBuild, arch: Pick<Architecture, 'model_type'> | null): { gb: number; format: NgramTableFormat; params: number } | null {
+  if (isSpecialBuild(quant) || quant.format !== 'gguf') return null;
+  const type = arch?.model_type ?? '';
+  const entry = NGRAM_TABLE_FILES.find((t) => type.startsWith(t.modelTypePrefix));
+  const file = entry?.files.find((f) => f.repo === quant.repo && f.label === quant.label);
+  return entry && file ? { gb: file.tableGb, format: file.format, params: entry.tableParams } : null;
+}
+
+/**
+ * The GB of a plain file's n-gram table that stays on the SSD (METHODOLOGY §5): a listed GGUF file (`fileTableOf`),
+ * which llama.cpp reads lazily anywhere, and MLX files of a table architecture, as oMLX, MTPLX and mlx-serve run them.
+ * `loader` is the runtime that loads an MLX file: MLX on a Mac (the default, as the memory view assumes), GGUF
+ * anywhere else, where an MLX file is counted whole as it always was. Other GGUF files keep the table inside the weight
+ * shards and need all of it in memory; the special builds that split it out carry their own sizes.
  */
 export function tableOnSsdGb(quant: Quant | SpecialBuild, arch: Pick<Architecture, 'model_type'> | null, loader: Runtime = 'mlx'): number {
+  const file = fileTableOf(quant, arch);
+  if (file) return file.gb;
   if (isSpecialBuild(quant) || quant.format !== 'mlx' || loader !== 'mlx') return 0;
   return quant.size_gb * ngramTableShare(arch);
+}
+
+/**
+ * Bits per weight of what a generated token reads: the file's own figure, or for a listed GGUF file the file less its
+ * n-gram table over the parameters less the table's, since a word reads a few rows of the table, not the table.
+ */
+export function readBits(quant: Quant | SpecialBuild, arch: Pick<Architecture, 'model_type'> | null, paramsTotal: number | null): number | null {
+  if (isSpecialBuild(quant)) return quant.bits ?? null;
+  const file = fileTableOf(quant, arch);
+  if (!file || !paramsTotal || paramsTotal <= file.params || quant.bits === null) return quant.bits;
+  return ((quant.size_gb - file.gb) * BYTES_PER_GB * 8) / (paramsTotal - file.params);
 }
 
 /** The runtime that loads an MLX file on this machine: MLX on a Mac, nothing that keeps its table on the SSD elsewhere. */

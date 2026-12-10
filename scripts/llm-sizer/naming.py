@@ -89,6 +89,15 @@ def strip_suffix(name: str) -> Suffix:
     return Suffix("none", name)
 
 
+_TEXT_ONLY = re.compile(r"[-_]text$", re.I)
+
+
+def strip_text_only(stem: str) -> str:
+    """`Mistral-Large-4-1T-A52B-Text` -> `Mistral-Large-4-1T-A52B`. mlx-community names an MLX conversion that keeps only the
+    language part of a multimodal model `<stem>-Text-4bit`; it is a build of the same model, with the vision tower left out."""
+    return _TEXT_ONLY.sub("", stem)
+
+
 def tokens(name: str) -> list[str]:
     return [t for t in _SEP.split(name.lower()) if t]
 
@@ -174,6 +183,10 @@ def classify_quant_repo(repo_id: str, base_org: str, base_stem: str) -> Match:
         s2 = strip_suffix(cand)
         if s2.kind != "none" and stem_key(s2.stem) in base_keys:
             suf = s2
+            break
+        # a text-only MLX conversion of a multimodal model (`<stem>-Text-4bit`) is a build of that model
+        if s2.kind == "mlx" and stem_key(strip_text_only(s2.stem)) in base_keys:
+            suf = Suffix(s2.kind, strip_text_only(s2.stem), s2.bits, s2.label, s2.qat)
             break
     if suf.kind == "none":
         return Match(repo_id, False, reject_reason="no_quant_suffix", stem=suf.stem)

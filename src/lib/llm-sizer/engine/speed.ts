@@ -7,8 +7,8 @@
  *    + a context term; tok/s = 1000 ÷ ms. scripts/llm-sizer/speed_model.py mirrors it function for function.
  *  - multiplier model, anything else: bandwidth × efficiency × runtime factor ÷ bytes per token.
  */
-import { BYTES_PER_GB, MLX_DENSE_SPLIT_B, MLX_FADE_TOKENS, SMALL_ACTIVE_B, SPARSE_ATTENTION } from './constants';
-import { isSpecialBuild, kvBytesPerToken } from './memory';
+import { BYTES_PER_GB, EXPERT_LAYER_OWN_RATIO, MLX_DENSE_SPLIT_B, MLX_FADE_TOKENS, SMALL_ACTIVE_B, SPARSE_ATTENTION } from './constants';
+import { isSpecialBuild, kvBytesPerToken, readBits } from './memory';
 import { clusterMs, linkClassOf, termStatus, type Cluster } from './cluster';
 import type { MlxContextGroup, Acceleration, ArchClass, Architecture, ClusterSpeed, ExpertLayerTerms, Factors, KvBits, Machine, MlxGroup, ModelDetail, Platform, Quant, QuantFamily, Runtime, SpecialBuild, Speed, SpeedModel } from './types';
 
@@ -136,7 +136,7 @@ const PLAIN_FAMILIES: Record<string, QuantFamily> = {
   F16: 'f16', BF16: 'f16', FP16: 'f16', F32: 'f16',
   MXFP4: 'mxfp4', MXFP4_MOE: 'mxfp4', NVFP4: 'mxfp4', FP4: 'mxfp4',
 };
-export const ARCH_CLASSES: readonly ArchClass[] = ['dense', 'moe', 'moe_hybrid', 'moe_latent', 'deepseek_v4', 'flash_next'];
+export const ARCH_CLASSES: readonly ArchClass[] = ['dense', 'moe', 'moe_hybrid', 'moe_latent', 'deepseek_v4', 'flash_next', 'looped'];
 const CONTEXT_UNIT = 32768;
 
 /** mlx | q4_0 | q8_0 | f16 | mxfp4 | gguf_kquant (speed_model.py:quant_family). */
@@ -147,7 +147,7 @@ export function quantFamilyOf(quant: Quant | SpecialBuild): QuantFamily {
   return PLAIN_FAMILIES[label] ?? 'gguf_kquant';
 }
 
-/** dense | moe | moe_hybrid | moe_latent | deepseek_v4 | flash_next (speed_model.py:arch_class). A hand-set class on the record wins. */
+/** dense | moe | moe_hybrid | moe_latent | deepseek_v4 | flash_next | looped (speed_model.py:arch_class). A hand-set class on the record wins. */
 export function archClassOf(model: Pick<ModelDetail, 'architecture'>): ArchClass {
   const a = model.architecture;
   const override = a?.arch_cost_class;
@@ -199,12 +199,34 @@ export function expertLayerRate(el: ExpertLayerTerms, chip: string): number | nu
   return el.ms_per_layer[`M${older.length ? older[older.length - 1] : gens[0]}`].value;
 }
 
-/** The MLX fixed cost of a small mixture, or null when the factors or the model lack what the rule needs (speed_model.py:mlx_expert_ms). */
-export function mlxExpertMs(sm: SpeedModel, chip: string, moeLayers: number | null | undefined): { ms: number; perLayer: number } | null {
+/** The EXPERT_LAYER_OWN_RATIO prefix a model type falls under, or null (speed_model.py:expert_ratio_key). */
+export function expertRatioKey(modelType: string | null | undefined): string | null {
+  const type = modelType ?? '';
+  return EXPERT_LAYER_OWN_RATIO.find((p) => type.startsWith(p)) ?? null;
+}
+
+/**
+ * The MLX fixed cost of a small mixture: expert layers × the generation's rate, × the architecture's own fitted ratio
+ * when it has one; null when the factors or the model lack what the rule needs (speed_model.py:mlx_expert_ms).
+ */
+export function mlxExpertMs(sm: SpeedModel, chip: string, moeLayers: number | null | undefined, modelType?: string | null): { ms: number; perLayer: number; ratio: number } | null {
   const el = sm.mlx.expert_layer;
   if (!el || !moeLayers) return null;
   const rate = expertLayerRate(el, chip);
-  return rate === null ? null : { ms: moeLayers * rate, perLayer: rate };
+  if (rate === null) return null;
+  const ratio = expertRatioOn(el, chip, modelType);
+  return { ms: moeLayers * rate * ratio, perLayer: rate * ratio, ratio };
+}
+
+/**
+ * An architecture's own expert-layer ratio on a chip its train rows ran on (prefix match: "M5 Max" covers both GPU
+ * bins), else 1: the held-out Qwen 4 runs on smaller GPUs sit at or above the generic rate (speed_model.py:expert_ratio).
+ */
+export function expertRatioOn(el: ExpertLayerTerms, chip: string, modelType: string | null | undefined): number {
+  const key = expertRatioKey(modelType);
+  const entry = key ? el.by_architecture?.[key] : undefined;
+  if (!entry || !(entry.chips ?? []).some((c) => chip.trim().startsWith(c))) return 1;
+  return entry.value;
 }
 
 /** The layers that carry experts: the config's MoE layer count, else every layer. */
@@ -241,6 +263,8 @@ export interface FloorParts {
   mlxFactor: number;
   /** set when the expert-layer rule set the fixed cost */
   expertLayerMs?: number;
+  /** the architecture's own ratio to its generation's rate, when it has one (EXPERT_LAYER_OWN_RATIO) */
+  expertRatio?: number;
 }
 
 /** A read factor applies on the platforms it was fitted on (`platforms`); absent means everywhere (speed_model.py:read_factor). */
@@ -267,13 +291,13 @@ export function floorMs(
   sm: SpeedModel,
   platform: Platform = 'apple',
   mlxCtx: MlxContextGroup = 'pre_m5',
-  expert: { chip: string; moeLayers: number | null | undefined } | null = null,
+  expert: { chip: string; moeLayers: number | null | undefined; modelType?: string | null } | null = null,
   sparseBudget: number | null = null,
 ): FloorParts {
   const bEff = profile.bEffRatio * bandwidthGbs;
   const readMs = (gbPerToken / bEff) * 1000 * readFactor(sm, family, platform);
   const isMlx = runtime === 'mlx';
-  const rule = isMlx && expert && EXPERT_LAYER_GROUPS.includes(group) ? mlxExpertMs(sm, expert.chip, expert.moeLayers) : null;
+  const rule = isMlx && expert && EXPERT_LAYER_GROUPS.includes(group) ? mlxExpertMs(sm, expert.chip, expert.moeLayers, expert.modelType) : null;
   const archCostMs = rule ? 0 : (sm.architecture_cost_ms[cls]?.value ?? 0);
   const mlxFactor = rule ? 1 : isMlx ? (sm.mlx.overhead_factor[group]?.value ?? 1) : 1;
   const fixedMs = rule ? rule.ms : (profile.t0Ms + archCostMs) * mlxFactor;
@@ -283,7 +307,7 @@ export function floorMs(
   // a sparse model's index scores every cached token before the attention reads its budget
   const indexMs = isMlx && sparseBudget !== null ? (sm.mlx.index_ms_per_32k?.[mlxCtx]?.value ?? 0) * (contextTokens / CONTEXT_UNIT) : 0;
   const attnMs = ((sm.attention_ms_per_32k[attnKey]?.value ?? 0) + mlxCtxMs) * (attended / CONTEXT_UNIT) + indexMs;
-  return { readMs, fixedMs, attnMs, indexMs, ms: readMs + fixedMs + attnMs, archCostMs, mlxFactor, ...(rule ? { expertLayerMs: rule.perLayer } : {}) };
+  return { readMs, fixedMs, attnMs, indexMs, ms: readMs + fixedMs + attnMs, archCostMs, mlxFactor, ...(rule ? { expertLayerMs: rule.perLayer, ...(rule.ratio !== 1 ? { expertRatio: rule.ratio } : {}) } : {}) };
 }
 
 function accelerationEntry(factors: Factors, key: string): { min: number; median: number; max: number } | null {
@@ -355,7 +379,8 @@ export function estimateSpeed({ model, quant, machine, contextTokens, kvBits, fa
   const notes: string[] = [];
   const kind = speedModelKind(factors);
   const active = activeParams(model);
-  const bits = isSpecialBuild(quant) ? (quant.bits ?? null) : quant.bits;
+  // a word reads a few rows of an n-gram table, never the table: a listed file's bits leave it out (readBits)
+  const bits = readBits(quant, model.architecture, model.params_total);
   const accel = accelerations(model, factors);
 
   if (isSpecialBuild(quant)) {
@@ -445,8 +470,13 @@ function estimateFloor(
   if (machine.bandwidth_gbs <= 0 || gbPerToken <= 0) return base;
 
   const expertLayers = expertLayersOf(model);
-  const parts = floorMs(profile, machine.bandwidth_gbs, gbPerToken, family, cls, runtime, group, model.architecture?.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: expertLayers }, sparseBudget);
-  if (parts.expertLayerMs !== undefined) notes.push(`on MLX a small mixture's fixed cost follows its ${expertLayers} expert layers and the chip generation (${parts.expertLayerMs.toFixed(2)} ms per layer)`);
+  const parts = floorMs(profile, machine.bandwidth_gbs, gbPerToken, family, cls, runtime, group, model.architecture?.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: expertLayers, modelType: model.architecture?.model_type }, sparseBudget);
+  if (parts.expertLayerMs !== undefined)
+    notes.push(
+      parts.expertRatio !== undefined
+        ? `on MLX a small mixture's fixed cost follows its ${expertLayers} expert layers and the chip generation; this architecture's own measured runs put it at ${parts.expertRatio.toFixed(2)} of the generation's rate (${parts.expertLayerMs.toFixed(2)} ms per layer)`
+        : `on MLX a small mixture's fixed cost follows its ${expertLayers} expert layers and the chip generation (${parts.expertLayerMs.toFixed(2)} ms per layer)`,
+    );
   else if (runtime === 'mlx' && parts.mlxFactor < 1) notes.push('MLX trims the fixed cost per token on this model');
   else if (runtime === 'mlx' && parts.mlxFactor > 1) notes.push('MLX adds fixed cost per token on this model');
   if (sparseBudget !== null && contextTokens > sparseBudget) {
@@ -473,7 +503,7 @@ function estimateFloor(
     readMs: parts.readMs,
     archCostMs: parts.archCostMs,
     attnMs: parts.attnMs,
-    ...(parts.expertLayerMs !== undefined ? { expertLayers: expertLayers ?? undefined, expertLayerMs: parts.expertLayerMs } : {}),
+    ...(parts.expertLayerMs !== undefined ? { expertLayers: expertLayers ?? undefined, expertLayerMs: parts.expertLayerMs, ...(parts.expertRatio !== undefined ? { expertRatio: parts.expertRatio } : {}) } : {}),
     ...(clusterInfo ? { cluster: clusterInfo } : {}),
   };
 }

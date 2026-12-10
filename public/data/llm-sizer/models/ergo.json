@@ -1,0 +1,128 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "ergo",
+ "name": "Ergo",
+ "provider": "Amazon-FMR",
+ "hf_repo": "Amazon-FMR/Ergo",
+ "url": "https://huggingface.co/Amazon-FMR/Ergo",
+ "variant": "instruct",
+ "released": "2026-11-23",
+ "params_total": 1105550933760,
+ "params_active": 73650626227,
+ "params_active_source": "estimated",
+ "context_max": 1048576,
+ "native_bits": 4.0,
+ "license": {
+  "name": "other",
+  "url": null,
+  "commercial": null,
+  "note": null
+ },
+ "tags": [
+  "transformers",
+  "safetensors",
+  "ergo",
+  "text-generation",
+  "conversational",
+  "moe",
+  "coding",
+  "en",
+  "eval-results",
+  "endpoints_compatible",
+  "8-bit",
+  "mxfp4"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [
+  "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
+ ],
+ "four_bit_native": false,
+ "architecture": {
+  "model_type": "ergo",
+  "attention": "gqa",
+  "layers": 64,
+  "kv_layers": 64,
+  "sliding_layers": 0,
+  "linear_layers": 0,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "k_eq_v": false,
+  "kv_lora_rank": null,
+  "rope_dim": null,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 131072,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 0,
+  "hidden_size": 8192,
+  "experts_total": 256,
+  "experts_active": 8,
+  "experts_shared": 0,
+  "moe_intermediate": 4096,
+  "moe_layers": 64,
+  "accel_mtp": false,
+  "accel_dflash_repo": null,
+  "accel_dspark_repo": "Amazon-FMR/Ergo-dspark",
+  "conventional_assumed": true,
+  "source": "config",
+  "config_sha": "8c9ce202ef62a4d1",
+  "notes": [],
+  "kv_cache_gb_at_128k_8bit": 17.18
+ },
+ "quants": [
+  {
+   "repo": "ggml-org/Ergo-GGUF",
+   "url": "https://huggingface.co/ggml-org/Ergo-GGUF",
+   "format": "gguf",
+   "label": "MXFP4",
+   "bits": 4.5,
+   "size_gb": 621.97,
+   "size_bytes": 621969479840,
+   "quantizer": "ggml-org",
+   "file_count": 7,
+   "qat": false,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "repo": "Amazon-FMR/Ergo",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "format": "safetensors",
+   "label": "FP4",
+   "bits": 4.53,
+   "size_gb": 626.06,
+   "size_bytes": 626061868552,
+   "quantizer": "official",
+   "file_count": 65,
+   "qat": false,
+   "first_seen": "2026-12-03"
+  }
+ ],
+ "reference": {
+  "q4": {
+   "repo": "ggml-org/Ergo-GGUF",
+   "label": "MXFP4"
+  },
+  "q8": null,
+  "mlx4": null,
+  "native": {
+   "repo": "Amazon-FMR/Ergo",
+   "label": "FP4"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": null,
+  "dspark": "Amazon-FMR/Ergo-dspark"
+ },
+ "timestamps": {
+  "first_seen": "2026-12-03T01:58:30.394662+00:00",
+  "last_checked": "2026-12-03T01:58:30.394662+00:00",
+  "last_changed": "2026-12-03T01:58:30.394662+00:00"
+ },
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "bb144c622b43577f"
+}

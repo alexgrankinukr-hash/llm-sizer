@@ -65,6 +65,7 @@ class BaseWork:
     featured: dict | None = None
     listing: Listing | None = None
     quant_candidates: dict[str, Listing] = field(default_factory=dict)
+    resolved: set[str] = field(default_factory=set)   # candidates the quantizer feed resolved to this base (not search hits)
 
 
 class Discovery:
@@ -78,6 +79,7 @@ class Discovery:
         self.known: dict[str, dict] = {}
         self.existing_models: set[str] = set()
         self.featured_by_repo = {f["hf_repo"]: f for f in overrides.get("featured", [])}
+        self.retried: set[str] = set()
 
     # ---------------------------------------------------------------- db helpers
     def load_known(self) -> None:
@@ -128,6 +130,8 @@ class Discovery:
         """Return (base_repo_id, org, stem) for a quant repo, or None."""
         _, name = naming.split_repo(cand.id)
         suf = naming.strip_suffix(name)
+        if suf.kind == "mlx":
+            suf.stem = naming.strip_text_only(suf.stem)
         # 1. card metadata base_model (follow one hop through quantizer mirrors)
         for target in cand.base_models[:2]:
             for _hop in range(2):
@@ -265,13 +269,14 @@ class Discovery:
         if ov.get("superseded_by"):
             status = "superseded"
 
-        params_total = info.safetensors_total or ov.get("params_total")
+        # A published total wins: Hugging Face counts packed 4-bit tensors by the byte (two weights each), and some repos carry no count
+        params_total = ov.get("params_total") or info.safetensors_total
         if a is not None and params_total:
             active, active_src = archmod.active_params(a, params_total)
         else:
             active, active_src = params_total, "dense"
         m = ACTIVE_IN_NAME.search(work.stem)
-        if m and a is not None and a.is_moe:
+        if m:   # `-A12B` in the name is the maker's own active count; it holds even when the config is gated or the layout is unfamiliar
             active, active_src = int(float(m.group(1)) * 1e9), "name"
         if ov.get("params_active"):
             active, active_src = int(ov["params_active"]), "override"
@@ -301,7 +306,7 @@ class Discovery:
                  last_changed=CASE WHEN llm_sizer.models.params_total IS DISTINCT FROM EXCLUDED.params_total
                                      OR llm_sizer.models.context_max IS DISTINCT FROM EXCLUDED.context_max THEN now() ELSE llm_sizer.models.last_changed END""",
             (model_id, name, work.org, work.repo_id, naming.variant(work.stem), (info.created_at.date() if info.created_at else None),
-             params_total, active, active_src, (a.context_max if a else None), (a.native_bits if a else None), lic, lic_commercial,
+             params_total, active, active_src, (ov.get("context_max") or (a.context_max if a else None)), (a.native_bits if a else None), lic, lic_commercial,
              ov.get("license_note"), [t for t in info.tags if not t.startswith(("license:", "region:", "base_model:", "arxiv:"))][:30],
              bool(featured), featured["tier"] if featured else None, featured["rank"] if featured else None, _gated(info.gated), info.downloads,
              status, ov.get("superseded_by"), notes),
@@ -361,12 +366,18 @@ class Discovery:
         # quantizations
         for cand_id, cand in sorted(work.quant_candidates.items()):
             known = self.known.get(cand_id)
-            if known and known["sha"] == cand.sha and known["kind"] in ("quant", "precision_variant", "rejected") and mode != "only":
+            if known and known["sha"] == cand.sha and known["kind"] in ("quant", "precision_variant", "rejected") and mode != "only" \
+                    and not (known["kind"] == "rejected" and cand_id in work.resolved):
                 self.stats["repos_skipped"] += 1
                 continue
             match = naming.classify_quant_repo(cand_id, work.org, work.stem)
             if not match.accepted:
-                self.record_repo(cand, "rejected", model_id=None, reject_reason=match.reject_reason)
+                if cand_id not in work.resolved and _belongs_elsewhere(match.reject_reason):
+                    # an author-search hit for a sibling model (`MiniMax-M3.1-Flash-GGUF` under MiniMax-M3): leave it for its
+                    # own base; recording it here would hide it from the nightly feed for good
+                    continue
+                # judged against the base the feed resolved it to: keep that base on the row, so the feed does not retry it nightly
+                self.record_repo(cand, "rejected", model_id=(model_id if cand_id in work.resolved else None), reject_reason=match.reject_reason)
                 continue
             try:
                 qinfo = self.hf.repo_info(cand_id, sha=cand.sha)
@@ -412,6 +423,9 @@ class Discovery:
     # ---------------------------------------------------------------- orchestration
     def run(self, mode: str, only: list[str], days: int, limit: int | None) -> None:
         self.load_known()
+        # a model taken off the featured list stays in the catalog, without the flag
+        self.exec("UPDATE llm_sizer.models SET featured=false, featured_tier=NULL, featured_rank=NULL WHERE featured AND NOT (id = ANY(%s))",
+                  ([f["id"] for f in self.ov.get("featured", [])],))
         bases: dict[str, BaseWork] = {}
 
         def ensure(repo_id: str, org: str, stem: str, featured: dict | None = None) -> BaseWork:
@@ -454,7 +468,8 @@ class Discovery:
             log(f"{len(cands)} candidate repos; resolving bases …")
             for cid, cand in cands.items():
                 known = self.known.get(cid)
-                if known and known["sha"] == cand.sha and known["kind"] == "rejected" and not known["reject_reason"].startswith("base_unresolved"):
+                if known and known["sha"] == cand.sha and known["kind"] == "rejected" and not known["reject_reason"].startswith("base_unresolved") \
+                        and not (known.get("model_id") is None and _belongs_elsewhere(known["reject_reason"]) and cid not in self.retried):
                     self.stats["repos_skipped"] += 1
                     continue
                 if naming.reject_token(cand.name):
@@ -482,7 +497,10 @@ class Discovery:
                     self.record_repo(cand, "pending", reject_reason="base_unresolved")
                     continue
                 base_id, org, stem = resolved
-                ensure(base_id, org, stem).quant_candidates[cid] = cand
+                w = ensure(base_id, org, stem)
+                w.quant_candidates[cid] = cand
+                w.resolved.add(cid)
+                self.retried.add(cid)
             if not self.dry:
                 self.conn.commit()
 
@@ -499,6 +517,11 @@ class Discovery:
                     self.conn.rollback()
                 self.errors.append({"repo": base_id, "stage": "process", "error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-800:]})
                 log(f"[{i}/{len(bases)}] {base_id}: ERROR {type(exc).__name__}: {exc}")
+
+
+def _belongs_elsewhere(reason: str | None) -> bool:
+    """Reject reasons that mean "a build of some other model", as opposed to "not a build at all"."""
+    return bool(reason) and (reason == "stem_mismatch" or reason.startswith(("unknown_suffix:", "foreign_prefix:")))
 
 
 def _gated(v) -> str | None:

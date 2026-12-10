@@ -1,15 +1,15 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "minimax-m3.1-flash",
- "name": "MiniMax-M3.1-Flash",
+ "name": "MiniMax M3.1 Flash",
  "provider": "MiniMaxAI",
  "hf_repo": "MiniMaxAI/MiniMax-M3.1-Flash",
  "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
  "variant": "instruct",
  "released": "2026-10-17",
- "params_total": 220490854016,
- "params_active": 25501732883,
- "params_active_source": "estimated",
+ "params_total": 428000000000,
+ "params_active": 23000000000,
+ "params_active_source": "override",
  "context_max": 1048576,
  "native_bits": 8.0,
  "license": {
@@ -35,13 +35,14 @@
   "8-bit",
   "mxfp8"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "studio",
+ "rank": 23,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
  "notes": [
+  "About 428B parameters in total and 23B activated per token, per the model card. Hugging Face's own count (220B) reads the packed 4-bit expert tensors by the byte, two weights each.",
   "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
  ],
  "four_bit_native": false,
@@ -80,26 +81,162 @@
  },
  "quants": [
   {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ1_M",
+   "bits": 2.42,
+   "size_gb": 129.36,
+   "size_bytes": 129361076548,
+   "quantizer": "unsloth",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ2_XXS",
+   "bits": 2.52,
+   "size_gb": 134.95,
+   "size_bytes": 134947889444,
+   "quantizer": "unsloth",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-Q2_K_XL",
+   "bits": 2.69,
+   "size_gb": 143.91,
+   "size_bytes": 143910068580,
+   "quantizer": "unsloth",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ3_XXS",
+   "bits": 2.99,
+   "size_gb": 160.05,
+   "size_bytes": 160048968132,
+   "quantizer": "unsloth",
+   "file_count": 5,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ3_S",
+   "bits": 3.28,
+   "size_gb": 175.45,
+   "size_bytes": 175450454084,
+   "quantizer": "unsloth",
+   "file_count": 5,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "mlx-community/MiniMax-M3.1-Flash-Text-3bit",
+   "url": "https://huggingface.co/mlx-community/MiniMax-M3.1-Flash-Text-3bit",
+   "format": "mlx",
+   "label": "MLX-3bit",
+   "bits": 3.49,
+   "size_gb": 186.49,
+   "size_bytes": 186488974726,
+   "quantizer": "mlx-community",
+   "file_count": 36,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-Q3_K_XL",
+   "bits": 3.63,
+   "size_gb": 193.95,
+   "size_bytes": 193951346788,
+   "quantizer": "unsloth",
+   "file_count": 5,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "mlx-community/MiniMax-M3.1-Flash-Text-4bit",
+   "url": "https://huggingface.co/mlx-community/MiniMax-M3.1-Flash-Text-4bit",
+   "format": "mlx",
+   "label": "MLX-4bit",
+   "bits": 4.64,
+   "size_gb": 248.37,
+   "size_bytes": 248369471329,
+   "quantizer": "mlx-community",
+   "file_count": 58,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-Q4_K_XL",
+   "bits": 4.66,
+   "size_gb": 249.4,
+   "size_bytes": 249402105310,
+   "quantizer": "unsloth",
+   "file_count": 7,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
    "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
    "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
    "format": "safetensors",
    "label": "FP8",
-   "bits": 9.07,
+   "bits": 4.68,
    "size_gb": 250.12,
    "size_bytes": 250116419880,
    "quantizer": "official",
    "file_count": 48,
    "qat": false,
    "first_seen": "2026-10-24"
+  },
+  {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "url": "https://huggingface.co/unsloth/MiniMax-M3.1-Flash-GGUF",
+   "format": "gguf",
+   "label": "UD-Q8_K_XL",
+   "bits": 4.84,
+   "size_gb": 259.08,
+   "size_bytes": 259081117182,
+   "quantizer": "unsloth",
+   "file_count": 7,
+   "qat": false,
+   "first_seen": "2026-11-29"
   }
  ],
  "reference": {
-  "q4": null,
-  "q8": {
-   "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
-   "label": "FP8"
+  "q4": {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "label": "UD-Q4_K_XL"
   },
-  "mlx4": null,
+  "q8": {
+   "repo": "unsloth/MiniMax-M3.1-Flash-GGUF",
+   "label": "UD-Q8_K_XL"
+  },
+  "mlx4": {
+   "repo": "mlx-community/MiniMax-M3.1-Flash-Text-4bit",
+   "label": "MLX-4bit"
+  },
   "native": {
    "repo": "MiniMaxAI/MiniMax-M3.1-Flash",
    "label": "FP8"
@@ -112,9 +249,9 @@
  },
  "timestamps": {
   "first_seen": "2026-10-24T08:02:04.641279+00:00",
-  "last_checked": "2026-10-27T08:52:16.601256+00:00",
-  "last_changed": "2026-10-24T08:02:04.641279+00:00"
+  "last_checked": "2026-12-10T13:16:57.467584+00:00",
+  "last_changed": "2026-11-29T21:50:47.083614+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "283cd927f08fe772"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "3d9b9a3a9ad92fe6"
 }

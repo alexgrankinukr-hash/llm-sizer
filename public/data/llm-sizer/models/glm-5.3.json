@@ -8,8 +8,8 @@
  "variant": "instruct",
  "released": "2026-08-25",
  "params_total": 753329940480,
- "params_active": 54034606080,
- "params_active_source": "estimated",
+ "params_active": 40300000000,
+ "params_active_source": "override",
  "context_max": 1048576,
  "native_bits": 8.0,
  "license": {
@@ -28,15 +28,18 @@
   "zh",
   "eval-results",
   "endpoints_compatible",
-  "fp8"
+  "fp8",
+  "deploy:sagemaker"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "frontier",
+ "rank": 26,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
- "notes": [],
+ "notes": [
+  "40.3B parameters read per generated token: the tensors have the shapes of GLM-5.2's (78 layers, 8 of 256 experts, the same 753.3B in total), whose count this is. The model card gives no count; the config-derived estimate was 54.0B."
+ ],
  "four_bit_native": false,
  "architecture": {
   "model_type": "glm_moe_dsa",
@@ -62,7 +65,7 @@
   "moe_layers": 75,
   "accel_mtp": true,
   "accel_dflash_repo": "incoai/GLM-5.3-DFlash2",
-  "accel_dspark_repo": null,
+  "accel_dspark_repo": "AlayaNeW/GLM-5.3-DSpark",
   "conventional_assumed": false,
   "source": "config",
   "config_sha": "346d7df7b4f78391",
@@ -240,6 +243,19 @@
    "first_seen": "2026-09-03"
   },
   {
+   "repo": "zai-org/GLM-5.3-BF16",
+   "url": "https://huggingface.co/zai-org/GLM-5.3-BF16",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 1506.67,
+   "size_bytes": 1506667387408,
+   "quantizer": "official",
+   "file_count": 282,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
    "repo": "unsloth/GLM-5.3-GGUF",
    "url": "https://huggingface.co/unsloth/GLM-5.3-GGUF",
    "format": "gguf",
@@ -274,13 +290,13 @@
  "special_builds": [],
  "drafts": {
   "dflash": "incoai/GLM-5.3-DFlash2",
-  "dspark": null
+  "dspark": "AlayaNeW/GLM-5.3-DSpark"
  },
  "timestamps": {
   "first_seen": "2026-09-03T07:56:45.090769+00:00",
-  "last_checked": "2026-09-03T07:56:45.090769+00:00",
+  "last_checked": "2026-12-10T13:18:05.716269+00:00",
   "last_changed": "2026-09-03T07:56:45.090769+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "455016eff93e3961"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "bc85c92f47260aee"
 }

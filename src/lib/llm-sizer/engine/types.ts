@@ -27,6 +27,11 @@ export interface Machine {
   gpu_cores_by_gb?: Record<string, number>;
   /** Apple's price for the largest GPU bin over the list price, by memory size, where both bins are sold */
   gpu_upgrade_usd?: Record<string, number>;
+  /** Windows machines with one shared memory (RTX Spark): the memory the GPU gets as its own, by memory size, as [as shipped, highest setting], in the
+   *  machine's own GB (the same unit as the memory size). The model has to fit in it (METHODOLOGY §7). */
+  gpu_memory_gb?: Record<string, [number, number]>;
+  /** who the price is from when it is not the maker's own list (a family sold by several makers) */
+  price_source?: string;
   platform: Platform;
   interconnect?: string;
   status?: 'current' | 'discontinued';
@@ -94,7 +99,7 @@ export interface ClusterFactors {
   dispatch_caveat: { min_layers: number; note?: string };
 }
 
-export type ArchClass = 'dense' | 'moe' | 'moe_hybrid' | 'moe_latent' | 'deepseek_v4' | 'flash_next';
+export type ArchClass = 'dense' | 'moe' | 'moe_hybrid' | 'moe_latent' | 'deepseek_v4' | 'flash_next' | 'looped';
 export type QuantFamily = 'mlx' | 'q4_0' | 'q8_0' | 'f16' | 'mxfp4' | 'gguf_kquant';
 export type MlxGroup = 'dense' | 'small_active_moe_m4plus' | 'small_active_moe_pre_m4' | 'moe_other';
 
@@ -111,6 +116,8 @@ export interface ExpertLayerTerms {
   n?: number;
   rows_by_generation?: Record<string, number>;
   groups?: string[];
+  /** an architecture's own fitted ratio to its generation's rate, keyed on the model_type prefix (constants.ts EXPERT_LAYER_OWN_RATIO) */
+  by_architecture?: Record<string, FittedTerm & { chips?: string[] }>;
 }
 
 export interface SpeedModel {
@@ -358,7 +365,7 @@ export interface Availability {
   availableGb: number;
   osGb: number;
   appsGb: number;
-  /** what the platform's GPU limit holds back beyond the OS and the apps (Apple only) */
+  /** what the platform's GPU limit holds back beyond the OS and the apps (macOS's limit; on an RTX Spark, what Windows keeps outside the GPU's share) */
   capReserveGb: number;
   /** the GPU limit in force as a fraction of RAM, null on platforms without one */
   capPct: number | null;
@@ -450,6 +457,8 @@ export interface Speed {
   /** the expert-layer rule (small mixtures on MLX): the layers it counted and the ms per layer it charged */
   expertLayers?: number;
   expertLayerMs?: number;
+  /** the architecture's own ratio to the generation's per-layer rate (METHODOLOGY §6.1), when it has one */
+  expertRatio?: number;
   /** present on a linked pool */
   cluster?: ClusterSpeed;
 }
@@ -486,6 +495,8 @@ export type CellFlag =
   | 'kv-precision-note'
   | 'ssd-build'
   | 'table-on-ssd'
+  | 'table-on-ssd-lazy'
+  | 'table-mxfp8'
   | 'linked-layer'
   | 'linked-tensor'
   | 'linked-dispatch';

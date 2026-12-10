@@ -1,0 +1,130 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "clairic",
+ "name": "clairic",
+ "provider": "Cloudflare",
+ "hf_repo": "Cloudflare/clairic",
+ "url": "https://huggingface.co/Cloudflare/clairic",
+ "variant": "instruct",
+ "released": "2026-10-16",
+ "params_total": 27781427952,
+ "params_active": 27781427952,
+ "params_active_source": "dense",
+ "context_max": 262144,
+ "native_bits": 16.0,
+ "license": {
+  "name": "apache-2.0",
+  "url": null,
+  "commercial": true,
+  "note": null
+ },
+ "tags": [
+  "transformers",
+  "safetensors",
+  "qwen3_5",
+  "image-text-to-text",
+  "clairic",
+  "cloudflare",
+  "systemone",
+  "multimodal",
+  "structured-output",
+  "information-extraction",
+  "custom-code",
+  "conversational",
+  "endpoints_compatible"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [],
+ "four_bit_native": false,
+ "architecture": {
+  "model_type": "qwen3_5_text",
+  "attention": "gqa",
+  "layers": 64,
+  "kv_layers": 16,
+  "sliding_layers": 0,
+  "linear_layers": 48,
+  "kv_heads": 4,
+  "head_dim": 256,
+  "k_eq_v": false,
+  "kv_lora_rank": null,
+  "rope_dim": null,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 32768,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 75497472,
+  "hidden_size": 5120,
+  "experts_total": null,
+  "experts_active": null,
+  "experts_shared": null,
+  "moe_intermediate": null,
+  "moe_layers": null,
+  "accel_mtp": false,
+  "accel_dflash_repo": null,
+  "accel_dspark_repo": null,
+  "conventional_assumed": false,
+  "source": "config",
+  "config_sha": "a3e0b5a7ccc08e1e",
+  "notes": [],
+  "kv_cache_gb_at_128k_8bit": 4.37
+ },
+ "quants": [
+  {
+   "repo": "mlx-community/clairic-4bit",
+   "url": "https://huggingface.co/mlx-community/clairic-4bit",
+   "format": "mlx",
+   "label": "MLX-4bit",
+   "bits": 4.72,
+   "size_gb": 16.38,
+   "size_bytes": 16380175380,
+   "quantizer": "mlx-community",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-11-24"
+  },
+  {
+   "repo": "Cloudflare/clairic",
+   "url": "https://huggingface.co/Cloudflare/clairic",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.08,
+   "size_gb": 55.85,
+   "size_bytes": 55853414204,
+   "quantizer": "official",
+   "file_count": 19,
+   "qat": false,
+   "first_seen": "2026-11-24"
+  }
+ ],
+ "reference": {
+  "q4": {
+   "repo": "mlx-community/clairic-4bit",
+   "label": "MLX-4bit"
+  },
+  "q8": null,
+  "mlx4": {
+   "repo": "mlx-community/clairic-4bit",
+   "label": "MLX-4bit"
+  },
+  "native": {
+   "repo": "Cloudflare/clairic",
+   "label": "BF16"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": null,
+  "dspark": null
+ },
+ "timestamps": {
+  "first_seen": "2026-11-24T13:30:36.214214+00:00",
+  "last_checked": "2026-11-24T13:30:36.214214+00:00",
+  "last_changed": "2026-11-24T13:30:36.214214+00:00"
+ },
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "46c3e7072872b1fe"
+}

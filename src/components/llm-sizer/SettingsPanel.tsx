@@ -96,8 +96,8 @@ export function SettingsPanel(props: SettingsPanelProps) {
                 dispatch({ type: 'SET_CAP', cap: on ? null : 1 });
                 analytics.toggleChanged('limit', on);
               }}
-              label="macOS memory limit"
-              hint={limitOn ? `(${DEFAULT_LIMIT_LABEL})` : `(override: ${Math.round((state.cap ?? 1) * 100)} %)`}
+              label="GPU memory limit"
+              hint={limitOn ? `(macOS ${DEFAULT_LIMIT_LABEL})` : `(lifted: ${Math.round((state.cap ?? 1) * 100)} %)`}
             />
             <div className="flex items-center gap-3 text-sm">
               <span>Runtime</span>

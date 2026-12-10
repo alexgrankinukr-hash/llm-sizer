@@ -31,7 +31,7 @@
  ],
  "featured": true,
  "tier": "laptop",
- "rank": 7,
+ "rank": 9,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -62,8 +62,8 @@
   "moe_intermediate": null,
   "moe_layers": null,
   "accel_mtp": false,
-  "accel_dflash_repo": "z-lab/Muse-Glimmer-30B-DFlash2",
-  "accel_dspark_repo": "DaoCloud/Muse-Glimmer-30B-DSpark",
+  "accel_dflash_repo": "z-lab/Muse-Glimmer-30B-DFlash2-GGUF",
+  "accel_dspark_repo": "Anbeeld/Muse-Glimmer-30B-DSpark-GGUF",
   "conventional_assumed": true,
   "source": "config",
   "config_sha": "895983101d062fa3",
@@ -494,7 +494,7 @@
    "label": "Q4_K_M",
    "bits": 5.17,
    "size_gb": 19.25,
-   "size_bytes": 19246214464,
+   "size_bytes": 19246215104,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -702,7 +702,7 @@
    "label": "Q8_0",
    "bits": 7.96,
    "size_gb": 29.61,
-   "size_bytes": 29612961088,
+   "size_bytes": 29612961728,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -780,7 +780,7 @@
    "label": "BF16",
    "bits": 14.97,
    "size_gb": 55.73,
-   "size_bytes": 55725514048,
+   "size_bytes": 55725514688,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -833,14 +833,14 @@
  },
  "special_builds": [],
  "drafts": {
-  "dflash": "z-lab/Muse-Glimmer-30B-DFlash2",
-  "dspark": "DaoCloud/Muse-Glimmer-30B-DSpark"
+  "dflash": "z-lab/Muse-Glimmer-30B-DFlash2-GGUF",
+  "dspark": "Anbeeld/Muse-Glimmer-30B-DSpark-GGUF"
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:27:49.678978+00:00",
-  "last_checked": "2026-11-09T11:16:45.822542+00:00",
+  "last_checked": "2026-12-10T13:17:39.706264+00:00",
   "last_changed": "2026-09-02T20:27:49.678978+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "08dac28c920389c6"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "4cfbe0be5ad58d15"
 }

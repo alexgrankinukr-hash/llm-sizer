@@ -1,7 +1,7 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "minicpm-v-4.7-35b-a3b",
- "name": "MiniCPM-V-4.7-35B-A3B",
+ "name": "MiniCPM-V 4.7 35B-A3B",
  "provider": "openbmb",
  "hf_repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
  "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
@@ -29,11 +29,12 @@
   "lightweight",
   "moe",
   "conversational",
+  "eval-results",
   "endpoints_compatible"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "laptop",
+ "rank": 10,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -153,7 +154,7 @@
    "repo": "bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 3.71,
    "size_gb": 16.32,
    "size_bytes": 16317921472,
@@ -166,7 +167,7 @@
    "repo": "bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 3.71,
    "size_gb": 16.32,
    "size_bytes": 16317921472,
@@ -384,6 +385,19 @@
    "first_seen": "2026-10-15"
   },
   {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "IQ3_XS",
+   "bits": 6.58,
+   "size_gb": 28.97,
+   "size_bytes": 28967378816,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
    "repo": "bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
    "format": "gguf",
@@ -408,6 +422,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-10-18"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "IQ3_M",
+   "bits": 7.02,
+   "size_gb": 30.88,
+   "size_bytes": 30880128896,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
   },
   {
    "repo": "mlx-community/MiniCPM-V-4.7-35B-A3B-6bit",
@@ -449,6 +476,32 @@
    "first_seen": "2026-10-18"
   },
   {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "IQ4_XS",
+   "bits": 8.51,
+   "size_gb": 37.46,
+   "size_bytes": 37456572800,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-FP8",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-FP8",
+   "format": "safetensors",
+   "label": "FP8",
+   "bits": 8.64,
+   "size_gb": 38.01,
+   "size_bytes": 38012933840,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
    "repo": "mlx-community/MiniCPM-V-4.7-35B-A3B-mxfp8",
    "url": "https://huggingface.co/mlx-community/MiniCPM-V-4.7-35B-A3B-mxfp8",
    "format": "mlx",
@@ -462,6 +515,45 @@
    "first_seen": "2026-10-15"
   },
   {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q4_0",
+   "bits": 8.96,
+   "size_gb": 39.43,
+   "size_bytes": 39429101376,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "IQ4_NL",
+   "bits": 8.99,
+   "size_gb": 39.56,
+   "size_bytes": 39557552512,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q4_K_S",
+   "bits": 9.04,
+   "size_gb": 39.78,
+   "size_bytes": 39778801472,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
    "repo": "mlx-community/MiniCPM-V-4.7-35B-A3B-8bit",
    "url": "https://huggingface.co/mlx-community/MiniCPM-V-4.7-35B-A3B-8bit",
    "format": "mlx",
@@ -473,6 +565,97 @@
    "file_count": 8,
    "qat": false,
    "first_seen": "2026-10-15"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q4_K_M",
+   "bits": 9.62,
+   "size_gb": 42.33,
+   "size_bytes": 42332510016,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q4_1",
+   "bits": 9.93,
+   "size_gb": 43.7,
+   "size_bytes": 43695286080,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q5_0",
+   "bits": 10.9,
+   "size_gb": 47.96,
+   "size_bytes": 47961470784,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q5_K_S",
+   "bits": 10.9,
+   "size_gb": 47.96,
+   "size_bytes": 47961470784,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q5_K_M",
+   "bits": 11.24,
+   "size_gb": 49.46,
+   "size_bytes": 49457166144,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q5_1",
+   "bits": 11.87,
+   "size_gb": 52.23,
+   "size_bytes": 52227655488,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q6_K",
+   "bits": 12.96,
+   "size_gb": 57.03,
+   "size_bytes": 57027113280,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
   },
   {
    "repo": "bartowski/MiniCPM-V-4.7-35B-A3B-GGUF",
@@ -512,6 +695,32 @@
    "file_count": 14,
    "qat": false,
    "first_seen": "2026-10-15"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "Q8_0",
+   "bits": 16.77,
+   "size_gb": 73.8,
+   "size_bytes": 73804737856,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "format": "gguf",
+   "label": "F16",
+   "bits": 31.52,
+   "size_gb": 138.75,
+   "size_bytes": 138750382016,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-11-29"
   }
  ],
  "reference": {
@@ -539,9 +748,9 @@
  },
  "timestamps": {
   "first_seen": "2026-10-15T08:11:19.665471+00:00",
-  "last_checked": "2026-10-18T07:57:06.460849+00:00",
+  "last_checked": "2026-12-10T13:17:58.916518+00:00",
   "last_changed": "2026-10-15T08:11:19.665471+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "03c491523515296d"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "53efd7f7b15fb4cd"
 }

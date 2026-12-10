@@ -16,7 +16,7 @@ interface Row {
 }
 const rows = (JSON.parse(readFileSync(new URL('../../../../public/data/llm-sizer/validation.json', import.meta.url), 'utf8')) as { rows: Row[] }).rows;
 /** every validation model that is in the catalog has a fixture copied from the export */
-const CATALOG_IDS = ['deepseek-v4-flash-0731', 'gemma-4-26b-a4b', 'gemma-4-31b', 'gemma-4-e4b', 'glm-5.2', 'glm-5.3-flash', 'gpt-oss-120b', 'gpt-oss-20b', 'kimi-k2.6', 'qwen3-coder-next', 'qwen3.5-397b-a17b', 'qwen3.6-35b-a3b', 'qwen3.8-27b', 'qwen3.8-flash-next'];
+const CATALOG_IDS = ['deepseek-v4-flash-0731', 'gemma-4-26b-a4b', 'gemma-4-31b', 'gemma-4-e4b', 'glm-5.2', 'glm-5.3-flash', 'gpt-oss-120b', 'gpt-oss-20b', 'kimi-k2.6', 'qwen3-coder-next', 'qwen3.5-397b-a17b', 'qwen3.6-35b-a3b', 'qwen3.8-27b', 'qwen3.8-flash-next', 'qwen4-35b-a3b'];
 
 describe('validation rows agree with the catalog records they name', () => {
   it('every catalog model named by a row has a fixture', () => {

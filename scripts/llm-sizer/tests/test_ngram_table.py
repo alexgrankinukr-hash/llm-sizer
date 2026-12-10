@@ -8,7 +8,7 @@ import pytest
 from calibrate import MEMORY_POLICY
 from common import PUBLIC_DATA_DIR
 from fit_speed import memory_residuals
-from speed_model import NGRAM_TABLES, ngram_table_share, table_on_ssd_gb
+from speed_model import NGRAM_TABLE_FILES, NGRAM_TABLES, file_table, ngram_table_share, read_bits, table_on_ssd_gb
 
 CONSTANTS_TS = Path(__file__).resolve().parents[3] / "src" / "lib" / "llm-sizer" / "engine" / "constants.ts"
 FLASH = {"attention": "gqa", "experts_total": 512, "linear_layers": 36, "kv_bytes_per_token_8bit": 12288, "model_type": "qwen4_exp_text"}
@@ -50,3 +50,28 @@ def test_a_run_with_the_table_in_memory_is_counted_whole():
     (r,) = memory_residuals({"rows": [row]}, MEMORY_POLICY)
     assert r["ssd_gb"] == 0
     assert r["predicted_gb"] == pytest.approx(106.3 + 1.5 + 1.063 + 0.025, abs=0.1)
+
+
+def test_the_table_file_list_is_the_engines():
+    text = CONSTANTS_TS.read_text()
+    block = re.search(r"export const NGRAM_TABLE_FILES[^=]*=\s*\[(.*?)\n\];", text, re.S)
+    assert block, "NGRAM_TABLE_FILES not found in constants.ts"
+    prefix = re.search(r"modelTypePrefix:\s*'([^']+)',\s*tableParams:\s*([\d_]+)", block.group(1))
+    files = [(m.group(1), m.group(2), float(m.group(3)), m.group(4)) for m in
+             re.finditer(r"repo:\s*'([^']+)',\s*label:\s*'([^']+)',\s*tableGb:\s*([\d.]+),\s*format:\s*'([^']+)'", block.group(1))]
+    assert [(prefix.group(1), int(prefix.group(2).replace("_", "")), tuple(files))] == [(p, n, tuple(f)) for p, n, f in NGRAM_TABLE_FILES]
+
+
+V41 = {"attention": "latent", "experts_total": 384, "model_type": "deepseek_v41_text"}
+UNSLOTH = "unsloth/DeepSeek-V4.1-Flash-1017-GGUF"
+
+
+def test_a_listed_v41_file_leaves_its_table_on_the_ssd_on_any_loader():
+    assert file_table(UNSLOTH, "UD-Q8_K_XL", "gguf", V41) == (202.76, "MXFP8", 196_613_849_600)
+    assert table_on_ssd_gb(508.38, "gguf", V41, loader="gguf", repo=UNSLOTH, label="UD-Q8_K_XL") == 202.76
+    assert table_on_ssd_gb(508.38, "gguf", V41, loader="mlx", repo=UNSLOTH, label="UD-Q8_K_XL") == 202.76
+    # unlisted files and other models are counted whole
+    assert table_on_ssd_gb(508.38, "gguf", V41, repo="someone/else", label="UD-Q8_K_XL") == 0.0
+    assert table_on_ssd_gb(508.38, "gguf", {"model_type": "deepseek_v4"}, repo=UNSLOTH, label="UD-Q8_K_XL") == 0.0
+    assert read_bits(5.25, 500.71, "gguf", V41, 763_205_315_794, repo=UNSLOTH, label="UD-Q4_K_XL") == pytest.approx(4.207, abs=0.001)
+    assert read_bits(5.35, 510.3, "safetensors", V41, 763_205_315_794, repo="deepseek-ai/DeepSeek-V4.1-Flash-1017", label="FP8") == 5.35

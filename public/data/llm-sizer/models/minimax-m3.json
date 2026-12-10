@@ -1,7 +1,7 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "minimax-m3",
- "name": "MiniMax M3",
+ "name": "MiniMax-M3",
  "provider": "MiniMaxAI",
  "hf_repo": "MiniMaxAI/MiniMax-M3",
  "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
@@ -33,9 +33,9 @@
   "eval-results",
   "endpoints_compatible"
  ],
- "featured": true,
- "tier": "studio",
- "rank": 18,
+ "featured": false,
+ "tier": null,
+ "rank": null,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -754,9 +754,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:22:40.749158+00:00",
-  "last_checked": "2026-11-09T11:16:35.355590+00:00",
+  "last_checked": "2026-12-10T13:18:08.606748+00:00",
   "last_changed": "2026-09-02T20:22:40.749158+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "98c857a157d37019"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "79285646b06cff4e"
 }

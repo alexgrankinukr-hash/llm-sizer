@@ -1,0 +1,140 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "lumine2",
+ "name": "Lumine2",
+ "provider": "LumineResearch",
+ "hf_repo": "LumineResearch/Lumine2",
+ "url": "https://huggingface.co/LumineResearch/Lumine2",
+ "variant": "instruct",
+ "released": "2026-12-02",
+ "params_total": 9653104368,
+ "params_active": 9653104368,
+ "params_active_source": "dense",
+ "context_max": 262144,
+ "native_bits": 16.0,
+ "license": {
+  "name": "apache-2.0",
+  "url": null,
+  "commercial": true,
+  "note": null
+ },
+ "tags": [
+  "safetensors",
+  "qwen3_5",
+  "game-agent",
+  "generalist-agent",
+  "keyboard-and-mouse",
+  "multimodal",
+  "real-time",
+  "lumine2",
+  "image-text-to-text",
+  "conversational",
+  "en",
+  "zh",
+  "dataset:LumineResearch/Lumine2-data"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [],
+ "four_bit_native": false,
+ "architecture": {
+  "model_type": "qwen3_5_text",
+  "attention": "gqa",
+  "layers": 32,
+  "kv_layers": 8,
+  "sliding_layers": 0,
+  "linear_layers": 24,
+  "kv_heads": 4,
+  "head_dim": 256,
+  "k_eq_v": false,
+  "kv_lora_rank": null,
+  "rope_dim": null,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 16384,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 25165824,
+  "hidden_size": 4096,
+  "experts_total": null,
+  "experts_active": null,
+  "experts_shared": null,
+  "moe_intermediate": null,
+  "moe_layers": null,
+  "accel_mtp": true,
+  "accel_dflash_repo": null,
+  "accel_dspark_repo": null,
+  "conventional_assumed": false,
+  "source": "config",
+  "config_sha": "b585b1b771a029b7",
+  "notes": [],
+  "kv_cache_gb_at_128k_8bit": 2.17
+ },
+ "quants": [
+  {
+   "repo": "mlx-community/Lumine2-8bit",
+   "url": "https://huggingface.co/mlx-community/Lumine2-8bit",
+   "format": "mlx",
+   "label": "MLX-8bit",
+   "bits": 8.64,
+   "size_gb": 10.43,
+   "size_bytes": 10426590911,
+   "quantizer": "mlx-community",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "repo": "mlx-community/Lumine2-bf16",
+   "url": "https://huggingface.co/mlx-community/Lumine2-bf16",
+   "format": "mlx",
+   "label": "MLX-BF16",
+   "bits": 15.6,
+   "size_gb": 18.82,
+   "size_bytes": 18819721179,
+   "quantizer": "mlx-community",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "repo": "LumineResearch/Lumine2",
+   "url": "https://huggingface.co/LumineResearch/Lumine2",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 19.31,
+   "size_bytes": 19306303864,
+   "quantizer": "official",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-12-04"
+  }
+ ],
+ "reference": {
+  "q4": null,
+  "q8": {
+   "repo": "mlx-community/Lumine2-8bit",
+   "label": "MLX-8bit"
+  },
+  "mlx4": null,
+  "native": {
+   "repo": "LumineResearch/Lumine2",
+   "label": "BF16"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": null,
+  "dspark": null
+ },
+ "timestamps": {
+  "first_seen": "2026-12-04T04:06:24.143804+00:00",
+  "last_checked": "2026-12-04T04:06:24.143804+00:00",
+  "last_changed": "2026-12-04T04:06:24.143804+00:00"
+ },
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "99308de62dde1211"
+}

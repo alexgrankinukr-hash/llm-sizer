@@ -20,15 +20,17 @@ import sys
 from collections import defaultdict
 
 from common import PUBLIC_DATA_DIR, log
-from speed_model import (ARCH_CLASSES, EXPERT_LAYER_GROUPS, MLX_CONTEXT_GROUPS, MLX_GROUPS, arch_class, attended_tokens, decode_ms, gb_per_token,
-                         generation_number, legacy_tok_s, log_err, mlx_context_group, mlx_expert_ms, mlx_group, platform_of, quant_family, read_factor,
+from speed_model import (ARCH_CLASSES, EXPERT_LAYER_GROUPS, MLX_CONTEXT_GROUPS, MLX_GROUPS, arch_class, attended_tokens, decode_ms, expert_layer_rate,
+                         expert_ratio_key, gb_per_token, generation_number, legacy_tok_s, log_err, mlx_context_group, mlx_expert_ms, mlx_group, platform_of, quant_family, read_factor,
                          sparse_budget, table_on_ssd_gb)
 
 # ---- gate and provisional values (METHODOLOGY §6.1) ---------------------------------------------------------
 GATE_HOLDOUT_MEDIAN = math.log(1.25)      # median |ln(pred/meas)| on held-out A/B rows
 GATE_NO_WORSE = math.log(1.30)            # no A/B row may get worse than the multiplier model by more than this
 MIN_ROWS_TO_FIT = 2                       # a class or group with fewer rows keeps its provisional value, labelled assumed
-PROVISIONAL_COST_MS = {"dense": 0.0, "moe": 3.0, "moe_hybrid": 7.0, "moe_latent": 17.0, "deepseek_v4": 30.0, "flash_next": 12.0}
+# looped (Inkling 2 Mini): no benchmark is published yet. 32 ms is what owners' llama.cpp reports of November 2026 leave after the
+# read and the chip's own cost (about 18 tok/s on an M1 Max, 20 to 23 on M3 Ultra and M5 Max: the same pace on every Mac, so not the memory)
+PROVISIONAL_COST_MS = {"dense": 0.0, "moe": 3.0, "moe_hybrid": 7.0, "moe_latent": 17.0, "deepseek_v4": 30.0, "flash_next": 12.0, "looped": 32.0}
 PROVISIONAL_MLX = {"dense": 1.0, "small_active_moe_m4plus": 0.5, "small_active_moe_pre_m4": 1.3, "moe_other": 0.9}
 PROVISIONAL_READ_KQUANT = 1.25
 # latent-attention decode has no clean long-context measurement yet (the one anecdote ran under memory pressure);
@@ -188,7 +190,7 @@ def prepare(rows: list[dict], profiles: dict, assumed: dict, tiers: dict) -> lis
         gb = gb_per_token(r["active_params_b"], r["bits"], arch["kv_bytes_per_token_8bit"], r.get("kv_bits", 16), attended_tokens(r["context_tokens"], rt, budget))
         out.append({**r, "_profile": prof, "_profile_source": src, "_cls": cls, "_rt": rt, "_fam": fam, "_gb": gb, "_platform": platform_of(r["chip"]), "_budget": budget,
                     "_group": mlx_group(cls, r["active_params_b"], r["chip"]), "_mlx_ctx": mlx_context_group(r["chip"]), "_attn": arch.get("attention") or "gqa",
-                    "_is_moe": (arch.get("experts_total") or 0) > 1, "_meas_ms": 1000.0 / r["tg"],
+                    "_is_moe": (arch.get("experts_total") or 0) > 1, "_meas_ms": 1000.0 / r["tg"], "_model_type": arch.get("model_type"),
                     "_moe_layers": (arch.get("moe_layers") or arch.get("layers")) if (arch.get("experts_total") or 0) > 1 else None})
     return out
 
@@ -214,26 +216,46 @@ def fitted(values: list[float], provisional: float, clamp: tuple[float, float] |
 def decode_row(r: dict, sm: dict) -> float:
     """decode_ms for a prepared row."""
     return decode_ms(r["_profile"], r["bandwidth_gbs"], r["_gb"], r["_fam"], r["_cls"], r["_rt"], r["_group"], r["_attn"], r["context_tokens"], sm,
-                     r["_platform"], r["_mlx_ctx"], r["chip"], r["_moe_layers"], r["_budget"])
+                     r["_platform"], r["_mlx_ctx"], r["chip"], r["_moe_layers"], r["_budget"], r["_model_type"])
 
 
 def fit_expert_layer(train: list[dict], sm: dict) -> dict:
     """The expert-layer rule for small mixtures on MLX: ms per expert layer per chip generation, the median over the
     short-context MLX rows of those groups of (measured − read − context cost) ÷ expert layers. A generation with fewer
-    than MIN_ROWS_TO_FIT rows has no rate of its own and borrows the previous generation's (speed_model.py:expert_layer_rate)."""
+    than MIN_ROWS_TO_FIT rows has no rate of its own and borrows the previous generation's (speed_model.py:expert_layer_rate).
+    Rows of an architecture in EXPERT_LAYER_OWN_RATIO stay out of the generations' fit; each such architecture gets the
+    median of its rows' rate ÷ their generation's fitted rate (by_architecture), so its own runs move nothing else."""
     by: dict[str, list[float]] = defaultdict(list)
+    own: dict[str, list[dict]] = defaultdict(list)
+
+    def per_layer(r: dict) -> float:
+        read = r["_gb"] / (r["_profile"]["b_eff_ratio"] * r["bandwidth_gbs"]) * 1000
+        attended = attended_tokens(r["context_tokens"], "mlx", r["_budget"])
+        ctx = sm["mlx"]["attention_ms_per_32k"][r["_mlx_ctx"]]["value"] * attended / 32768
+        return (r["_meas_ms"] - read - ctx) / r["_moe_layers"]
+
     for r in train:
         if r["_rt"] != "mlx" or r["_group"] not in EXPERT_LAYER_GROUPS or r["context_tokens"] > SHORT_CONTEXT or not r["_moe_layers"]:
             continue
         g = generation_number(r["chip"])
         if g is None:
             continue
-        read = r["_gb"] / (r["_profile"]["b_eff_ratio"] * r["bandwidth_gbs"]) * 1000
-        ctx = sm["mlx"]["attention_ms_per_32k"][r["_mlx_ctx"]]["value"] * r["context_tokens"] / 32768
-        by[f"M{g}"].append((r["_meas_ms"] - read - ctx) / r["_moe_layers"])
+        key = expert_ratio_key(r["_model_type"])
+        if key:
+            own[key].append(r)
+            continue
+        by[f"M{g}"].append(per_layer(r))
     rates = {g: fitted(v, 0.0, nd=3) for g, v in sorted(by.items(), key=lambda kv: int(kv[0][1:]))}
-    return {"ms_per_layer": {g: t for g, t in rates.items() if t["source"] == "fitted"}, "n": sum(len(v) for v in by.values()),
-            "rows_by_generation": {g: len(v) for g, v in sorted(by.items(), key=lambda kv: int(kv[0][1:]))}, "groups": list(EXPERT_LAYER_GROUPS)}
+    out = {"ms_per_layer": {g: t for g, t in rates.items() if t["source"] == "fitted"}, "n": sum(len(v) for v in by.values()),
+           "rows_by_generation": {g: len(v) for g, v in sorted(by.items(), key=lambda kv: int(kv[0][1:]))}, "groups": list(EXPERT_LAYER_GROUPS)}
+    if out["ms_per_layer"]:
+        by_arch = {}
+        for key, rs in sorted(own.items()):
+            ratios = [per_layer(r) / expert_layer_rate(out, r["chip"]) for r in rs]
+            by_arch[key] = {**fitted(ratios, 1.0), "chips": sorted({r["chip"] for r in rs})}
+        if by_arch:
+            out["by_architecture"] = by_arch
+    return out
 
 
 def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict, legacy: dict | None) -> tuple[dict, dict]:
@@ -288,13 +310,14 @@ def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict
                     t0, read1, cost, units = parts(r)
                     vals.append(max(0.0, (r["_meas_ms"] - read1 * read_factor(sm, r["_fam"], r["_platform"]) - t0 - cost) / units))
             sm["attention_ms_per_32k"][attn] = fitted(vals, PROVISIONAL_ATTN[attn], nd=1)
-        # 4. MLX overhead per group: MLX rows at short context, factor on the fixed cost
+        # 4. MLX overhead per group: MLX rows at short context, factor on the fixed cost (an architecture with its own
+        #    expert-layer ratio stays out, so its rows move nothing but that ratio)
         for g in MLX_GROUPS:
             if g == "dense":
                 continue
             vals = []
             for r in train:
-                if r["_rt"] == "mlx" and r["_group"] == g and r["context_tokens"] <= SHORT_CONTEXT:
+                if r["_rt"] == "mlx" and r["_group"] == g and r["context_tokens"] <= SHORT_CONTEXT and not expert_ratio_key(r["_model_type"]):
                     t0, read1, cost, _ = parts(r)
                     if t0 + cost > 0:
                         vals.append((r["_meas_ms"] - read1) / (t0 + cost))
@@ -319,7 +342,7 @@ def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict
             for r in train:
                 if r["_rt"] == "mlx" and r["context_tokens"] > SHORT_CONTEXT and r["_mlx_ctx"] == ctx_group and r["_budget"] is None:
                     t0, read1, cost, units = parts(r)
-                    expert = mlx_expert_ms(sm, r["chip"], r["_moe_layers"]) if r["_group"] in EXPERT_LAYER_GROUPS else None
+                    expert = mlx_expert_ms(sm, r["chip"], r["_moe_layers"], r["_model_type"]) if r["_group"] in EXPERT_LAYER_GROUPS else None
                     fixed = expert if expert is not None else (t0 + cost) * sm["mlx"]["overhead_factor"][r["_group"]]["value"]
                     attn = sm["attention_ms_per_32k"][r["_attn"] if r["_attn"] in sm["attention_ms_per_32k"] else "gqa"]["value"] * units
                     vals.append(max(0.0, (r["_meas_ms"] - read1 - fixed - attn) / units))
@@ -337,7 +360,7 @@ def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict
             for r in train:
                 if r["_rt"] == "mlx" and r["context_tokens"] > SHORT_CONTEXT and r["_mlx_ctx"] == ctx_group and r["_budget"] is not None:
                     t0, read1, cost, units = parts(r)
-                    expert = mlx_expert_ms(sm, r["chip"], r["_moe_layers"]) if r["_group"] in EXPERT_LAYER_GROUPS else None
+                    expert = mlx_expert_ms(sm, r["chip"], r["_moe_layers"], r["_model_type"]) if r["_group"] in EXPERT_LAYER_GROUPS else None
                     fixed = expert if expert is not None else (t0 + cost) * sm["mlx"]["overhead_factor"][r["_group"]]["value"]
                     attended = attended_tokens(r["context_tokens"], "mlx", r["_budget"]) / 32768
                     attn = (sm["attention_ms_per_32k"][r["_attn"] if r["_attn"] in sm["attention_ms_per_32k"] else "gqa"]["value"] + attn_mlx[ctx_group]["value"]) * attended
@@ -469,6 +492,8 @@ def render_report(sm: dict, report: dict, profiles: dict, tiers: dict, bin_check
     el = sm["mlx"].get("expert_layer") or {}
     for k, v in (el.get("ms_per_layer") or {}).items():
         L.append(f"| MLX small mixtures: ms per expert layer, {k} | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
+    for k, v in (el.get("by_architecture") or {}).items():
+        L.append(f"| MLX small mixtures: {k}'s ratio to its generation's rate | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
     for k, v in sm["mlx"]["index_ms_per_32k"].items():
         L.append(f"| MLX sparse-attention index {k} (ms per 32K) | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
 
@@ -511,7 +536,9 @@ def emit_cases(profiles: dict, assumed: dict, tiers: dict, sm: dict, validation:
              # 0.17: the expert-layer rule on a base chip, a smaller GPU bin, the M5 generation at long context and a generation with too few rows of its own
              "omlx-h79f7jd8-m510-gptoss20-173", "omlx-1e4kajnv-m1ultra48-codernext-180", "omlx-30onqu30-m5max-codernext-126", "omlx-dko8sn9a-m612-gptoss20-178",
              # 0.17.3: sparse attention, the M5 index term at 128K and the pre-M5 one (assumed) on a short row
-             "omlx-community-m5max-flashnext-155", "omlx-kciie4ga-m4max-flashnext-140"]
+             "omlx-community-m5max-flashnext-155", "omlx-kciie4ga-m4max-flashnext-140",
+             # 0.20: an architecture's own expert-layer ratio on the chip it was fitted on, and the generic rate on one it was not
+             "omlx-rik07qtn-m5max40-qwen4-242", "omlx-9w81sw3l-m5pro16-qwen4-245"]
     cases = []
     for r in rows:
         if r["id"] not in picks:
@@ -520,7 +547,7 @@ def emit_cases(profiles: dict, assumed: dict, tiers: dict, sm: dict, validation:
         cases.append({"id": r["id"], "chip": r["chip"], "moe_layers": r["_moe_layers"], "platform": r["_platform"], "bandwidth_gbs": r["bandwidth_gbs"], "profile": {"t0_ms": r["_profile"]["t0_ms"], "b_eff_ratio": r["_profile"]["b_eff_ratio"]},
                       "active_params_b": r["active_params_b"], "bits": r["bits"], "kv_bytes_per_token_8bit": r["arch"]["kv_bytes_per_token_8bit"], "kv_bits": r.get("kv_bits", 16),
                       "context_tokens": r["context_tokens"], "quant_label": r["quant_label"], "runtime": r["_rt"], "arch_class": r["_cls"], "mlx_group": r["_group"], "mlx_ctx": r["_mlx_ctx"],
-                      "attention": r["_attn"], "sparse_budget": r["_budget"], "gb_per_token": round(r["_gb"], 6), "expected_ms": round(ms, 3), "expected_tok_s": round(1000 / ms, 2)})
+                      "attention": r["_attn"], "sparse_budget": r["_budget"], "model_type": r["_model_type"], "gb_per_token": round(r["_gb"], 6), "expected_ms": round(ms, 3), "expected_tok_s": round(1000 / ms, 2)})
     with open(path, "w") as f:
         json.dump({"schema": "llm-sizer/speed-cases v1 — parity fixtures emitted by fit_speed.py --emit-cases; the engine's speed-parity test must reproduce expected_ms", "cases": cases}, f, indent=1)
     log(f"wrote {len(cases)} parity cases to {path}")

@@ -6,7 +6,7 @@ const groups = machineGroups(loadMachines());
 
 describe('machine search', () => {
   const ids = (query: string) => searchMachines(groups, query).map((g) => g.id);
-  const FORTY_EIGHT = ['macbook-pro-m3-max', 'macbook-pro-m4-pro', 'macbook-pro-m4-max', 'macbook-pro-m5-pro', 'macbook-pro-m5-max', 'mac-mini-m4-pro', 'mac-mini-m5-pro', 'mac-studio-m4-max', 'mac-studio-m5-max'];
+  const FORTY_EIGHT = ['macbook-pro-m3-max', 'macbook-pro-m4-pro', 'macbook-pro-m4-max', 'macbook-pro-m5-pro', 'macbook-pro-m5-max', 'mac-mini-m4-pro', 'mac-mini-m5-pro', 'mac-studio-m4-max', 'mac-studio-m5-max', 'rtx-spark-laptop'];
 
   it('finds every machine sold with a memory size, typed with or without GB', () => {
     expect(ids('48').sort()).toEqual([...FORTY_EIGHT].sort());
@@ -42,9 +42,9 @@ describe('machine groups', () => {
     expect(max.rows.every((r) => !r.binLabel)).toBe(true);
   });
 
-  it('gives the Spark both sizes (64 GB unpriced until it is on sale), sets status from the rows, and preserves catalog order', () => {
+  it('gives the Spark both sizes (64 GB at the partner starting price NVIDIA states), sets status from the rows, and preserves catalog order', () => {
     const spark = groups.find((g) => g.id === 'nvidia-dgx-spark')!;
-    expect(spark.rows.map((r) => [r.gb, r.machineId, r.bandwidthGbs, r.priceUsd])).toEqual([[64, 'nvidia-dgx-spark', 273, null], [128, 'nvidia-dgx-spark', 273, 6950]]);
+    expect(spark.rows.map((r) => [r.gb, r.machineId, r.bandwidthGbs, r.priceUsd])).toEqual([[64, 'nvidia-dgx-spark', 273, 4999], [128, 'nvidia-dgx-spark', 273, 6950]]);
     expect(spark.silhouette).toBe('spark');
     expect(spark.status).toBe('current');
     expect(groups.find((g) => g.id === 'macbook-air-m1')?.status).toBe('discontinued');

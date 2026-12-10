@@ -142,3 +142,15 @@ def test_model_names_that_start_with_the_maker_name():
         m = n.classify_quant_repo(repo, base_org, stem)
         assert m.accepted, (repo, m.reject_reason)
     assert n.classify_quant_repo("unsloth/NVIDIA-Nemotron-3-Super-120B-A12B", base_org, stem).reject_reason == "no_quant_suffix"
+
+
+def test_text_only_mlx_conversions_are_builds_of_the_model():
+    # mlx-community keeps only the language part of a multimodal model and names the repo `<stem>-Text-4bit`
+    m = n.classify_quant_repo("mlx-community/Mistral-Large-4-1T-A52B-Text-4bit", "mistralai", "Mistral-Large-4-1T-A52B")
+    assert m.accepted and (m.format, m.label, m.bits) == ("mlx", "MLX-4bit", 4.0)
+    assert n.classify_quant_repo("mlx-community/MiniMax-M3.1-Flash-Text-3bit", "MiniMaxAI", "MiniMax-M3.1-Flash").accepted
+    assert n.strip_text_only("Mistral-Large-4-1T-A52B-Text") == "Mistral-Large-4-1T-A52B"
+    assert n.strip_text_only("Context-1") == "Context-1"
+    # a sibling model is still someone else's build
+    sib = n.classify_quant_repo("unsloth/MiniMax-M3.1-Flash-GGUF", "MiniMaxAI", "MiniMax-M3")
+    assert not sib.accepted and sib.reject_reason == "stem_mismatch"

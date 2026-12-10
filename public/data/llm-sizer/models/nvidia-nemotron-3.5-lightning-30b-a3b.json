@@ -90,7 +90,7 @@
    "label": "Q4_0",
    "bits": 4.79,
    "size_gb": 18.9,
-   "size_bytes": 18898091584,
+   "size_bytes": 18898091616,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -103,7 +103,7 @@
    "label": "Q8_0",
    "bits": 8.51,
    "size_gb": 33.59,
-   "size_bytes": 33585495616,
+   "size_bytes": 33585495648,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -116,7 +116,7 @@
    "label": "BF16",
    "bits": 16.01,
    "size_gb": 63.18,
-   "size_bytes": 63181504576,
+   "size_bytes": 63181504608,
    "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
@@ -158,9 +158,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-06T07:49:39.658493+00:00",
-  "last_checked": "2026-10-20T08:25:29.755382+00:00",
+  "last_checked": "2026-12-01T20:47:56.257241+00:00",
   "last_changed": "2026-09-06T07:49:39.658493+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "d7bca08bbe1f299c"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "ac9b59ff2929fc46"
 }

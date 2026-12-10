@@ -20,7 +20,7 @@ function madeOf(speed: CellResultSpeed): string | null {
   const read = `made of ${speed.readMs.toFixed(1)} ms to read ${speed.gbPerToken.toFixed(1)} GB per token at ${Math.round(speed.bEffGbs)} GB/s effective`;
   const fixed =
     speed.expertLayerMs !== undefined && speed.expertLayers
-      ? `${(speed.expertLayers * speed.expertLayerMs).toFixed(1)} ms for its ${speed.expertLayers} expert layers on MLX (${speed.expertLayerMs.toFixed(2)} ms each on this chip generation)`
+      ? `${(speed.expertLayers * speed.expertLayerMs).toFixed(1)} ms for its ${speed.expertLayers} expert layers on MLX (${speed.expertLayerMs.toFixed(2)} ms each on this chip generation${speed.expertRatio !== undefined ? `, ${speed.expertRatio.toFixed(2)} of the usual rate: this architecture's own measured runs` : ''})`
       : `${speed.t0Ms.toFixed(1)} ms of chip fixed cost${speed.archCostMs ? `, ${speed.archCostMs.toFixed(1)} ms for the architecture` : ''}${speed.runtimeFactor !== 1 ? ` (×${speed.runtimeFactor} on MLX)` : ''}`;
   return `${read}, ${fixed}${speed.attnMs ? `, ${speed.attnMs.toFixed(1)} ms for the context` : ''}`;
 }
@@ -189,7 +189,7 @@ export function CellSheet(props: CellSheetProps) {
               <>
                 <span className="lls-sheet-price-big">{formatPrice(poolPrice)}</span>
                 <span className="text-[12px] text-[var(--color-muted)]">
-                  {row.linked ? `${row.linked.count} × ${formatPrice(row.row.priceUsd)} · ` : ''}list price{pricedCores ? ` for the ${pricedCores}-core GPU` : ''} ({row.row.machine.kind === 'mac' ? 'Apple' : row.row.machine.family.split(' ')[0]}{props.machinesAsOf ? `, as of ${formatDate(props.machinesAsOf)}` : ''})
+                  {row.linked ? `${row.linked.count} × ${formatPrice(row.row.priceUsd)} · ` : ''}list price{pricedCores ? ` for the ${pricedCores}-core GPU` : ''} ({row.row.machine.kind === 'mac' ? 'Apple' : (row.row.machine.price_source ?? row.row.machine.family.split(' ')[0])}{props.machinesAsOf && !row.row.machine.price_source ? `, as of ${formatDate(props.machinesAsOf)}` : ''})
                   {src?.machine && (
                     <>
                       {' · '}
@@ -207,7 +207,7 @@ export function CellSheet(props: CellSheetProps) {
         )}
 
         <Section title={row.linked ? `Memory across these ${row.linked.count} × ${row.row.gb} GB machines` : `Memory on this ${row.row.gb} GB machine`} aside={`${formatGb(result.breakdown.ramGb)}${row.linked ? ' pooled' : ''} in file-size units · needs ${formatGb(result.need.totalGb)} of ${formatGb(result.availability.availableGb)} available${result.fix ? ' after the fix' : ''}${result.breakdown.ssdGb > 0.05 ? ` · plus ${formatGb(result.breakdown.ssdGb)} on the SSD` : ''}`}>
-          <MemoryBar breakdown={result.breakdown} showLegend />
+          <MemoryBar breakdown={result.breakdown} showLegend platform={row.row.machine.platform} />
           {result.need.cacheGb > 0.05 && (
             <p className="mt-1.5 text-[12px] text-[var(--color-light)]">
               {kvBits === 16

@@ -14,13 +14,14 @@ from typing import Any
 KNOWN_MODEL_TYPES = frozenset({
     "llama", "llama4", "llama4_text", "mistral", "mistral3", "ministral", "mixtral", "phi3", "phi4", "phi4_multimodal",
     "qwen2", "qwen2_moe", "qwen3", "qwen3_moe", "qwen3_5", "qwen3_5_text", "qwen3_5_moe", "qwen3_5_moe_text",
-    "qwen4_exp", "qwen4_exp_text", "gemma", "gemma2", "gemma3", "gemma3_text", "gemma3n", "gemma4", "gemma4_text",
+    "qwen4_exp", "qwen4_exp_text", "qwen4_moe", "qwen4_moe_text", "gemma", "gemma2", "gemma3", "gemma3_text", "gemma3n", "gemma4", "gemma4_text",
     "gpt_oss", "deepseek", "deepseek_v2", "deepseek_v3", "deepseek_v4", "glm4", "glm4_moe", "glm4v", "glm_moe_dsa",
     "glm5_next", "glm5_next_text", "kimi_k3", "kimi_linear", "kimi_k2", "minimax", "minimax_m1", "minimax_m2", "minimax_m3",
     "nemotron", "nemotron_h", "nemotron_nas", "granite", "granitemoe", "granitemoehybrid", "cohere", "cohere2",
     "olmo2", "olmo3", "smollm3", "falcon_h1", "exaone4", "internlm3", "hunyuan_v1_dense", "hunyuan_v1_moe",
     "seed_oss", "lfm2", "lfm2_moe", "ernie4_5", "ernie4_5_moe", "dots1", "baichuan", "stablelm", "starcoder2",
     "bloom", "gptj", "gpt_neox", "gpt2", "opt", "mimo", "step3", "step3_text", "apertus", "bailing_moe",
+    "inkling2", "inkling2_text", "inkling2_loop", "inkling2_loop_text", "nemotron_h_omni", "kimi_k31",
 })
 
 FULL_TYPES = {"full_attention", "deepseek_sparse_attention", "attention", "global_attention"}
@@ -31,6 +32,8 @@ LINEAR_TYPES = {"linear_attention", "mamba", "mamba2", "ssm", "recurrent", "kda"
 def unwrap(cfg: dict[str, Any]) -> dict[str, Any]:
     """Return the text-model config (multimodal configs nest it under `text_config`)."""
     inner = cfg.get("text_config")
+    if not (isinstance(inner, dict) and inner):
+        inner = cfg.get("llm_config")   # NVIDIA's vision-language configs nest the language model here
     if isinstance(inner, dict) and inner:
         merged = dict(inner)
         merged.setdefault("model_type", cfg.get("model_type"))
@@ -114,7 +117,7 @@ def native_bits(cfg: dict[str, Any]) -> float | None:
     q = cfg.get("quantization_config")
     if isinstance(q, dict):
         method = str(q.get("quant_method", "")).lower()
-        fmt = str(q.get("format", "")).lower()
+        fmt = str(q.get("format", "")).lower() or str(q.get("quant_algo", "")).lower()   # NVIDIA ModelOpt names the format in quant_algo
         if "mxfp4" in method or "mxfp4" in fmt:
             return 4.0
         if "fp8" in method or "fp8" in fmt:
@@ -184,6 +187,10 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
 
     # --- layer layout ---------------------------------------------------------------
     full = sliding = linear = 0
+    loop = cfg.get("loop_config") if isinstance(cfg.get("loop_config"), dict) else {}
+    passes = max(1, int(loop.get("num_passes") or 1))
+    core_start, core_end = int(loop.get("core_start") or 0), int(loop.get("core_end") or 0)
+    layer_passes = int(layers) + (passes - 1) * max(0, core_end - core_start)
     layer_types = cfg.get("layer_types")
     lin_cfg = cfg.get("linear_attn_config") if isinstance(cfg.get("linear_attn_config"), dict) else None
     if block_types or pattern:
@@ -221,6 +228,19 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
         pattern = int(cfg["sliding_window_pattern"])
         full = layers // pattern
         sliding = layers - full
+    elif isinstance(cfg.get("local_layer_ids"), list) and _first(cfg, "sliding_window_size", "sliding_window"):
+        # Local/global hybrid named by layer id (Inkling 2): local layers keep a window, the rest keep the whole context.
+        # A looped model runs its core layers `num_passes` times with shared weights; every pass keeps its own cache,
+        # so the cache is counted per layer pass, not per layer of weights.
+        local = {int(i) for i in cfg["local_layer_ids"]}
+        for i in range(int(layers)):
+            reps = passes if core_start <= i < core_end else 1
+            if i in local:
+                sliding += reps
+            else:
+                full += reps
+        if passes > 1:
+            notes.append(f"looped: layers {core_start} to {core_end - 1} run {passes} times, {full + sliding} layer passes per token")
     else:
         full = layers
 
@@ -228,7 +248,7 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
     kv_lora = cfg.get("kv_lora_rank")
     rope = cfg.get("qk_rope_head_dim")
     k_eq_v = bool(cfg.get("attention_k_eq_v"))
-    window = cfg.get("sliding_window") if sliding else None
+    window = _first(cfg, "sliding_window", "sliding_window_size") if sliding else None
     if kv_lora:
         attention = "mla"
         per_layer = int(kv_lora) + int(rope or 0)
@@ -250,7 +270,9 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
         # so the cache is never halved. k_eq_v stays on the record as an informational flag.
         per_layer = 2 * eff_kv_heads * eff_head_dim
     full_bytes = per_layer * full
-    sliding_bytes = 2 * int(kv_heads) * int(head_dim) * sliding
+    swa_heads = _first(cfg, "swa_num_key_value_heads", default=kv_heads)
+    swa_dim = _first(cfg, "swa_head_dim", default=head_dim)
+    sliding_bytes = 2 * int(swa_heads) * int(swa_dim) * sliding
 
     # --- linear / recurrent state (constant) --------------------------------------
     linear_state = 0
@@ -291,6 +313,8 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
             moe_layers = sum(1 for t in freq if t)
         elif block_types:
             moe_layers = sum(1 for t in block_types if str(t).lower() in ("moe", "e"))
+        if passes > 1:
+            moe_layers += layer_passes - int(layers)   # a looped layer's experts run once per pass
     else:
         experts_total = experts_active = None
         moe_inter = None

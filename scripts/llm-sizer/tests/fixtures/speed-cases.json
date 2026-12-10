@@ -23,6 +23,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.096083,
    "expected_ms": 10.127,
    "expected_tok_s": 98.75
@@ -49,6 +50,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 3.97471,
    "expected_ms": 19.683,
    "expected_tok_s": 50.81
@@ -75,6 +77,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 9.014524,
    "expected_ms": 37.539,
    "expected_tok_s": 26.64
@@ -101,6 +104,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 17.078719,
    "expected_ms": 39.179,
    "expected_tok_s": 25.52
@@ -127,6 +131,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 1.872743,
    "expected_ms": 14.723,
    "expected_tok_s": 67.92
@@ -153,6 +158,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 9.560829,
    "expected_ms": 23.444,
    "expected_tok_s": 42.65
@@ -179,6 +185,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 35.629869,
    "expected_ms": 70.303,
    "expected_tok_s": 14.22
@@ -205,6 +212,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.625623,
    "expected_ms": 15.297,
    "expected_tok_s": 65.37
@@ -231,6 +239,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 20.349467,
    "expected_ms": 41.38,
    "expected_tok_s": 24.17
@@ -257,6 +266,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 7.018435,
    "expected_ms": 19.245,
    "expected_tok_s": 51.96
@@ -283,6 +293,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.103163,
    "expected_ms": 11.557,
    "expected_tok_s": 86.53
@@ -309,6 +320,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 5.223725,
    "expected_ms": 20.32,
    "expected_tok_s": 49.21
@@ -335,6 +347,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.917745,
    "expected_ms": 11.289,
    "expected_tok_s": 88.58
@@ -361,6 +374,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": 2048,
+   "model_type": "qwen4_exp_text",
    "gb_per_token": 3.985632,
    "expected_ms": 16.843,
    "expected_tok_s": 59.37
@@ -387,6 +401,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": 2048,
+   "model_type": "qwen4_exp_text",
    "gb_per_token": 3.985632,
    "expected_ms": 20.387,
    "expected_tok_s": 49.05
@@ -413,6 +428,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": 2048,
+   "model_type": "qwen4_exp_text",
    "gb_per_token": 4.139645,
    "expected_ms": 21.663,
    "expected_tok_s": 46.16
@@ -439,6 +455,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.184163,
    "expected_ms": 18.501,
    "expected_tok_s": 54.05
@@ -465,6 +482,7 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.184163,
    "expected_ms": 17.452,
    "expected_tok_s": 57.3
@@ -491,6 +509,7 @@
    "mlx_ctx": "pre_m5",
    "attention": "gqa",
    "sparse_budget": null,
+   "model_type": null,
    "gb_per_token": 2.103163,
    "expected_ms": 20.494,
    "expected_tok_s": 48.8
@@ -517,9 +536,64 @@
    "mlx_ctx": "m5plus",
    "attention": "gqa",
    "sparse_budget": 2048,
+   "model_type": "qwen4_exp_text",
    "gb_per_token": 3.985632,
    "expected_ms": 16.843,
    "expected_tok_s": 59.37
+  },
+  {
+   "id": "omlx-rik07qtn-m5max40-qwen4-242",
+   "chip": "M5 Max",
+   "moe_layers": 40,
+   "platform": "apple",
+   "bandwidth_gbs": 614,
+   "profile": {
+    "t0_ms": 0.53,
+    "b_eff_ratio": 0.84
+   },
+   "active_params_b": 3.0,
+   "bits": 4.4,
+   "kv_bytes_per_token_8bit": 10240,
+   "kv_bits": 16,
+   "context_tokens": 1024,
+   "quant_label": "MLX-4bit",
+   "runtime": "mlx",
+   "arch_class": "moe_hybrid",
+   "mlx_group": "small_active_moe_m4plus",
+   "mlx_ctx": "m5plus",
+   "attention": "gqa",
+   "sparse_budget": 2048,
+   "model_type": "qwen4_moe_text",
+   "gb_per_token": 1.670972,
+   "expected_ms": 5.849,
+   "expected_tok_s": 170.97
+  },
+  {
+   "id": "omlx-9w81sw3l-m5pro16-qwen4-245",
+   "chip": "M5 Pro",
+   "moe_layers": 40,
+   "platform": "apple",
+   "bandwidth_gbs": 307,
+   "profile": {
+    "t0_ms": 2.62,
+    "b_eff_ratio": 1.006
+   },
+   "active_params_b": 3.0,
+   "bits": 4.96,
+   "kv_bytes_per_token_8bit": 10240,
+   "kv_bits": 16,
+   "context_tokens": 32768,
+   "quant_label": "MLX-oQ4e",
+   "runtime": "mlx",
+   "arch_class": "moe_hybrid",
+   "mlx_group": "small_active_moe_m4plus",
+   "mlx_ctx": "m5plus",
+   "attention": "gqa",
+   "sparse_budget": 2048,
+   "model_type": "qwen4_moe_text",
+   "gb_per_token": 1.901943,
+   "expected_ms": 12.362,
+   "expected_tok_s": 80.89
   }
  ]
 }

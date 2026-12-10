@@ -230,6 +230,8 @@ export interface BuildFacts {
   moeLayers?: number | null;
   /** the cached tokens a sparse-attention model reads per token (engine `sparseBudgetOf`), null for the rest */
   sparseBudget: number | null;
+  /** the config's model_type: an architecture's own expert-layer ratio keys on it (engine `expertRatioKey`) */
+  modelType?: string | null;
 }
 
 export function buildFactsOf(model: ModelDetail, quant: Quant): BuildFacts | null {
@@ -245,6 +247,7 @@ export function buildFactsOf(model: ModelDetail, quant: Quant): BuildFacts | nul
     attention: model.architecture?.attention ?? 'gqa',
     moeLayers: expertLayersOf(model),
     sparseBudget: sparseBudgetOf(model.architecture),
+    modelType: model.architecture?.model_type ?? null,
   };
 }
 
@@ -290,7 +293,7 @@ export function routeEstimate(route: RouteSpec, b: BuildFacts, contextTokens: nu
     if (!profile) return null;
     const runtime = machine.platform === 'apple' ? routeRuntime(route, b.format) : 'gguf';
     const group = mlxGroupOf(b.cls, b.activeB, machine);
-    const p = floorMs(profile, machine.bandwidth_gbs, gbAt(runtime), family, b.cls, runtime, group, b.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: b.moeLayers }, b.sparseBudget);
+    const p = floorMs(profile, machine.bandwidth_gbs, gbAt(runtime), family, b.cls, runtime, group, b.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: b.moeLayers, modelType: b.modelType }, b.sparseBudget);
     const fixedText = p.expertLayerMs !== undefined ? `${b.moeLayers} expert layers at ${p.expertLayerMs.toFixed(2)} ms` : `${profile.t0Ms} ms fixed`;
     const how = `${runtime === 'mlx' ? 'MLX' : 'llama.cpp'} on the ${machine.chip} profile (${Math.round(profile.bEffGbs)} GB/s effective, ${fixedText})`;
     if (rule === 'engine') return { tokS: 1000 / p.ms, how, runtime, parts: { readMs: p.readMs, fixedMs: p.fixedMs, attnMs: p.attnMs, linkMs: 0 } };
@@ -496,7 +499,7 @@ export function estimateForRun(route: RouteSpec, m: Measured, file: RoutesFile, 
   const facts = m.facts;
   if (!facts || !mf || typeof mf !== 'object' || route.speed.rule === 'offload' || route.speed.rule === 'none') return null;
   const format: QuantFormat = facts.runtime === 'mlx' ? 'mlx' : 'gguf';
-  return routeEstimate(route, { activeB: facts.active_b, bits: facts.bits, quantLabel: facts.quant_label, format, cls: facts.cls, kv8: mf.kv8, attention: mf.attention, moeLayers: mf.moe_layers ?? null, sparseBudget: sparseBudgetOf(mf) }, m.context, 16, ctx);
+  return routeEstimate(route, { activeB: facts.active_b, bits: facts.bits, quantLabel: facts.quant_label, format, cls: facts.cls, kv8: mf.kv8, attention: mf.attention, moeLayers: mf.moe_layers ?? null, sparseBudget: sparseBudgetOf(mf), modelType: mf.model_type ?? null }, m.context, 16, ctx);
 }
 
 export function checkOf(estimate: number, m: Measured, routeRuntimeName: 'mlx' | 'gguf'): CheckResult {

@@ -122,3 +122,38 @@ def test_gemma_e4b_effective_parameters(configs):
     assert not a.is_moe and a.per_layer_embedding_params == 262144 * 256 * 42
     active, src = arch.active_params(a, 7_996_156_490)
     assert src == "estimated" and 4.4e9 < active < 4.6e9   # 4.5B effective per the card (8B with the embedding tables)
+
+
+def test_inkling_2_mini_is_counted_per_layer_pass(configs):
+    # 24 layers of weights, the middle 12 run three times: 48 layer passes; layers 5, 11, 17 and 23 are global
+    a = arch.classify(configs["inkling-2-mini"])
+    assert (a.layers, a.kv_layers, a.sliding_layers, a.linear_layers) == (24, 8, 40, 0)
+    assert (a.kv_heads, a.head_dim, a.window_size) == (8, 128, 1024)
+    assert a.full_bytes_per_token_8bit == 8 * 2 * 8 * 128 and a.sliding_bytes_per_token_8bit == 40 * 2 * 8 * 128
+    assert (a.experts_total, a.experts_active, a.moe_layers) == (128, 8, 48)
+    assert a.native_bits == 4 and not a.conventional_assumed
+    assert any("48 layer passes" in n for n in a.notes)
+    # 128K of context at FP16: 8 growing passes (4.3 GB) plus the 1,024-token window of the other 40 (0.17 GB)
+    assert 4.4 <= gb(arch.kv_cache_bytes(a, 131072, kv_bits=16)) <= 4.5
+
+
+def test_inkling_2_small_local_and_global_layers(configs):
+    a = arch.classify(configs["inkling-2-small"])
+    assert (a.layers, a.kv_layers, a.sliding_layers) == (48, 8, 40)
+    assert (a.experts_total, a.experts_active, a.moe_layers) == (384, 8, 48)
+    assert a.full_bytes_per_token_8bit == 16384 and a.native_bits == 4
+
+
+def test_llm_config_is_unwrapped(configs):
+    # NVIDIA's vision-language configs nest the language model under llm_config
+    a = arch.classify(configs["nvidia-nemotron-3.5-super-vl-120b-a12b"])
+    assert a.model_type == "nemotron_h" and a.layers == 88
+    assert (a.kv_layers, a.linear_layers) == (8, 40)
+    assert (a.experts_total, a.experts_active) == (512, 22) and a.accel_mtp
+    assert a.context_max == 1048576 and not a.conventional_assumed
+
+
+def test_kimi_k31_keeps_k3_cache_layout(configs):
+    a = arch.classify(configs["kimi-k3.1-pro"])
+    assert (a.attention, a.layers, a.kv_layers, a.linear_layers) == ("mla", 93, 24, 69)
+    assert a.native_bits == 4 and not a.conventional_assumed

@@ -1,0 +1,290 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "medgemma-2-26b-a4b",
+ "name": "medgemma-2-26B-A4B-it",
+ "provider": "google",
+ "hf_repo": "google/medgemma-2-26B-A4B-it",
+ "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+ "variant": "instruct",
+ "released": "2026-12-01",
+ "params_total": 25805936206,
+ "params_active": 4000000000,
+ "params_active_source": "name",
+ "context_max": null,
+ "native_bits": null,
+ "license": {
+  "name": "other",
+  "url": null,
+  "commercial": null,
+  "note": null
+ },
+ "tags": [
+  "transformers",
+  "safetensors",
+  "gemma4",
+  "image-text-to-text",
+  "conversational",
+  "endpoints_compatible"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "auto",
+ "status": "needs_token",
+ "superseded_by": null,
+ "notes": [
+  "config.json unavailable (gated or missing); architecture assumed conventional"
+ ],
+ "four_bit_native": false,
+ "architecture": null,
+ "quants": [
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ2_XXS",
+   "bits": 3.08,
+   "size_gb": 9.92,
+   "size_bytes": 9922307520,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ2_M",
+   "bits": 3.1,
+   "size_gb": 10.01,
+   "size_bytes": 10014755392,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q2_K_XL",
+   "bits": 3.27,
+   "size_gb": 10.55,
+   "size_bytes": 10546818880,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ3_XXS",
+   "bits": 3.5,
+   "size_gb": 11.29,
+   "size_bytes": 11289541696,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-IQ3_S",
+   "bits": 3.54,
+   "size_gb": 11.42,
+   "size_bytes": 11416419392,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q3_K_M",
+   "bits": 3.95,
+   "size_gb": 12.73,
+   "size_bytes": 12728374080,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q3_K_XL",
+   "bits": 4.0,
+   "size_gb": 12.91,
+   "size_bytes": 12907061952,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "Q4_K_M",
+   "bits": 5.08,
+   "size_gb": 16.39,
+   "size_bytes": 16392451136,
+   "quantizer": "ggml-org",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q4_K_XL",
+   "bits": 5.27,
+   "size_gb": 17.01,
+   "size_bytes": 17010980672,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q5_K_XL",
+   "bits": 6.58,
+   "size_gb": 21.22,
+   "size_bytes": 21217769280,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "Q6_K",
+   "bits": 7.18,
+   "size_gb": 23.17,
+   "size_bytes": 23172478016,
+   "quantizer": "ggml-org",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q6_K_XL",
+   "bits": 7.22,
+   "size_gb": 23.3,
+   "size_bytes": 23295391552,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "Q8_0",
+   "bits": 8.33,
+   "size_gb": 26.86,
+   "size_bytes": 26859860832,
+   "quantizer": "ggml-org",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "UD-Q8_K_XL",
+   "bits": 8.57,
+   "size_gb": 27.64,
+   "size_bytes": 27636233024,
+   "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "BF16",
+   "bits": 15.66,
+   "size_gb": 50.51,
+   "size_bytes": 50505136992,
+   "quantizer": "ggml-org",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "url": "https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF",
+   "format": "gguf",
+   "label": "BF16",
+   "bits": 15.66,
+   "size_gb": 50.51,
+   "size_bytes": 50505137920,
+   "quantizer": "unsloth",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "repo": "google/medgemma-2-26B-A4B-it",
+   "url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 51.61,
+   "size_bytes": 51612009348,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-12-05"
+  }
+ ],
+ "reference": {
+  "q4": {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "label": "Q4_K_M"
+  },
+  "q8": {
+   "repo": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+   "label": "Q8_0"
+  },
+  "mlx4": null,
+  "native": {
+   "repo": "google/medgemma-2-26B-A4B-it",
+   "label": "BF16"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": null,
+  "dspark": null
+ },
+ "timestamps": {
+  "first_seen": "2026-12-05T11:44:20.058056+00:00",
+  "last_checked": "2026-12-07T13:02:52.566684+00:00",
+  "last_changed": "2026-12-05T11:44:20.058056+00:00"
+ },
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "f813b10de4cd788d"
+}

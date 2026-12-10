@@ -27,18 +27,42 @@ PLAIN_FAMILIES = {
     "F16": "f16", "BF16": "f16", "FP16": "f16", "F32": "f16",
     "MXFP4": "mxfp4", "MXFP4_MOE": "mxfp4", "NVFP4": "mxfp4", "FP4": "mxfp4",
 }
-ARCH_CLASSES = ("dense", "moe", "moe_hybrid", "moe_latent", "deepseek_v4", "flash_next")
+ARCH_CLASSES = ("dense", "moe", "moe_hybrid", "moe_latent", "deepseek_v4", "flash_next", "looped")
 MLX_GROUPS = ("dense", "small_active_moe_m4plus", "small_active_moe_pre_m4", "moe_other")
 # the groups whose MLX fixed cost is the expert-layer rule (mlx_expert_ms) when factors carry it
 EXPERT_LAYER_GROUPS = ("small_active_moe_m4plus", "small_active_moe_pre_m4")
 SMALL_ACTIVE_B = 6.0
 CONTEXT_UNIT = 32768
 # architectures whose n-gram table Mac engines keep on the SSD when they run an MLX file, with the table's share of the
-# file (memory.ts / constants.ts:NGRAM_TABLES): Qwen 3.8 Flash Next, 51B of 180B parameters
-NGRAM_TABLES = (("qwen4_exp", 0.283),)
+# file (memory.ts / constants.ts:NGRAM_TABLES): Qwen 3.8 Flash Next, 51B of 180B parameters; Qwen 4 35B-A3B, 11.52 of
+# the 32.15 GB mlx-community 4-bit file (its per-layer n-gram embedding, read from the file's tensor table)
+NGRAM_TABLES = (("qwen4_exp", 0.283), ("qwen4_moe", 0.358))
+# GGUF files whose n-gram table llama.cpp reads from the SSD on any machine, with the table's GB and format in each file
+# (constants.ts:NGRAM_TABLE_FILES): DeepSeek V4.1 Flash, 196.6B table parameters, sizes from each file's tensor table
+NGRAM_TABLE_FILES = (
+    ("deepseek_v41", 196_613_849_600, (
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-IQ1_S", 110.6, "IQ4_NL"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-IQ1_M", 110.6, "IQ4_NL"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-IQ2_XXS", 135.17, "Q5_K"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-Q2_K_XL", 135.17, "Q5_K"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-IQ3_XXS", 161.28, "Q6_K"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-IQ3_S", 161.28, "Q6_K"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-Q3_K_XL", 202.76, "MXFP8"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-Q4_K_XL", 202.76, "MXFP8"),
+        ("unsloth/DeepSeek-V4.1-Flash-1017-GGUF", "UD-Q8_K_XL", 202.76, "MXFP8"),
+        ("ggml-org/DeepSeek-V4.1-Flash-1017-GGUF", "Q2_K_S", 110.6, "IQ4_NL"),
+        ("ggml-org/DeepSeek-V4.1-Flash-1017-GGUF", "Q2_K", 110.6, "IQ4_NL"),
+    )),
+)
 # sparse-attention architectures and the cached tokens their attention reads per generated token on MLX
-# (constants.ts:SPARSE_ATTENTION): Qwen 3.8 Flash Next's index picks 2,048 for each attention layer (indexer_budget)
-SPARSE_ATTENTION = (("qwen4_exp", 2048),)
+# (constants.ts:SPARSE_ATTENTION): Qwen 3.8 Flash Next's and Qwen 4's index picks 2,048 for each attention layer
+# (indexer_budget in both configs)
+SPARSE_ATTENTION = (("qwen4_exp", 2048), ("qwen4_moe", 2048))
+# architectures whose small-mixture MLX cost per expert layer is fitted on their own rows, as a ratio to the chip
+# generation's rate, instead of joining the generation's fit (speed.ts:EXPERT_LAYER_OWN_RATIO): Qwen 4 35B-A3B runs its
+# 40 expert layers at about 0.4 of the rate every other small mixture on an M5 Max fits to. The ratio applies only on
+# the chips its train rows ran on: the held-out M5 Pro, M4 and M1 Pro runs sit at or above the generic rate
+EXPERT_LAYER_OWN_RATIO = ("qwen4_moe",)
 
 
 def quant_family(label: str, fmt: str | None = None) -> str:
@@ -49,7 +73,7 @@ def quant_family(label: str, fmt: str | None = None) -> str:
 
 
 def arch_class(arch: dict | None, override: str | None = None) -> str:
-    """dense | moe | moe_hybrid | moe_latent | deepseek_v4 | flash_next (speed.ts:archClassOf)."""
+    """dense | moe | moe_hybrid | moe_latent | deepseek_v4 | flash_next | looped (speed.ts:archClassOf)."""
     if override in ARCH_CLASSES:
         return override
     if not arch:
@@ -73,12 +97,38 @@ def ngram_table_share(arch: dict | None) -> float:
     return next((share for prefix, share in NGRAM_TABLES if model_type.startswith(prefix)), 0.0)
 
 
-def table_on_ssd_gb(size_gb: float, fmt: str, arch: dict | None, loader: str = "mlx") -> float:
-    """The GB of a plain file's n-gram table that an MLX engine leaves on the SSD; GGUF files and other loaders keep it
-    in memory (memory.ts:tableOnSsdGb)."""
+def file_table(repo: str | None, label: str | None, fmt: str, arch: dict | None) -> tuple[float, str, int] | None:
+    """A listed GGUF file's n-gram table as (GB, format, table parameters), or None (memory.ts:fileTableOf)."""
+    if fmt != "gguf" or not repo or not label:
+        return None
+    model_type = str((arch or {}).get("model_type") or "")
+    for prefix, params, files in NGRAM_TABLE_FILES:
+        if model_type.startswith(prefix):
+            for f_repo, f_label, gb, table_format in files:
+                if f_repo == repo and f_label == label:
+                    return gb, table_format, params
+    return None
+
+
+def table_on_ssd_gb(size_gb: float, fmt: str, arch: dict | None, loader: str = "mlx", repo: str | None = None,
+                    label: str | None = None) -> float:
+    """The GB of a plain file's n-gram table that stays on the SSD: a listed GGUF file on any loader, an MLX file of a
+    table architecture on an MLX engine; other GGUF files and loaders keep it in memory (memory.ts:tableOnSsdGb)."""
+    listed = file_table(repo, label, fmt, arch)
+    if listed:
+        return listed[0]
     if fmt != "mlx" or loader != "mlx":
         return 0.0
     return size_gb * ngram_table_share(arch)
+
+
+def read_bits(bits: float | None, size_gb: float, fmt: str, arch: dict | None, params_total: int | None,
+              repo: str | None = None, label: str | None = None) -> float | None:
+    """Bits per weight a generated token reads: a listed file less its n-gram table (memory.ts:readBits)."""
+    listed = file_table(repo, label, fmt, arch)
+    if not listed or not params_total or params_total <= listed[2] or bits is None:
+        return bits
+    return (size_gb - listed[0]) * 1e9 * 8 / (params_total - listed[2])
 
 
 def sparse_budget(arch: dict | None) -> int | None:
@@ -155,27 +205,46 @@ def expert_layer_rate(el: dict, chip: str) -> float | None:
     return rates[f"M{gens[0]}"]["value"]
 
 
-def mlx_expert_ms(sm: dict, chip: str, moe_layers: int | None) -> float | None:
-    """The MLX fixed cost of a small mixture: expert layers × the chip generation's ms per layer (speed.ts:mlxExpertMs).
-    None when the factors carry no expert-layer block or the model's layer count is unknown."""
+def expert_ratio_key(model_type: str | None) -> str | None:
+    """The EXPERT_LAYER_OWN_RATIO prefix a model type falls under, or None (speed.ts:expertRatioKey)."""
+    mt = str(model_type or "")
+    return next((p for p in EXPERT_LAYER_OWN_RATIO if mt.startswith(p)), None)
+
+
+def mlx_expert_ms(sm: dict, chip: str, moe_layers: int | None, model_type: str | None = None) -> float | None:
+    """The MLX fixed cost of a small mixture: expert layers × the chip generation's ms per layer, × the architecture's own
+    fitted ratio when it has one (by_architecture) (speed.ts:mlxExpertMs). None when the factors carry no expert-layer
+    block or the model's layer count is unknown."""
     el = (sm.get("mlx") or {}).get("expert_layer")
     if not el or not moe_layers:
         return None
     rate = expert_layer_rate(el, chip)
-    return None if rate is None else moe_layers * rate
+    if rate is None:
+        return None
+    return moe_layers * rate * expert_ratio(el, chip, model_type)
+
+
+def expert_ratio(el: dict, chip: str, model_type: str | None) -> float:
+    """An architecture's own expert-layer ratio on a chip its train rows ran on (prefix match: "M5 Max" covers both GPU
+    bins), else 1 (speed.ts:expertRatioOn)."""
+    key = expert_ratio_key(model_type)
+    entry = (el.get("by_architecture") or {}).get(key) if key else None
+    if not entry or not any(chip.strip().startswith(c) for c in entry.get("chips") or []):
+        return 1.0
+    return float(entry["value"])
 
 
 def decode_ms(profile: dict, bandwidth_gbs: float, gb: float, fam: str, cls: str, runtime: str, group: str,
               attention: str, context_tokens: int, sm: dict, platform: str = "apple", mlx_ctx: str = "pre_m5",
-              chip: str = "", moe_layers: int | None = None, budget: int | None = None) -> float:
+              chip: str = "", moe_layers: int | None = None, budget: int | None = None, model_type: str | None = None) -> float:
     """Milliseconds per generated token under the floor model. `runtime` is 'mlx' or anything else (GGUF path);
     `mlx_ctx` is the chip's MLX context-cost group (mlx_context_group); `chip` and `moe_layers` feed the expert-layer
     rule for small mixtures on MLX; `budget` is a sparse model's (sparse_budget), and `gb` must count the cache over
-    attended_tokens(context_tokens, runtime, budget)."""
+    attended_tokens(context_tokens, runtime, budget); `model_type` picks an architecture's own expert-layer ratio."""
     b_eff = profile["b_eff_ratio"] * bandwidth_gbs
     read = gb / b_eff * 1000 * read_factor(sm, fam, platform)
     is_mlx = runtime == "mlx"
-    expert = mlx_expert_ms(sm, chip, moe_layers) if is_mlx and group in EXPERT_LAYER_GROUPS else None
+    expert = mlx_expert_ms(sm, chip, moe_layers, model_type) if is_mlx and group in EXPERT_LAYER_GROUPS else None
     if expert is not None:
         fixed = expert
     else:
@@ -241,6 +310,9 @@ def prefill_constant(pf: dict, chip: str, gpu_cores: int | None, platform: str =
     by_chip = pf["by_chip"]
     if chip in by_chip:
         return by_chip[chip]["value"], "measured", None
+    # an RTX Spark (N1X) borrows the DGX Spark's constant, the same GPU design (prefill.ts:prefillConstant)
+    if platform == "cuda" and chip.split(" (")[0] == "N1X" and "DGX Spark" in by_chip:
+        return by_chip["DGX Spark"]["value"], "assumed", None
     return None, "none", None
 
 

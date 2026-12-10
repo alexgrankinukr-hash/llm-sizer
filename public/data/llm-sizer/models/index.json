@@ -1,9 +1,51 @@
 {
  "schema": "llm-sizer/models v1",
- "generated_at": "2026-11-09T11:17:01+00:00",
- "count": 122,
- "featured_count": 23,
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "count": 178,
+ "featured_count": 31,
  "models": [
+  {
+   "id": "qwen4-35b-a3b",
+   "name": "Qwen 4 35B-A3B",
+   "provider": "Qwen",
+   "hf_repo": "Qwen/Qwen4-35B-A3B",
+   "released": "2026-12-03",
+   "params_total_b": 56.82,
+   "params_active_b": 3.0,
+   "context_max": 1048576,
+   "featured": true,
+   "tier": "laptop",
+   "rank": 1,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": true,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 21.27,
+    "q4_gb": 36.08,
+    "q8_gb": 59.99,
+    "native_gb": 113.65
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 66,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "da080273a14977af"
+  },
   {
    "id": "qwen3.8-27b",
    "name": "Qwen 3.8 27B",
@@ -15,7 +57,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "laptop",
-   "rank": 1,
+   "rank": 2,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -41,10 +83,52 @@
     "mlx",
     "safetensors"
    ],
-   "quant_count": 73,
+   "quant_count": 74,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "e9db0a936cf3ae8e"
+   "detail_sha": "641303f1ab1e4911"
+  },
+  {
+   "id": "inkling-2-mini",
+   "name": "Inkling 2 Mini (26B-A5B)",
+   "provider": "thinkingmachines",
+   "hf_repo": "thinkingmachines/Inkling-2-Mini",
+   "released": "2026-11-17",
+   "params_total_b": 26.39,
+   "params_active_b": 5.4,
+   "context_max": 1048576,
+   "featured": true,
+   "tier": "laptop",
+   "rank": 3,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": true,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 7.76,
+    "q4_gb": 17.48,
+    "q8_gb": 27.82,
+    "native_gb": 20.16
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 69,
+   "four_bit_native": true,
+   "has_special_build": false,
+   "detail_sha": "49ab2ffc19736f85"
   },
   {
    "id": "qwen3.6-35b-a3b",
@@ -57,7 +141,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "laptop",
-   "rank": 2,
+   "rank": 4,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -86,7 +170,7 @@
    "quant_count": 72,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "6c6a6db2f9f9130d"
+   "detail_sha": "0522fca6bcc55463"
   },
   {
    "id": "gemma-4-12b",
@@ -99,7 +183,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "laptop",
-   "rank": 3,
+   "rank": 5,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -128,7 +212,7 @@
    "quant_count": 70,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "46aa1a6bccca3d74"
+   "detail_sha": "920e318054a8c4e3"
   },
   {
    "id": "gemma-4-26b-a4b",
@@ -141,7 +225,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "laptop",
-   "rank": 4,
+   "rank": 6,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -170,7 +254,7 @@
    "quant_count": 73,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "07af40aef2f746e2"
+   "detail_sha": "e86ebe01dee627fd"
   },
   {
    "id": "gemma-4-e4b",
@@ -183,7 +267,7 @@
    "context_max": 131072,
    "featured": true,
    "tier": "laptop",
-   "rank": 5,
+   "rank": 7,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -212,7 +296,7 @@
    "quant_count": 69,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "feba2a84c6c136be"
+   "detail_sha": "a6fb85e7d4112949"
   },
   {
    "id": "gpt-oss-20b",
@@ -225,7 +309,7 @@
    "context_max": 131072,
    "featured": true,
    "tier": "laptop",
-   "rank": 6,
+   "rank": 8,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -254,7 +338,7 @@
    "quant_count": 49,
    "four_bit_native": true,
    "has_special_build": false,
-   "detail_sha": "dd8b669fe9bbaf17"
+   "detail_sha": "a0729a465adc8771"
   },
   {
    "id": "muse-glimmer-30b",
@@ -267,7 +351,7 @@
    "context_max": 131072,
    "featured": true,
    "tier": "laptop",
-   "rank": 7,
+   "rank": 9,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -296,7 +380,90 @@
    "quant_count": 57,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "08dac28c920389c6"
+   "detail_sha": "4cfbe0be5ad58d15"
+  },
+  {
+   "id": "minicpm-v-4.7-35b-a3b",
+   "name": "MiniCPM-V 4.7 35B-A3B",
+   "provider": "openbmb",
+   "hf_repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
+   "released": "2026-10-07",
+   "params_total_b": 35.21,
+   "params_active_b": 3.0,
+   "context_max": 262144,
+   "featured": true,
+   "tier": "laptop",
+   "rank": 10,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 10.79,
+    "q4_gb": 22.32,
+    "q8_gb": 36.91,
+    "native_gb": 70.43
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 50,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "53efd7f7b15fb4cd"
+  },
+  {
+   "id": "flint",
+   "name": "Flint (40B-A2.5B)",
+   "provider": "RecursiveSI",
+   "hf_repo": "RecursiveSI/flint",
+   "released": "2026-10-21",
+   "params_total_b": 39.79,
+   "params_active_b": 2.5,
+   "context_max": 262144,
+   "featured": true,
+   "tier": "laptop",
+   "rank": 11,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": true,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 14336,
+   "sizes": {
+    "min_gb": 11.35,
+    "q4_gb": 24.17,
+    "q8_gb": 42.35,
+    "native_gb": 79.58
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 42,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "db4be23bc9780895"
   },
   {
    "id": "gemma-4-31b",
@@ -309,7 +476,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "studio",
-   "rank": 8,
+   "rank": 12,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -338,7 +505,7 @@
    "quant_count": 75,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "4440bf28ac16f912"
+   "detail_sha": "e5375ee55d65ffc8"
   },
   {
    "id": "qwen3-coder-next",
@@ -351,7 +518,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "studio",
-   "rank": 9,
+   "rank": 13,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -380,7 +547,7 @@
    "quant_count": 88,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "5e41c4e9cb513d42"
+   "detail_sha": "d00057b758c52f6b"
   },
   {
    "id": "gpt-oss-120b",
@@ -393,7 +560,7 @@
    "context_max": 131072,
    "featured": true,
    "tier": "studio",
-   "rank": 10,
+   "rank": 14,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -422,7 +589,7 @@
    "quant_count": 40,
    "four_bit_native": true,
    "has_special_build": false,
-   "detail_sha": "e9f26a8084d2742c"
+   "detail_sha": "2ec33993e7d02774"
   },
   {
    "id": "mistral-small-4-119b-2603",
@@ -435,7 +602,7 @@
    "context_max": 1048576,
    "featured": true,
    "tier": "studio",
-   "rank": 11,
+   "rank": 15,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -464,20 +631,20 @@
    "quant_count": 60,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "0bd253656bd2157c"
+   "detail_sha": "64f80081d324072c"
   },
   {
-   "id": "nvidia-nemotron-3-super-120b-a12b",
-   "name": "Nemotron 3 Super 120B-A12B",
+   "id": "nvidia-nemotron-3.5-super-vl-120b-a12b",
+   "name": "Nemotron 3.5 Super VL 120B-A12B",
    "provider": "nvidia",
-   "hf_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-   "released": "2026-03-10",
-   "params_total_b": 123.61,
+   "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "released": "2026-10-12",
+   "params_total_b": 124.45,
    "params_active_b": 12.0,
-   "context_max": 262144,
+   "context_max": 1048576,
    "featured": true,
    "tier": "studio",
-   "rank": 12,
+   "rank": 16,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -489,24 +656,65 @@
    "accel": {
     "mtp": true,
     "dflash": false,
-    "dspark": false
+    "dspark": true
    },
    "kv_bytes_per_token_8bit": 4096,
    "sizes": {
-    "min_gb": 46.38,
-    "q4_gb": 86.05,
-    "q8_gb": 128.47,
-    "native_gb": 247.23
+    "min_gb": 46.14,
+    "q4_gb": 70.1,
+    "q8_gb": 131.61,
+    "native_gb": 248.91
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 17,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "6dd7fa8cb67db70d"
+  },
+  {
+   "id": "qwen3.5-122b-a10b",
+   "name": "Qwen 3.5 122B-A10B",
+   "provider": "Qwen",
+   "hf_repo": "Qwen/Qwen3.5-122B-A10B",
+   "released": "2026-02-24",
+   "params_total_b": 125.09,
+   "params_active_b": 10.0,
+   "context_max": 262144,
+   "featured": true,
+   "tier": "studio",
+   "rank": 17,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": true,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 12288,
+   "sizes": {
+    "min_gb": 28.9,
+    "q4_gb": 74.21,
+    "q8_gb": 129.87,
+    "native_gb": 250.17
    },
    "formats": [
     "gguf",
     "mlx",
     "safetensors"
    ],
-   "quant_count": 62,
+   "quant_count": 64,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "bcc5a9685e225b4f"
+   "detail_sha": "a5130c3a969cfa76"
   },
   {
    "id": "mistral-medium-3.5-128b",
@@ -519,7 +727,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "studio",
-   "rank": 13,
+   "rank": 18,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -548,7 +756,7 @@
    "quant_count": 54,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "e6f5836553b79ab1"
+   "detail_sha": "391c987c28aa0862"
   },
   {
    "id": "qwen3.8-flash-next",
@@ -561,7 +769,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "studio",
-   "rank": 14,
+   "rank": 19,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -590,7 +798,7 @@
    "quant_count": 51,
    "four_bit_native": false,
    "has_special_build": true,
-   "detail_sha": "a44541b9bd60564f"
+   "detail_sha": "0bb62927a9cd8cb1"
   },
   {
    "id": "deepseek-v4-flash-0731",
@@ -603,7 +811,7 @@
    "context_max": 1048576,
    "featured": true,
    "tier": "studio",
-   "rank": 15,
+   "rank": 20,
    "gated": "false",
    "status": "active",
    "license": "mit",
@@ -631,7 +839,7 @@
    "quant_count": 19,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "c152a4af9074acdb"
+   "detail_sha": "1ccbe22c4f6fadc4"
   },
   {
    "id": "glm-5.3-flash",
@@ -644,7 +852,7 @@
    "context_max": 1048576,
    "featured": true,
    "tier": "studio",
-   "rank": 16,
+   "rank": 21,
    "gated": "false",
    "status": "active",
    "license": "mit",
@@ -673,7 +881,7 @@
    "quant_count": 19,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "2cd853b038be5173"
+   "detail_sha": "12491446f1eb268b"
   },
   {
    "id": "qwen3.5-397b-a17b",
@@ -686,7 +894,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "studio",
-   "rank": 17,
+   "rank": 22,
    "gated": "false",
    "status": "active",
    "license": "apache-2.0",
@@ -715,20 +923,20 @@
    "quant_count": 71,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "7037eb6d1033e5f6"
+   "detail_sha": "e063fb22a58d4747"
   },
   {
-   "id": "minimax-m3",
-   "name": "MiniMax M3",
+   "id": "minimax-m3.1-flash",
+   "name": "MiniMax M3.1 Flash",
    "provider": "MiniMaxAI",
-   "hf_repo": "MiniMaxAI/MiniMax-M3",
-   "released": "2026-06-02",
-   "params_total_b": 427.04,
+   "hf_repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "released": "2026-10-17",
+   "params_total_b": 428.0,
    "params_active_b": 23.0,
    "context_max": 1048576,
    "featured": true,
    "tier": "studio",
-   "rank": 18,
+   "rank": 23,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -738,26 +946,26 @@
    "moe": true,
    "assumed": true,
    "accel": {
-    "mtp": true,
-    "dflash": false,
-    "dspark": true
+    "mtp": false,
+    "dflash": true,
+    "dspark": false
    },
    "kv_bytes_per_token_8bit": 61440,
    "sizes": {
-    "min_gb": 90.53,
-    "q4_gb": 261.28,
-    "q8_gb": 453.61,
-    "native_gb": 854.18
+    "min_gb": 129.36,
+    "q4_gb": 249.4,
+    "q8_gb": 259.08,
+    "native_gb": 250.12
    },
    "formats": [
     "gguf",
     "mlx",
     "safetensors"
    ],
-   "quant_count": 50,
+   "quant_count": 11,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "98c857a157d37019"
+   "detail_sha": "3d9b9a3a9ad92fe6"
   },
   {
    "id": "nvidia-nemotron-3-ultra-550b-a55b",
@@ -770,7 +978,7 @@
    "context_max": 262144,
    "featured": true,
    "tier": "frontier",
-   "rank": 19,
+   "rank": 24,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -798,24 +1006,66 @@
    "quant_count": 25,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "3bbaa2b688e05047"
+   "detail_sha": "b1b1befabc3674fd"
   },
   {
-   "id": "glm-5.2",
-   "name": "GLM-5.2",
+   "id": "inkling-2-small",
+   "name": "Inkling 2 Small (594B-A17B)",
+   "provider": "thinkingmachines",
+   "hf_repo": "thinkingmachines/Inkling-2-Small",
+   "released": "2026-11-04",
+   "params_total_b": 594.05,
+   "params_active_b": 17.0,
+   "context_max": 1048576,
+   "featured": true,
+   "tier": "frontier",
+   "rank": 25,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 127.52,
+    "q4_gb": 368.98,
+    "q8_gb": 386.51,
+    "native_gb": 393.48
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 36,
+   "four_bit_native": true,
+   "has_special_build": false,
+   "detail_sha": "7fb92457e17f3348"
+  },
+  {
+   "id": "glm-5.3",
+   "name": "GLM-5.3",
    "provider": "zai-org",
-   "hf_repo": "zai-org/GLM-5.2",
-   "released": "2026-06-16",
+   "hf_repo": "zai-org/GLM-5.3",
+   "released": "2026-08-25",
    "params_total_b": 753.33,
    "params_active_b": 40.3,
    "context_max": 1048576,
    "featured": true,
    "tier": "frontier",
-   "rank": 20,
+   "rank": 26,
    "gated": "false",
    "status": "active",
-   "license": "mit",
-   "commercial": true,
+   "license": "other",
+   "commercial": null,
    "arch": "mla",
    "hybrid": false,
    "moe": true,
@@ -830,30 +1080,71 @@
     "min_gb": 216.72,
     "q4_gb": 467.29,
     "q8_gb": 801.36,
-    "native_gb": 1506.67
+    "native_gb": 755.63
    },
    "formats": [
     "gguf",
     "mlx",
     "safetensors"
    ],
-   "quant_count": 28,
+   "quant_count": 15,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "1d62f85bfabf9909"
+   "detail_sha": "bc85c92f47260aee"
   },
   {
-   "id": "kimi-k2.6",
-   "name": "Kimi K2.6",
-   "provider": "moonshotai",
-   "hf_repo": "moonshotai/Kimi-K2.6",
-   "released": "2026-04-14",
-   "params_total_b": 1026.88,
-   "params_active_b": 32.0,
-   "context_max": 262144,
+   "id": "deepseek-v4.1-flash-1017",
+   "name": "DeepSeek V4.1 Flash (1017)",
+   "provider": "deepseek-ai",
+   "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "released": "2026-10-17",
+   "params_total_b": 763.21,
+   "params_active_b": 25.17,
+   "context_max": 1048576,
    "featured": true,
    "tier": "frontier",
-   "rank": 21,
+   "rank": 27,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "latent",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 23040,
+   "sizes": {
+    "min_gb": 232.98,
+    "q4_gb": 500.71,
+    "q8_gb": 508.38,
+    "native_gb": 510.3
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 12,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "86e5480e217713db"
+  },
+  {
+   "id": "mistral-large-4-1t-a52b",
+   "name": "Mistral Large 4 (1T-A52B)",
+   "provider": "mistralai",
+   "hf_repo": "mistralai/Mistral-Large-4-1T-A52B",
+   "released": "2026-09-30",
+   "params_total_b": 1000.0,
+   "params_active_b": 52.0,
+   "context_max": 1048576,
+   "featured": true,
+   "tier": "frontier",
+   "rank": 28,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -861,27 +1152,28 @@
    "arch": "mla",
    "hybrid": false,
    "moe": true,
-   "assumed": false,
+   "assumed": true,
    "accel": {
     "mtp": false,
-    "dflash": true,
-    "dspark": true
+    "dflash": false,
+    "dspark": false
    },
-   "kv_bytes_per_token_8bit": 35136,
+   "kv_bytes_per_token_8bit": 41472,
    "sizes": {
-    "min_gb": 207.4,
-    "q4_gb": 583.71,
-    "q8_gb": 594.54,
-    "native_gb": 595.18
+    "min_gb": 233.01,
+    "q4_gb": 634.8,
+    "q8_gb": 1115.15,
+    "native_gb": 1060.55
    },
    "formats": [
     "gguf",
+    "mlx",
     "safetensors"
    ],
-   "quant_count": 21,
+   "quant_count": 23,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "387603653c858a53"
+   "detail_sha": "67a7937fa4f342ea"
   },
   {
    "id": "deepseek-v4-pro-0813",
@@ -894,7 +1186,7 @@
    "context_max": 1048576,
    "featured": true,
    "tier": "frontier",
-   "rank": 22,
+   "rank": 29,
    "gated": "false",
    "status": "active",
    "license": "mit",
@@ -922,7 +1214,7 @@
    "quant_count": 3,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "84aff1fd1bd4597f"
+   "detail_sha": "0bc962ca0e7f2a5c"
   },
   {
    "id": "kimi-k3",
@@ -935,7 +1227,7 @@
    "context_max": 1048576,
    "featured": true,
    "tier": "frontier",
-   "rank": 23,
+   "rank": 30,
    "gated": "false",
    "status": "active",
    "license": "other",
@@ -963,7 +1255,47 @@
    "quant_count": 8,
    "four_bit_native": true,
    "has_special_build": false,
-   "detail_sha": "2fe2a6e9e4e89fcb"
+   "detail_sha": "453b35838015ac10"
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "provider": "moonshotai",
+   "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+   "released": "2026-11-02",
+   "params_total_b": 2780.11,
+   "params_active_b": 104.0,
+   "context_max": 1048576,
+   "featured": true,
+   "tier": "frontier",
+   "rank": 31,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "mla",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": true,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 13824,
+   "sizes": {
+    "min_gb": 1561.29,
+    "q4_gb": null,
+    "q8_gb": null,
+    "native_gb": 1561.29
+   },
+   "formats": [
+    "safetensors"
+   ],
+   "quant_count": 1,
+   "four_bit_native": true,
+   "has_special_build": false,
+   "detail_sha": "0157f794aa64c5ad"
   },
   {
    "id": "apex-35b-v1.0",
@@ -1004,7 +1336,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "fdac20ae6045e89b"
+   "detail_sha": "a92443b6cc621484"
   },
   {
    "id": "arete-27b",
@@ -1087,7 +1419,7 @@
    "quant_count": 30,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "8369f3ca7fbe35d9"
+   "detail_sha": "b457a733ef1e8509"
   },
   {
    "id": "basal-omni-1.0-ultra",
@@ -1172,6 +1504,170 @@
    "detail_sha": "16818276481be661"
   },
   {
+   "id": "cadence-9b",
+   "name": "cadence-9b",
+   "provider": "abhisheke203",
+   "hf_repo": "abhisheke203/cadence-9b",
+   "released": "2026-12-06",
+   "params_total_b": 8.95,
+   "params_active_b": 8.95,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": null,
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.53,
+    "q4_gb": 5.8,
+    "q8_gb": 9.53,
+    "native_gb": 17.91
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "fa76361008ded353"
+  },
+  {
+   "id": "canwrite-preview-31b",
+   "name": "CanWrite-Preview-31B",
+   "provider": "MochiC",
+   "hf_repo": "MochiC/CanWrite-Preview-31B",
+   "released": "2026-11-29",
+   "params_total_b": 31.27,
+   "params_active_b": 31.27,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 81920,
+   "sizes": {
+    "min_gb": 9.16,
+    "q4_gb": 19.52,
+    "q8_gb": 32.64,
+    "native_gb": 62.55
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "f383ef11e512ea1c"
+  },
+  {
+   "id": "clairic",
+   "name": "clairic",
+   "provider": "Cloudflare",
+   "hf_repo": "Cloudflare/clairic",
+   "released": "2026-10-16",
+   "params_total_b": 27.78,
+   "params_active_b": 27.78,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 16.38,
+    "q4_gb": 16.38,
+    "q8_gb": null,
+    "native_gb": 55.85
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 2,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "46c3e7072872b1fe"
+  },
+  {
+   "id": "clairic-flash",
+   "name": "clairic-flash",
+   "provider": "Cloudflare",
+   "hf_repo": "Cloudflare/clairic-flash",
+   "released": "2026-11-12",
+   "params_total_b": 9.65,
+   "params_active_b": 9.65,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 6.22,
+    "q4_gb": 6.22,
+    "q8_gb": null,
+    "native_gb": 19.57
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 2,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "cede53bdc6499bb2"
+  },
+  {
    "id": "clef",
    "name": "clef",
    "provider": "Cloudflare",
@@ -1211,7 +1707,7 @@
    "quant_count": 24,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "915b55832a79410e"
+   "detail_sha": "f06385032d0ebb53"
   },
   {
    "id": "clef-flash",
@@ -1253,7 +1749,7 @@
    "quant_count": 24,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "b10a2bf03705be2d"
+   "detail_sha": "c031105fda80c205"
   },
   {
    "id": "clover-35b-a3b-preview",
@@ -1294,7 +1790,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "cf234fb204094e12"
+   "detail_sha": "93fa6cc871e324d0"
   },
   {
    "id": "computer-10",
@@ -1379,6 +1875,48 @@
    "detail_sha": "df56fe80879e0907"
   },
   {
+   "id": "daisyrose-27b",
+   "name": "DaisyRose-27B",
+   "provider": "RadixArk",
+   "hf_repo": "RadixArk/DaisyRose-27B",
+   "released": "2026-11-18",
+   "params_total_b": 27.78,
+   "params_active_b": 27.78,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 8.76,
+    "q4_gb": 17.33,
+    "q8_gb": 29.05,
+    "native_gb": 55.56
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 27,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "b7856c23e35e17bd"
+  },
+  {
    "id": "darwin-27b-rsi",
    "name": "Darwin-27B-RSI",
    "provider": "FINAL-Bench",
@@ -1417,7 +1955,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "00707cbd95344288"
+   "detail_sha": "eba45ac17730ec03"
   },
   {
    "id": "deepseek-v4.1-flash",
@@ -1460,47 +1998,6 @@
    "detail_sha": "54d53614720ecb38"
   },
   {
-   "id": "deepseek-v4.1-flash-1017",
-   "name": "DeepSeek-V4.1-Flash-1017",
-   "provider": "deepseek-ai",
-   "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-   "released": "2026-10-17",
-   "params_total_b": 763.21,
-   "params_active_b": 25.17,
-   "context_max": 1048576,
-   "featured": false,
-   "tier": null,
-   "rank": null,
-   "gated": "false",
-   "status": "active",
-   "license": "mit",
-   "commercial": true,
-   "arch": "latent",
-   "hybrid": false,
-   "moe": true,
-   "assumed": true,
-   "accel": {
-    "mtp": true,
-    "dflash": false,
-    "dspark": false
-   },
-   "kv_bytes_per_token_8bit": 23040,
-   "sizes": {
-    "min_gb": 232.98,
-    "q4_gb": 500.71,
-    "q8_gb": 508.38,
-    "native_gb": 510.3
-   },
-   "formats": [
-    "gguf",
-    "safetensors"
-   ],
-   "quant_count": 10,
-   "four_bit_native": false,
-   "has_special_build": false,
-   "detail_sha": "91a553a71e166f98"
-  },
-  {
    "id": "deepseek-v4-flash",
    "name": "DeepSeek-V4-Flash",
    "provider": "deepseek-ai",
@@ -1540,7 +2037,7 @@
    "quant_count": 30,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "e39f84f046e9e6fe"
+   "detail_sha": "ede71ff232546ec7"
   },
   {
    "id": "deepseek-v4-flash-vision-exp",
@@ -1581,7 +2078,7 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "1f8a61957ec56b4a"
+   "detail_sha": "46331e980f39d5bf"
   },
   {
    "id": "deepseek-v4-pro",
@@ -1622,7 +2119,48 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "58e714944a8c923f"
+   "detail_sha": "a085d9d2ede5d5b0"
+  },
+  {
+   "id": "deepseek-v4-pro-qwen3.5-9b",
+   "name": "DeepSeek-V4-Pro-Qwen3.5-9B",
+   "provider": "Jackrong",
+   "hf_repo": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B",
+   "released": "2026-07-19",
+   "params_total_b": 9.65,
+   "params_active_b": 9.65,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 5.95,
+    "q4_gb": 5.95,
+    "q8_gb": 10.43,
+    "native_gb": 19.31
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 5,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "be2cea9141226c1e"
   },
   {
    "id": "devstral-small-2-24b-2512",
@@ -1664,14 +2202,138 @@
    "quant_count": 65,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "6fd9aff5aa66443c"
+   "detail_sha": "9b99a584b560ea99"
   },
   {
-   "id": "flint",
-   "name": "flint",
+   "id": "dr-tulu2-4b",
+   "name": "DR-Tulu2-4B",
+   "provider": "allenai",
+   "hf_repo": "allenai/DR-Tulu2-4B",
+   "released": "2026-11-30",
+   "params_total_b": 4.54,
+   "params_active_b": 4.54,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 1.59,
+    "q4_gb": 2.74,
+    "q8_gb": 4.48,
+    "native_gb": 9.08
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "d9caf1aa79615dbb"
+  },
+  {
+   "id": "ergo",
+   "name": "Ergo",
+   "provider": "Amazon-FMR",
+   "hf_repo": "Amazon-FMR/Ergo",
+   "released": "2026-11-23",
+   "params_total_b": 1105.55,
+   "params_active_b": 73.65,
+   "context_max": 1048576,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 131072,
+   "sizes": {
+    "min_gb": 621.97,
+    "q4_gb": 621.97,
+    "q8_gb": null,
+    "native_gb": 626.06
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 2,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "bb144c622b43577f"
+  },
+  {
+   "id": "eurollm-22b-2512",
+   "name": "EuroLLM-22B-Instruct-2512",
+   "provider": "utter-project",
+   "hf_repo": "utter-project/EuroLLM-22B-Instruct-2512",
+   "released": "2025-12-05",
+   "params_total_b": 22.64,
+   "params_active_b": 22.64,
+   "context_max": null,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "auto",
+   "status": "needs_token",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 110592,
+   "sizes": {
+    "min_gb": 7.01,
+    "q4_gb": 13.66,
+    "q8_gb": 24.06,
+    "native_gb": 45.27
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 32,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "635c834a6467697e"
+  },
+  {
+   "id": "flint-v1.1",
+   "name": "flint-v1.1",
    "provider": "RecursiveSI",
-   "hf_repo": "RecursiveSI/flint",
-   "released": "2026-10-21",
+   "hf_repo": "RecursiveSI/flint-v1.1",
+   "released": "2026-12-02",
    "params_total_b": 39.79,
    "params_active_b": 1.87,
    "context_max": 262144,
@@ -1693,19 +2355,20 @@
    },
    "kv_bytes_per_token_8bit": 14336,
    "sizes": {
-    "min_gb": 11.35,
+    "min_gb": 11.4,
     "q4_gb": 24.17,
     "q8_gb": 42.35,
     "native_gb": 79.58
    },
    "formats": [
     "gguf",
+    "mlx",
     "safetensors"
    ],
-   "quant_count": 42,
+   "quant_count": 45,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "23b37f282cffdd28"
+   "detail_sha": "0a2b29876d10b4f1"
   },
   {
    "id": "flux-3-image-klein-pup",
@@ -1747,7 +2410,7 @@
    "quant_count": 9,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "3ef7225d07fc431d"
+   "detail_sha": "1e42b5fedac77f62"
   },
   {
    "id": "frognano-4b-2609",
@@ -1829,17 +2492,17 @@
    "quant_count": 7,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "a662d35ef57baeba"
+   "detail_sha": "8e09337433b32edb"
   },
   {
-   "id": "glm-5.3",
-   "name": "GLM-5.3",
-   "provider": "zai-org",
-   "hf_repo": "zai-org/GLM-5.3",
-   "released": "2026-08-25",
-   "params_total_b": 753.33,
-   "params_active_b": 54.03,
-   "context_max": 1048576,
+   "id": "glide-9b",
+   "name": "GLiDE-9B",
+   "provider": "fastino",
+   "hf_repo": "fastino/GLiDE-9B",
+   "released": "2026-11-01",
+   "params_total_b": 7.94,
+   "params_active_b": 7.94,
+   "context_max": 262144,
    "featured": false,
    "tier": null,
    "rank": null,
@@ -1847,6 +2510,47 @@
    "status": "active",
    "license": "other",
    "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.54,
+    "q4_gb": 5.84,
+    "q8_gb": 9.55,
+    "native_gb": 15.88
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "e9bc2b19f0cc31eb"
+  },
+  {
+   "id": "glm-5.2",
+   "name": "GLM-5.2",
+   "provider": "zai-org",
+   "hf_repo": "zai-org/GLM-5.2",
+   "released": "2026-06-16",
+   "params_total_b": 753.33,
+   "params_active_b": 40.3,
+   "context_max": 1048576,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
    "arch": "mla",
    "hybrid": false,
    "moe": true,
@@ -1854,24 +2558,24 @@
    "accel": {
     "mtp": true,
     "dflash": true,
-    "dspark": false
+    "dspark": true
    },
    "kv_bytes_per_token_8bit": 44928,
    "sizes": {
     "min_gb": 216.72,
     "q4_gb": 467.29,
     "q8_gb": 801.36,
-    "native_gb": 755.63
+    "native_gb": 1506.67
    },
    "formats": [
     "gguf",
     "mlx",
     "safetensors"
    ],
-   "quant_count": 14,
+   "quant_count": 28,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "455016eff93e3961"
+   "detail_sha": "bb256428fe7f5654"
   },
   {
    "id": "hemmingway-1",
@@ -1912,7 +2616,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "8a233b7b45d6b39b"
+   "detail_sha": "9fb19bc634c579cb"
   },
   {
    "id": "hemmingway-1.5",
@@ -1956,6 +2660,170 @@
    "detail_sha": "fa67e9ef33316d69"
   },
   {
+   "id": "holo2-4b",
+   "name": "Holo2-4B",
+   "provider": "Hcompany",
+   "hf_repo": "Hcompany/Holo2-4B",
+   "released": "2025-11-10",
+   "params_total_b": 4.44,
+   "params_active_b": 4.44,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": false,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 73728,
+   "sizes": {
+    "min_gb": 3.09,
+    "q4_gb": 3.09,
+    "q8_gb": 5.1,
+    "native_gb": 9.65
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 4,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "b40f554eeb304819"
+  },
+  {
+   "id": "holo-3.1-0.8b",
+   "name": "Holo-3.1-0.8B",
+   "provider": "Hcompany",
+   "hf_repo": "Hcompany/Holo-3.1-0.8B",
+   "released": "2026-05-29",
+   "params_total_b": 1.11,
+   "params_active_b": 1.11,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 6144,
+   "sizes": {
+    "min_gb": 0.63,
+    "q4_gb": 0.63,
+    "q8_gb": 1.0,
+    "native_gb": 2.21
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 5,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "682844df795ffef9"
+  },
+  {
+   "id": "holo-3.1-4b",
+   "name": "Holo-3.1-4B",
+   "provider": "Hcompany",
+   "hf_repo": "Hcompany/Holo-3.1-4B",
+   "released": "2026-05-29",
+   "params_total_b": 5.17,
+   "params_active_b": 5.17,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.03,
+    "q4_gb": 3.03,
+    "q8_gb": 5.14,
+    "native_gb": 10.35
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 4,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "7af30a349220cfe5"
+  },
+  {
+   "id": "holo4-27b",
+   "name": "Holo4-27B",
+   "provider": "Hcompany",
+   "hf_repo": "Hcompany/Holo4-27B",
+   "released": "2026-09-24",
+   "params_total_b": 27.36,
+   "params_active_b": 27.36,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "cc-by-nc-4.0",
+   "commercial": false,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 16.05,
+    "q4_gb": 16.05,
+    "q8_gb": 29.5,
+    "native_gb": 54.71
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 3,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "771abc5d064748b8"
+  },
+  {
    "id": "holo4-35b-a3b",
    "name": "Holo4-35B-A3B",
    "provider": "Hcompany",
@@ -1989,12 +2857,54 @@
    },
    "formats": [
     "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 28,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "e0366a48eb645f91"
+  },
+  {
+   "id": "hy4-flash",
+   "name": "Hy4-flash",
+   "provider": "tencent",
+   "hf_repo": "tencent/Hy4-flash",
+   "released": "2026-11-17",
+   "params_total_b": 220.25,
+   "params_active_b": 10.43,
+   "context_max": 1048576,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "mla",
+   "hybrid": true,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 6912,
+   "sizes": {
+    "min_gb": 70.9,
+    "q4_gb": 141.9,
+    "q8_gb": 232.82,
+    "native_gb": 440.52
+   },
+   "formats": [
+    "gguf",
     "safetensors"
    ],
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "840a6f226eabbd87"
+   "detail_sha": "d47b11f0f2acf868"
   },
   {
    "id": "hy4-preview",
@@ -2159,6 +3069,47 @@
    "four_bit_native": false,
    "has_special_build": false,
    "detail_sha": "11d224527798441e"
+  },
+  {
+   "id": "inkling-2-mini-unbound",
+   "name": "Inkling-2-Mini-Unbound",
+   "provider": "nokeepai",
+   "hf_repo": "nokeepai/Inkling-2-Mini-Unbound",
+   "released": "2026-11-21",
+   "params_total_b": 26.39,
+   "params_active_b": 3.46,
+   "context_max": null,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 49152,
+   "sizes": {
+    "min_gb": 10.32,
+    "q4_gb": 18.66,
+    "q8_gb": 27.82,
+    "native_gb": 20.66
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 25,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "69273495c8fde2cb"
   },
   {
    "id": "jevk5",
@@ -2452,6 +3403,47 @@
    "detail_sha": "a96b9fff038908b1"
   },
   {
+   "id": "kimi-k2.6",
+   "name": "Kimi-K2.6",
+   "provider": "moonshotai",
+   "hf_repo": "moonshotai/Kimi-K2.6",
+   "released": "2026-04-14",
+   "params_total_b": 1026.88,
+   "params_active_b": 32.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "mla",
+   "hybrid": false,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": true,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 35136,
+   "sizes": {
+    "min_gb": 207.4,
+    "q4_gb": 583.71,
+    "q8_gb": 594.54,
+    "native_gb": 595.18
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 21,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "ca9f93712bfc87c3"
+  },
+  {
    "id": "kolibri-1",
    "name": "Kolibri-1",
    "provider": "Aleph-Alpha",
@@ -2490,7 +3482,7 @@
    "quant_count": 28,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "786a6ee254cfab4e"
+   "detail_sha": "fcddc17bf4a54f82"
   },
   {
    "id": "kronumos-kairos-v2",
@@ -2654,7 +3646,7 @@
    "quant_count": 23,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "3f977f3509448f37"
+   "detail_sha": "8866f975b08f94ec"
   },
   {
    "id": "lensvlm-9b",
@@ -2736,7 +3728,7 @@
    "quant_count": 62,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "92dd944e73ffac51"
+   "detail_sha": "02653b4d3deee705"
   },
   {
    "id": "lfm3-1.7b",
@@ -2774,10 +3766,10 @@
     "gguf",
     "safetensors"
    ],
-   "quant_count": 26,
+   "quant_count": 29,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "c1926f46539121df"
+   "detail_sha": "667c673142342afb"
   },
   {
    "id": "lfm3-omni-2b",
@@ -2818,7 +3810,7 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "6145a1a8af8d513a"
+   "detail_sha": "c84fe1c623f37f47"
   },
   {
    "id": "lfm3-vl-2b",
@@ -2859,7 +3851,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "e4906085b203f460"
+   "detail_sha": "b9792a209ecec944"
   },
   {
    "id": "lightonocr-3-1b",
@@ -3067,6 +4059,129 @@
    "detail_sha": "8726fb82cb68dd18"
   },
   {
+   "id": "ling-3.2-air",
+   "name": "Ling-3.2-air",
+   "provider": "inclusionAI",
+   "hf_repo": "inclusionAI/Ling-3.2-air",
+   "released": "2026-11-23",
+   "params_total_b": 127.92,
+   "params_active_b": 6.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "mla",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 24192,
+   "sizes": {
+    "min_gb": 29.8,
+    "q4_gb": 80.39,
+    "q8_gb": 135.63,
+    "native_gb": 129.28
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 27,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "df68ec4730bb92e9"
+  },
+  {
+   "id": "lingsante-3.1-air-vl",
+   "name": "LingSante-3.1-air-VL",
+   "provider": "inclusionAI",
+   "hf_repo": "inclusionAI/LingSante-3.1-air-VL",
+   "released": "2026-11-19",
+   "params_total_b": 124.85,
+   "params_active_b": 5.94,
+   "context_max": 131072,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "mla",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 24192,
+   "sizes": {
+    "min_gb": 28.07,
+    "q4_gb": 78.66,
+    "q8_gb": 132.37,
+    "native_gb": 249.71
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 27,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "d69bc15e993c5f04"
+  },
+  {
+   "id": "liquidcode-2.5-24b-a2b",
+   "name": "LiquidCode-2.5-24B-A2B",
+   "provider": "ItachiSan",
+   "hf_repo": "ItachiSan/LiquidCode-2.5-24B-A2B",
+   "released": "2026-11-03",
+   "params_total_b": 23.97,
+   "params_active_b": 2.0,
+   "context_max": 131072,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 7.49,
+    "q4_gb": 15.35,
+    "q8_gb": 25.49,
+    "native_gb": 53.42
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 25,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "480dd636cc01f0db"
+  },
+  {
    "id": "llama-4-maverick-17b-128e",
    "name": "Llama-4-Maverick-17B-128E-Instruct",
    "provider": "meta-llama",
@@ -3106,7 +4221,89 @@
    "quant_count": 31,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "ea29942259b34dc6"
+   "detail_sha": "a0db7811aa06c046"
+  },
+  {
+   "id": "lumine2",
+   "name": "Lumine2",
+   "provider": "LumineResearch",
+   "hf_repo": "LumineResearch/Lumine2",
+   "released": "2026-12-02",
+   "params_total_b": 9.65,
+   "params_active_b": 9.65,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 10.43,
+    "q4_gb": null,
+    "q8_gb": 10.43,
+    "native_gb": 19.31
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 3,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "99308de62dde1211"
+  },
+  {
+   "id": "lunar-huntress-0.1",
+   "name": "Lunar-Huntress-0.1",
+   "provider": "Husky110",
+   "hf_repo": "Husky110/Lunar-Huntress-0.1",
+   "released": "2026-10-25",
+   "params_total_b": 31.27,
+   "params_active_b": 31.27,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 81920,
+   "sizes": {
+    "min_gb": 9.16,
+    "q4_gb": 19.52,
+    "q8_gb": 32.64,
+    "native_gb": 62.55
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "7e893c7e44698c5c"
   },
   {
    "id": "lythri-4b-a2b",
@@ -3147,7 +4344,7 @@
    "quant_count": 23,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "ba349859478603f9"
+   "detail_sha": "1eafacb21aab5e18"
   },
   {
    "id": "lythri-tada-4b",
@@ -3230,6 +4427,88 @@
    "four_bit_native": false,
    "has_special_build": false,
    "detail_sha": "80531c42158f6707"
+  },
+  {
+   "id": "medgemma-2-26b-a4b",
+   "name": "medgemma-2-26B-A4B-it",
+   "provider": "google",
+   "hf_repo": "google/medgemma-2-26B-A4B-it",
+   "released": "2026-12-01",
+   "params_total_b": 25.81,
+   "params_active_b": 4.0,
+   "context_max": null,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "auto",
+   "status": "needs_token",
+   "license": "other",
+   "commercial": null,
+   "arch": "assumed",
+   "hybrid": false,
+   "moe": false,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": null,
+   "sizes": {
+    "min_gb": 9.92,
+    "q4_gb": 16.39,
+    "q8_gb": 26.86,
+    "native_gb": 51.61
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 17,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "f813b10de4cd788d"
+  },
+  {
+   "id": "medgemma-2-e4b",
+   "name": "medgemma-2-E4B-it",
+   "provider": "google",
+   "hf_repo": "google/medgemma-2-E4B-it",
+   "released": "2026-12-01",
+   "params_total_b": 8.0,
+   "params_active_b": 8.0,
+   "context_max": null,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "auto",
+   "status": "needs_token",
+   "license": "other",
+   "commercial": null,
+   "arch": "assumed",
+   "hybrid": false,
+   "moe": false,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": null,
+   "sizes": {
+    "min_gb": 3.55,
+    "q4_gb": 5.65,
+    "q8_gb": 8.0,
+    "native_gb": 15.99
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 13,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "33cbdf7b402d7ff9"
   },
   {
    "id": "mellum2.1-12b-a2.5b-thinking",
@@ -3353,7 +4632,7 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "321eae011f475cb2"
+   "detail_sha": "0def04395943aa5f"
   },
   {
    "id": "mimo-v2.6-flash-rl",
@@ -3362,7 +4641,7 @@
    "hf_repo": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
    "released": "2026-09-21",
    "params_total_b": 310.76,
-   "params_active_b": 17.42,
+   "params_active_b": 15.0,
    "context_max": 1048576,
    "featured": false,
    "tier": null,
@@ -3394,7 +4673,7 @@
    "quant_count": 3,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "f01611fa2944426e"
+   "detail_sha": "64a76b819339bed7"
   },
   {
    "id": "mimo-v2.6-pro-mopd",
@@ -3477,6 +4756,47 @@
    "four_bit_native": false,
    "has_special_build": false,
    "detail_sha": "174f22c6aea0cd18"
+  },
+  {
+   "id": "minicpm5-15b-a2.5b",
+   "name": "MiniCPM5-15B-A2.5B",
+   "provider": "openbmb",
+   "hf_repo": "openbmb/MiniCPM5-15B-A2.5B",
+   "released": "2026-11-18",
+   "params_total_b": 15.0,
+   "params_active_b": 2.5,
+   "context_max": 524288,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 14336,
+   "sizes": {
+    "min_gb": 5.29,
+    "q4_gb": 9.78,
+    "q8_gb": 15.97,
+    "native_gb": 30.01
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 24,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "c8604bcc1742caa6"
   },
   {
    "id": "minicpm5-1b",
@@ -3603,55 +4923,13 @@
    "detail_sha": "313bda2b51ab9980"
   },
   {
-   "id": "minicpm-v-4.7-35b-a3b",
-   "name": "MiniCPM-V-4.7-35B-A3B",
-   "provider": "openbmb",
-   "hf_repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
-   "released": "2026-10-07",
-   "params_total_b": 35.21,
-   "params_active_b": 3.0,
-   "context_max": 262144,
-   "featured": false,
-   "tier": null,
-   "rank": null,
-   "gated": "false",
-   "status": "active",
-   "license": "apache-2.0",
-   "commercial": true,
-   "arch": "gqa",
-   "hybrid": true,
-   "moe": true,
-   "assumed": false,
-   "accel": {
-    "mtp": true,
-    "dflash": false,
-    "dspark": true
-   },
-   "kv_bytes_per_token_8bit": 10240,
-   "sizes": {
-    "min_gb": 10.79,
-    "q4_gb": 22.32,
-    "q8_gb": 36.91,
-    "native_gb": 70.43
-   },
-   "formats": [
-    "gguf",
-    "mlx",
-    "safetensors"
-   ],
-   "quant_count": 34,
-   "four_bit_native": false,
-   "has_special_build": false,
-   "detail_sha": "03c491523515296d"
-  },
-  {
-   "id": "minimax-m3.1-flash",
-   "name": "MiniMax-M3.1-Flash",
+   "id": "minimax-m3",
+   "name": "MiniMax-M3",
    "provider": "MiniMaxAI",
-   "hf_repo": "MiniMaxAI/MiniMax-M3.1-Flash",
-   "released": "2026-10-17",
-   "params_total_b": 220.49,
-   "params_active_b": 25.5,
+   "hf_repo": "MiniMaxAI/MiniMax-M3",
+   "released": "2026-06-02",
+   "params_total_b": 427.04,
+   "params_active_b": 23.0,
    "context_max": 1048576,
    "featured": false,
    "tier": null,
@@ -3665,24 +4943,26 @@
    "moe": true,
    "assumed": true,
    "accel": {
-    "mtp": false,
-    "dflash": true,
-    "dspark": false
+    "mtp": true,
+    "dflash": false,
+    "dspark": true
    },
    "kv_bytes_per_token_8bit": 61440,
    "sizes": {
-    "min_gb": 250.12,
-    "q4_gb": null,
-    "q8_gb": 250.12,
-    "native_gb": 250.12
+    "min_gb": 90.53,
+    "q4_gb": 261.28,
+    "q8_gb": 453.61,
+    "native_gb": 854.18
    },
    "formats": [
+    "gguf",
+    "mlx",
     "safetensors"
    ],
-   "quant_count": 1,
+   "quant_count": 50,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "283cd927f08fe772"
+   "detail_sha": "79285646b06cff4e"
   },
   {
    "id": "mlexpert",
@@ -3723,7 +5003,7 @@
    "quant_count": 26,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "2b3f917b33692636"
+   "detail_sha": "158d0491067a8af3"
   },
   {
    "id": "molmo2-8b",
@@ -3765,6 +5045,88 @@
    "four_bit_native": false,
    "has_special_build": false,
    "detail_sha": "e6ad7527ee0457c2"
+  },
+  {
+   "id": "molmoweb2-4b",
+   "name": "molmoweb2_4B",
+   "provider": "allenai",
+   "hf_repo": "allenai/molmoweb2_4B",
+   "released": "2026-11-30",
+   "params_total_b": 4.54,
+   "params_active_b": 4.54,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 1.59,
+    "q4_gb": 2.74,
+    "q8_gb": 4.48,
+    "native_gb": 9.08
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "a209f3e9d2c21ed1"
+  },
+  {
+   "id": "molmoweb2-9b",
+   "name": "molmoweb2_9B",
+   "provider": "allenai",
+   "hf_repo": "allenai/molmoweb2_9B",
+   "released": "2026-11-30",
+   "params_total_b": 9.41,
+   "params_active_b": 9.41,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.53,
+    "q4_gb": 5.8,
+    "q8_gb": 9.53,
+    "native_gb": 18.82
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "f1712bba342374a6"
   },
   {
    "id": "muse-spark-open-816b-a42b",
@@ -3973,6 +5335,88 @@
    "detail_sha": "8f3468187288e7b8"
   },
   {
+   "id": "nex-n2.6",
+   "name": "Nex-N2.6",
+   "provider": "nex-agi",
+   "hf_repo": "nex-agi/Nex-N2.6",
+   "released": "2026-11-10",
+   "params_total_b": 321.32,
+   "params_active_b": 19.84,
+   "context_max": 1048576,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "mla",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 5632,
+   "sizes": {
+    "min_gb": 74.85,
+    "q4_gb": 200.83,
+    "q8_gb": 341.5,
+    "native_gb": 328.34
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 25,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "99cf2c70d9992544"
+  },
+  {
+   "id": "nvidia-nemotron-3.5-bolt-74b-a9b",
+   "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B",
+   "provider": "nvidia",
+   "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+   "released": "2026-10-09",
+   "params_total_b": 74.89,
+   "params_active_b": 9.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 4096,
+   "sizes": {
+    "min_gb": 18.51,
+    "q4_gb": 50.22,
+    "q8_gb": 78.85,
+    "native_gb": 149.77
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 15,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "41392c3cdd9ae04e"
+  },
+  {
    "id": "nvidia-nemotron-3.5-bolt-e4b",
    "name": "NVIDIA-Nemotron-3.5-Bolt-E4B",
    "provider": "nvidia",
@@ -4012,7 +5456,7 @@
    "quant_count": 39,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "221ed13308ace216"
+   "detail_sha": "40a4de47d40640e0"
   },
   {
    "id": "nvidia-nemotron-3.5-lightning-30b-a3b",
@@ -4053,7 +5497,7 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "d7bca08bbe1f299c"
+   "detail_sha": "ac9b59ff2929fc46"
   },
   {
    "id": "nvidia-nemotron-3-nano-30b-a3b",
@@ -4094,7 +5538,90 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "993304c7794436fb"
+   "detail_sha": "513d90ae2aa233a8"
+  },
+  {
+   "id": "nvidia-nemotron-3-super-120b-a12b",
+   "name": "NVIDIA-Nemotron-3-Super-120B-A12B",
+   "provider": "nvidia",
+   "hf_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "released": "2026-03-10",
+   "params_total_b": 123.61,
+   "params_active_b": 12.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 4096,
+   "sizes": {
+    "min_gb": 46.38,
+    "q4_gb": 86.05,
+    "q8_gb": 128.47,
+    "native_gb": 247.23
+   },
+   "formats": [
+    "gguf",
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 62,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "85a9122a0c5f5a60"
+  },
+  {
+   "id": "nvidia-nemotron-labs-dory1.0-4b",
+   "name": "NVIDIA-Nemotron-Labs-Dory1.0-4B",
+   "provider": "nvidia",
+   "hf_repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+   "released": "2026-10-16",
+   "params_total_b": 3.98,
+   "params_active_b": 3.98,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 92160,
+   "sizes": {
+    "min_gb": 4.22,
+    "q4_gb": null,
+    "q8_gb": 4.22,
+    "native_gb": 7.95
+   },
+   "formats": [
+    "mlx",
+    "safetensors"
+   ],
+   "quant_count": 2,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "04b18ae07488cd67"
   },
   {
    "id": "occamy-1.0",
@@ -4135,7 +5662,89 @@
    "quant_count": 54,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "84824390922908c0"
+   "detail_sha": "7e03bda4cafa7787"
+  },
+  {
+   "id": "oc-e-non-v1",
+   "name": "Oc-e-Non-v1",
+   "provider": "p-e-w",
+   "hf_repo": "p-e-w/Oc-e-Non-v1",
+   "released": "2026-11-06",
+   "params_total_b": 4.02,
+   "params_active_b": 4.02,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 73728,
+   "sizes": {
+    "min_gb": 1.49,
+    "q4_gb": 2.59,
+    "q8_gb": 4.28,
+    "native_gb": 8.04
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "8e301857abab03a6"
+  },
+  {
+   "id": "omnidimen-e",
+   "name": "OmniDimen-e",
+   "provider": "OmniDimen",
+   "hf_repo": "OmniDimen/OmniDimen-e",
+   "released": "2026-12-03",
+   "params_total_b": 27.36,
+   "params_active_b": 27.36,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 8.55,
+    "q4_gb": 17.14,
+    "q8_gb": 28.6,
+    "native_gb": 54.71
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "f0664e52e53c4f51"
   },
   {
    "id": "onejev-0.8b",
@@ -4220,6 +5829,47 @@
    "detail_sha": "d213e7e1022085b8"
   },
   {
+   "id": "openfrognano-4b",
+   "name": "OpenFrogNano-4B",
+   "provider": "Tiiny",
+   "hf_repo": "Tiiny/OpenFrogNano-4B",
+   "released": "2026-12-03",
+   "params_total_b": 4.54,
+   "params_active_b": 4.54,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 1.59,
+    "q4_gb": 2.74,
+    "q8_gb": 4.48,
+    "native_gb": 9.08
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "66b055440136ef6f"
+  },
+  {
    "id": "orion-26b-a4b-v1.1",
    "name": "Orion-26B-A4B-v1.1",
    "provider": "TheDrummer",
@@ -4299,7 +5949,89 @@
    "quant_count": 37,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "9113c8677751d315"
+   "detail_sha": "28729fa77eac202f"
+  },
+  {
+   "id": "pictor-27b",
+   "name": "Pictor-27B",
+   "provider": "CodeImageGen",
+   "hf_repo": "CodeImageGen/Pictor-27B",
+   "released": "2026-11-27",
+   "params_total_b": 26.9,
+   "params_active_b": 26.9,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 8.79,
+    "q4_gb": 17.38,
+    "q8_gb": 29.05,
+    "native_gb": 53.79
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "ad6a0681d2a698d9"
+  },
+  {
+   "id": "qwen3.5-4b",
+   "name": "Qwen3.5-4B",
+   "provider": "Qwen",
+   "hf_repo": "Qwen/Qwen3.5-4B",
+   "released": "2026-02-27",
+   "params_total_b": 4.66,
+   "params_active_b": 4.66,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": true,
+    "dspark": true
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.03,
+    "q4_gb": 3.03,
+    "q8_gb": 4.48,
+    "native_gb": 9.32
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 4,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "764c9d96292d0c7e"
   },
   {
    "id": "qwen3.6-27b",
@@ -4340,7 +6072,89 @@
    "quant_count": 4,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "16157d153de826f6"
+   "detail_sha": "93628ba37d08a6a4"
+  },
+  {
+   "id": "qwen3.6-35b-a3b-flexible-template",
+   "name": "Qwen3.6-35B-A3B-flexible-chat-template",
+   "provider": "distil-labs",
+   "hf_repo": "distil-labs/Qwen3.6-35B-A3B-flexible-chat-template",
+   "released": "2026-11-25",
+   "params_total_b": 35.95,
+   "params_active_b": 3.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 11.27,
+    "q4_gb": 22.8,
+    "q8_gb": 37.81,
+    "native_gb": 71.9
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "1d80105b0d058493"
+  },
+  {
+   "id": "qwen3.8-27b-flexible-template",
+   "name": "Qwen3.8-27B-flexible-chat-template",
+   "provider": "distil-labs",
+   "hf_repo": "distil-labs/Qwen3.8-27B-flexible-chat-template",
+   "released": "2026-11-25",
+   "params_total_b": 27.78,
+   "params_active_b": 27.78,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 32768,
+   "sizes": {
+    "min_gb": 8.79,
+    "q4_gb": 17.38,
+    "q8_gb": 29.05,
+    "native_gb": 55.56
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "81ae5ba668da77ad"
   },
   {
    "id": "qwopus3.8-27b-coder-flash",
@@ -4382,7 +6196,48 @@
    "quant_count": 29,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "34c2e67a285d0d2f"
+   "detail_sha": "dc9375700f991960"
+  },
+  {
+   "id": "rein-npc-4b",
+   "name": "Rein-NPC-4B",
+   "provider": "jmc0",
+   "hf_repo": "jmc0/Rein-NPC-4B",
+   "released": "2026-11-08",
+   "params_total_b": 5.3,
+   "params_active_b": 5.3,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 2.01,
+    "q4_gb": 3.24,
+    "q8_gb": 5.3,
+    "native_gb": 10.59
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "39232e3e871a34bc"
   },
   {
    "id": "rostam-s1-4b",
@@ -4423,7 +6278,7 @@
    "quant_count": 23,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "5329287d1817f61d"
+   "detail_sha": "4b1f865eecbec2fa"
   },
   {
    "id": "rubio-27b",
@@ -4508,6 +6363,88 @@
    "detail_sha": "ce89cde384dd21d0"
   },
   {
+   "id": "s5-nano",
+   "name": "S5-nano",
+   "provider": "maritaca-ai",
+   "hf_repo": "maritaca-ai/S5-nano",
+   "released": "2026-11-02",
+   "params_total_b": 4.66,
+   "params_active_b": 4.66,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 1.65,
+    "q4_gb": 2.8,
+    "q8_gb": 4.62,
+    "native_gb": 9.32
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "7b1aaa19ab1aeeed"
+  },
+  {
+   "id": "sage-evolve-35b",
+   "name": "Sage-Evolve-35B",
+   "provider": "internlm",
+   "hf_repo": "internlm/Sage-Evolve-35B",
+   "released": "2026-12-03",
+   "params_total_b": 35.95,
+   "params_active_b": 4.16,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 11.27,
+    "q4_gb": 21.62,
+    "q8_gb": 37.81,
+    "native_gb": 71.9
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "31c39efd6e1770eb"
+  },
+  {
    "id": "scarlet-shadow-31b",
    "name": "Scarlet-Shadow-31B",
    "provider": "Vortex5",
@@ -4590,6 +6527,129 @@
    "detail_sha": "11d1ad7be9217392"
   },
   {
+   "id": "sico-gui-4b",
+   "name": "Sico-GUI-4B",
+   "provider": "microsoft",
+   "hf_repo": "microsoft/Sico-GUI-4B",
+   "released": "2026-12-04",
+   "params_total_b": 4.54,
+   "params_active_b": 4.54,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 1.59,
+    "q4_gb": 2.74,
+    "q8_gb": 4.48,
+    "native_gb": 9.08
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "9c911bfae24d4798"
+  },
+  {
+   "id": "sico-gui-9b",
+   "name": "Sico-GUI-9B",
+   "provider": "microsoft",
+   "hf_repo": "microsoft/Sico-GUI-9B",
+   "released": "2026-12-04",
+   "params_total_b": 9.41,
+   "params_active_b": 9.41,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "mit",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.53,
+    "q4_gb": 5.8,
+    "q8_gb": 9.53,
+    "native_gb": 18.82
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "d4a49283b12b3b19"
+  },
+  {
+   "id": "soma-1x-lite",
+   "name": "Soma-1X-lite",
+   "provider": "AminiTech",
+   "hf_repo": "AminiTech/Soma-1X-lite",
+   "released": "2026-11-25",
+   "params_total_b": 2.21,
+   "params_active_b": 2.21,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 6144,
+   "sizes": {
+    "min_gb": 0.73,
+    "q4_gb": 1.24,
+    "q8_gb": 2.01,
+    "native_gb": 4.43
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "188fbfc026104522"
+  },
+  {
    "id": "spark-x2.6-1.7b",
    "name": "Spark-X2.6-1.7B",
    "provider": "XHToken",
@@ -4669,7 +6729,7 @@
    "quant_count": 23,
    "four_bit_native": false,
    "has_special_build": false,
-   "detail_sha": "e6a84fac45aa7808"
+   "detail_sha": "49737498c0acaf09"
   },
   {
    "id": "step-audio-editx",
@@ -4877,6 +6937,88 @@
    "detail_sha": "3e24c9c34a9c28c2"
   },
   {
+   "id": "thinkingnuke-gemma-4-26b-a4b",
+   "name": "ThinkingNuke-gemma-4-26B-A4B",
+   "provider": "krystofmitka",
+   "hf_repo": "krystofmitka/ThinkingNuke-gemma-4-26B-A4B",
+   "released": "2026-11-15",
+   "params_total_b": 25.81,
+   "params_active_b": 4.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 20480,
+   "sizes": {
+    "min_gb": 9.9,
+    "q4_gb": 17.97,
+    "q8_gb": 26.86,
+    "native_gb": 51.61
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 24,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "371f0b3ef0979ad5"
+  },
+  {
+   "id": "tml-d24-varloop-research",
+   "name": "TML-d24-varloop-research",
+   "provider": "thinkingmachines",
+   "hf_repo": "thinkingmachines/TML-d24-varloop-research",
+   "released": "2026-11-18",
+   "params_total_b": 26.39,
+   "params_active_b": 3.46,
+   "context_max": null,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": false,
+   "moe": true,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 49152,
+   "sizes": {
+    "min_gb": 17.63,
+    "q4_gb": null,
+    "q8_gb": 27.82,
+    "native_gb": 20.16
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 4,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "947c8c39e76cf23d"
+  },
+  {
    "id": "unlimited-ocr-2",
    "name": "Unlimited-OCR-2",
    "provider": "baidu",
@@ -4959,6 +7101,129 @@
    "detail_sha": "0047d64307f1bbb5"
   },
   {
+   "id": "vex-35b-a3b-cyberagent",
+   "name": "Vex-35B-A3B-CyberAgent",
+   "provider": "j4n4",
+   "hf_repo": "j4n4/Vex-35B-A3B-CyberAgent",
+   "released": "2026-12-01",
+   "params_total_b": 35.11,
+   "params_active_b": 3.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": true,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 10.79,
+    "q4_gb": 22.32,
+    "q8_gb": 36.91,
+    "native_gb": 70.22
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "0278248ebefbc78b"
+  },
+  {
+   "id": "voltron-1.1-mini",
+   "name": "voltron-1.1-mini",
+   "provider": "Akahsizrr",
+   "hf_repo": "Akahsizrr/voltron-1.1-mini",
+   "released": "2026-11-23",
+   "params_total_b": 1.99,
+   "params_active_b": 1.99,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "other",
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": true,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 6144,
+   "sizes": {
+    "min_gb": 0.8,
+    "q4_gb": 1.3,
+    "q8_gb": 2.12,
+    "native_gb": 3.98
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "9477683d8f810881"
+  },
+  {
+   "id": "wemm-ecom-35b-a3b",
+   "name": "WeMM-Ecom-35B-A3B",
+   "provider": "tencent",
+   "hf_repo": "tencent/WeMM-Ecom-35B-A3B",
+   "released": "2026-11-18",
+   "params_total_b": 35.11,
+   "params_active_b": 3.0,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": "apache-2.0",
+   "commercial": true,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": true,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 10240,
+   "sizes": {
+    "min_gb": 10.79,
+    "q4_gb": 22.32,
+    "q8_gb": 36.91,
+    "native_gb": 70.21
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 26,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "ad3d9a9e14ee16ea"
+  },
+  {
    "id": "xing4.0-29b-a4b",
    "name": "Xing4.0-29B-A4B",
    "provider": "XingChen-AGI",
@@ -5039,7 +7304,48 @@
    "four_bit_native": false,
    "has_special_build": false,
    "detail_sha": "376be8b97d6e491a"
+  },
+  {
+   "id": "zoomgain-9b",
+   "name": "ZoomGain-9B",
+   "provider": "inclusionAI",
+   "hf_repo": "inclusionAI/ZoomGain-9B",
+   "released": "2026-11-10",
+   "params_total_b": 9.41,
+   "params_active_b": 9.41,
+   "context_max": 262144,
+   "featured": false,
+   "tier": null,
+   "rank": null,
+   "gated": "false",
+   "status": "active",
+   "license": null,
+   "commercial": null,
+   "arch": "gqa",
+   "hybrid": true,
+   "moe": false,
+   "assumed": false,
+   "accel": {
+    "mtp": false,
+    "dflash": false,
+    "dspark": false
+   },
+   "kv_bytes_per_token_8bit": 16384,
+   "sizes": {
+    "min_gb": 3.54,
+    "q4_gb": 5.84,
+    "q8_gb": 9.55,
+    "native_gb": 18.82
+   },
+   "formats": [
+    "gguf",
+    "safetensors"
+   ],
+   "quant_count": 23,
+   "four_bit_native": false,
+   "has_special_build": false,
+   "detail_sha": "abb6a9128fad5895"
   }
  ],
- "sha": "75984b8c2c6d0bc6"
+ "sha": "7129baa8dc478936"
 }

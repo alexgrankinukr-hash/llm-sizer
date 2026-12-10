@@ -8,8 +8,8 @@
  "variant": "instruct",
  "released": "2026-09-21",
  "params_total": 310756322688,
- "params_active": 17423478144,
- "params_active_source": "estimated",
+ "params_active": 15000000000,
+ "params_active_source": "override",
  "context_max": 1048576,
  "native_bits": 8.0,
  "license": {
@@ -44,6 +44,7 @@
  "status": "active",
  "superseded_by": null,
  "notes": [
+  "15B activated parameters of 309B, per the model card (the config-derived estimate was 17.4B).",
   "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
  ],
  "four_bit_native": false,
@@ -141,9 +142,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-23T08:29:15.090771+00:00",
-  "last_checked": "2026-11-01T10:20:06.750039+00:00",
+  "last_checked": "2026-11-30T13:20:40.445640+00:00",
   "last_changed": "2026-09-25T08:43:45.590179+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "f01611fa2944426e"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "64a76b819339bed7"
 }

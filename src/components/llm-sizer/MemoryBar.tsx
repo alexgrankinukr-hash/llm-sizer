@@ -25,17 +25,22 @@ export interface MemoryBarProps {
   scaleGb?: number;
   showLegend?: boolean;
   height?: number;
+  /** the machine's platform: off a Mac the first two reserves are the system's and what stays outside the GPU's share */
+  platform?: string;
 }
 
-export function memorySegments(b: Breakdown): { key: string; cls: string; gb: number; label: string }[] {
+const OFF_MAC_LABELS: Record<string, string> = { os: 'system', capReserve: 'outside the GPU share' };
+
+export function memorySegments(b: Breakdown, platform?: string): { key: string; cls: string; gb: number; label: string }[] {
   const n = b.machines ?? 1;
-  return MEMORY_SEGMENTS.map(([key, label]) => ({ key, cls: CLASS[key], gb: b[key] as number, label: n > 1 && PER_MACHINE.has(key) ? `${label} × ${n}` : label })).filter((s) => s.gb > 0.05);
+  const name = (key: string, label: string) => (platform && platform !== 'apple' ? (OFF_MAC_LABELS[key] ?? label) : label);
+  return MEMORY_SEGMENTS.map(([key, label]) => ({ key, cls: CLASS[key], gb: b[key] as number, label: n > 1 && PER_MACHINE.has(key) ? `${name(key, label)} × ${n}` : name(key, label) })).filter((s) => s.gb > 0.05);
 }
 
-export function MemoryBar({ breakdown: b, scaleGb, showLegend = false, height }: MemoryBarProps) {
+export function MemoryBar({ breakdown: b, scaleGb, showLegend = false, height, platform }: MemoryBarProps) {
   const total = b.ramGb + b.over;
   const scale = scaleGb && scaleGb > 0 ? scaleGb : total;
-  const segments = memorySegments(b);
+  const segments = memorySegments(b, platform);
   return (
     <div>
       <div className="relative" style={{ width: `${Math.min(100, (total / scale) * 100)}%` }}>

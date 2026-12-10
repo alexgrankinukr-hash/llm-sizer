@@ -23,18 +23,23 @@ function atlasFor(id: string, state: AppState = base, quant: MatrixColumn['colum
 const keys = (marks: BuyingMark[]) => marks.map((m) => m.key);
 
 describe('the machine set', () => {
-  it('is every row of every current machine, 31 configurations on 10 memory sizes, 29 of them priced', () => {
+  it('is every row of every current machine, 36 configurations on 10 memory sizes, 35 of them priced', () => {
     const atlas = atlasFor('qwen3.8-27b');
     const marks = atlas.builds.get('Q4')!.marks;
-    expect(marks).toHaveLength(31);
-    expect(new Set(keys(marks as BuyingMark[])).size).toBe(31);
+    expect(marks).toHaveLength(36);
+    expect(new Set(keys(marks as BuyingMark[])).size).toBe(36);
     expect(atlas.rows).toEqual([16, 24, 32, 36, 48, 64, 96, 128, 256, 512]);
-    expect(marks.filter((m) => m.priceUsd !== null)).toHaveLength(29);
-    expect(marks.find((m) => m.key === 'mac-studio-m5-ultra:512')).toMatchObject({ priceUsd: null, priceSource: 'Apple', formFactor: 'desktop' });
+    expect(marks.filter((m) => m.priceUsd !== null)).toHaveLength(35);
+    // RTX Spark laptops: five sizes over two versions of the chip, a laptop, priced from stores, not from one maker
+    expect(marks.find((m) => m.key === 'rtx-spark-laptop:64')).toMatchObject({ label: 'RTX Spark laptop · 20-core · 64 GB', short: 'RTX Spark laptop 20-core', priceUsd: 4300, priceSource: 'store prices read in October and November 2026', formFactor: 'laptop' });
+    expect(marks.filter((m) => m.key.startsWith('rtx-spark-laptop:')).map((m) => m.gb)).toEqual([24, 32, 48, 64, 128]);
+    // the one size Apple's configurator was not read for
+    expect(marks.find((m) => m.key === 'imac-m6:24')).toMatchObject({ priceUsd: null, priceSource: 'Apple' });
+    expect(marks.find((m) => m.key === 'mac-studio-m5-ultra:512')).toMatchObject({ priceUsd: 22299, priceSource: 'Apple', formFactor: 'desktop' });
     expect(marks.find((m) => m.key === 'macbook-pro-m5-max:36')).toMatchObject({ label: 'MacBook Pro · M5 Max · 32-core GPU · 36 GB', short: 'MacBook Pro M5 Max 32-core', formFactor: 'laptop', priceUsd: 4099 });
     expect(marks.find((m) => m.key === 'nvidia-dgx-spark:128')).toMatchObject({ label: 'NVIDIA DGX Spark · 128 GB', short: 'NVIDIA DGX Spark', priceUsd: 6950, priceSource: 'NVIDIA', aboutHref: '/tools/llm-sizer/about#machine-nvidia-dgx-spark' });
-    // the 64 GB Spark is on sale only from 2026-10-23, through partners: listed, unpriced
-    expect(marks.find((m) => m.key === 'nvidia-dgx-spark:64')).toMatchObject({ label: 'NVIDIA DGX Spark · 64 GB', priceUsd: null, priceSource: 'NVIDIA', formFactor: 'desktop' });
+    // the 64 GB Spark is sold through partners since 2026-10-23: NVIDIA's stated starting price
+    expect(marks.find((m) => m.key === 'nvidia-dgx-spark:64')).toMatchObject({ label: 'NVIDIA DGX Spark · 64 GB', priceUsd: 4999, priceSource: 'NVIDIA', formFactor: 'desktop' });
     expect(marks.find((m) => m.key === 'mac-mini-m6:16')?.label).toBe('Mac mini · M6 · 16 GB');
     expect(marks.every((m) => !m.discontinued && !m.custom)).toBe(true);
     expect(atlas.hasOwnMachines).toBe(false);
@@ -42,7 +47,7 @@ describe('the machine set', () => {
   it('adds the visitor\'s own machines: a custom box has no price, no form factor and no speed estimate', () => {
     const state: AppState = { ...base, customMachines: [{ name: 'Halo box', memoryGb: 128, bandwidthGbs: 256, platform: 'rocm' }] };
     const map = buyingMap(atlasFor('qwen3.8-27b', state), 'column', ANY, toggles);
-    expect(map.marks).toHaveLength(32);
+    expect(map.marks).toHaveLength(37);
     const halo = map.marks.find((m) => m.custom)!;
     // no speed figure is fine when any speed will do; a minimum it cannot be checked against is a miss
     expect(halo).toMatchObject({ key: 'custom-halo-box:128', formFactor: 'any', priceUsd: null, priceSource: null, tokS: null, status: 'fits', aboutHref: null, misses: [], qualifies: true });
@@ -51,17 +56,17 @@ describe('the machine set', () => {
     expect(at12).toMatchObject({ misses: ['unknown-speed'], qualifies: false });
     expect(markDetail(at12, { minTokS: 12, budgetUsd: null, formFactor: 'any' })).toBe('no speed estimate, so your 12 tok/s cannot be checked');
     expect(map.atlas.hasOwnMachines).toBe(true);
-    expect(map.captionParts).toContain('every current Mac and the NVIDIA DGX Spark, your machines');
+    expect(map.captionParts).toContain('every current Mac, the NVIDIA DGX Spark and RTX Spark laptops, your machines');
   });
   it('adds the older catalog machines the visitor put in the table, every size of them, after the current ones', () => {
     const state: AppState = { ...base, groups: [...base.groups, 'macbook-pro-m4-max'] };
     const map = buyingMap(atlasFor('qwen3.8-27b', state), 'column', ANY, toggles);
-    expect(map.marks).toHaveLength(35);
+    expect(map.marks).toHaveLength(40);
     const older = map.marks.filter((m) => m.discontinued);
     expect(keys(older)).toEqual(['macbook-pro-m4-max:36', 'macbook-pro-m4-max:48', 'macbook-pro-m4-max:64', 'macbook-pro-m4-max:128']);
     expect(older[3]).toMatchObject({ priceUsd: null, status: 'fits', qualifies: true, formFactor: 'laptop' });
     expect(map.atlas.hasOwnMachines).toBe(true);
-    expect(map.captionParts).toContain('every current Mac and the NVIDIA DGX Spark, your machines');
+    expect(map.captionParts).toContain('every current Mac, the NVIDIA DGX Spark and RTX Spark laptops, your machines');
   });
 });
 
@@ -106,16 +111,17 @@ describe('Qwen 3.8 27B at Q4 · 32K', () => {
     expect(byKey.get('mac-mini-m6:32')!.tokS!).toBeLessThan(7);
     expect(byKey.get('mac-mini-m6:24')).toMatchObject({ status: 'compromise', qualifies: false, wouldQualify: true, misses: ['compromise'] });
     expect(byKey.get('macbook-air-m5:16')).toMatchObject({ status: 'compromise', wouldQualify: true });
-    expect(byKey.get('imac-m4:32')).toMatchObject({ status: 'fits', band: 'painful' });
+    expect(byKey.get('imac-m6:32')).toMatchObject({ status: 'fits', band: 'usable' });
+    expect(byKey.get('macbook-pro-m6:32')).toMatchObject({ status: 'fits', band: 'usable', priceUsd: 2399, formFactor: 'laptop' });
     expect(byKey.get('mac-studio-m5-ultra:96')).toMatchObject({ status: 'fits', band: 'fast', approx: true });
     expect(map.recommendation.pick?.key).toBe('mac-mini-m6:32');
     expect(map.recommendation.alternative).toMatchObject({ mark: { key: 'macbook-air-m5:32' }, why: ['form'] });
-    expect(keys(map.recommendation.unpricedQualifying)).toEqual(['mac-studio-m5-ultra:512', 'nvidia-dgx-spark:64']);
+    expect(keys(map.recommendation.unpricedQualifying)).toEqual([]);
     expect(map.recommendation.nearest).toEqual([]);
-    // cheapest first, the unpriced last, and the card agrees with the list
+    // cheapest first (every machine that qualifies has a price now), and the card agrees with the list
     const prices = map.qualifying.map((m) => m.priceUsd);
-    expect(prices.slice(0, -2).every((p) => p !== null)).toBe(true);
-    expect(prices.slice(-2)).toEqual([null, null]);
+    expect(prices.every((p) => p !== null)).toBe(true);
+    expect(prices.slice(-2)).toEqual([9499, 22299]);
     expect(map.qualifying[0].key).toBe(map.recommendation.pick!.key);
     expect(markDetail(byKey.get('mac-mini-m6:32')!, ANY)).toBe('20.7 GB of 26.8 GB used · 6.1 GB to spare');
     expect(map.captionParts.slice(0, 3)).toEqual(['Qwen 3.8 27B at Q4 (Q4_K_M) · 32K', 'GGUF', 'cache FP16']);
@@ -147,7 +153,7 @@ describe('Qwen 3.8 27B at Q4 · 32K', () => {
     expect(nearest[1].mark.priceUsd!).toBeLessThanOrEqual(2000);
     expect(nearest[2].mark.key).toBe('mac-mini-m5-pro:24');
     expect(nearest[2].detail).toMatch(/memory-limit override/);
-    expect(map.marks.find((m) => m.key === 'mac-studio-m5-ultra:512')!.misses).toEqual(['unpriced']);
+    expect(map.marks.find((m) => m.key === 'mac-studio-m5-ultra:512')!.misses).toEqual(['price']);
   });
   it('the Q8 map shares the axis and changes the answer', () => {
     const q8 = buyingMap(atlas, 'Q8', ANY, toggles);
@@ -167,20 +173,21 @@ describe('Qwen 3.8 27B at Q4 · 32K', () => {
     expect(map.recommendation.pick).toBeNull();
     const open = buyingMap(atlasFor('qwen3.8-27b', state), 'column', ANY, toggles);
     // unpriced marks sort fastest first, then more memory first
-    expect(keys(open.recommendation.unpricedQualifying)).toEqual(['mac-studio-m5-ultra:512', 'macbook-pro-m4-max:128', 'macbook-pro-m4-max:64', 'macbook-pro-m4-max:48', 'macbook-pro-m4-max:36', 'nvidia-dgx-spark:64']);
+    expect(keys(open.recommendation.unpricedQualifying)).toEqual(['macbook-pro-m4-max:128', 'macbook-pro-m4-max:64', 'macbook-pro-m4-max:48', 'macbook-pro-m4-max:36']);
     expect(open.recommendation.pick?.key).toBe('mac-mini-m6:32');
   });
 });
 
 describe('GLM-5.3 Flash at Q4 · 32K and a model nothing runs', () => {
-  it('the 256 GB Ultra is the pick (runs, fast), the 512 GB one qualifies without a price, the 128 GB machines would qualify with a change', () => {
+  it('the 256 GB Ultra is the pick (runs, fast), the 512 GB one qualifies at $22,299, the 128 GB machines would qualify with a change', () => {
     const atlas = atlasFor('glm-5.3-flash');
     const map = buyingMap(atlas, 'column', ANY, toggles);
     expect(map.recommendation.pick).toMatchObject({ key: 'mac-studio-m5-ultra:256', priceUsd: 9499 });
     expect(map.recommendation.pick!.result.verdict).toBe('runs');
     expect(map.recommendation.pick!.tokS!).toBeGreaterThan(29);
     expect(map.recommendation.pick!.tokS!).toBeLessThan(34);
-    expect(keys(map.recommendation.unpricedQualifying)).toEqual(['mac-studio-m5-ultra:512']);
+    expect(keys(map.recommendation.unpricedQualifying)).toEqual([]);
+    expect(map.marks.find((m) => m.key === 'mac-studio-m5-ultra:512')).toMatchObject({ qualifies: true, priceUsd: 22299 });
     expect(keys(map.withChange)).toEqual(['mac-studio-m5-max:128', 'macbook-pro-m5-max:128', 'nvidia-dgx-spark:128']);
     expect(map.marks.find((m) => m.key === 'nvidia-dgx-spark:64')).toMatchObject({ status: 'no-fit', misses: ['no-fit'] });
     for (const m of map.withChange) {
@@ -325,15 +332,15 @@ describe('linked pools on the map', () => {
 
   it('a linked Spark adds a pooled mark per size (128 and 256 GB rows) at the summed price, beside the single ones', () => {
     const plain = atlasFor('glm-5.3-flash');
-    expect(plain.builds.get('Q4')!.marks).toHaveLength(31);
+    expect(plain.builds.get('Q4')!.marks).toHaveLength(36);
     const atlas = atlasFor('glm-5.3-flash', linkedState);
     const marks = atlas.builds.get('Q4')!.marks;
-    expect(marks).toHaveLength(33);
+    expect(marks).toHaveLength(38);
     const pair = marks.find((m) => m.key === 'nvidia-dgx-spark:128:x2')!;
     expect(pair).toMatchObject({ gb: 256, priceUsd: 13900, label: '2 × NVIDIA DGX Spark · 128 GB each · 256 GB pooled', short: '2 × NVIDIA DGX Spark', status: 'fits', linked: { count: 2, split: 'layer' } });
     expect(pair.tokS).toBeGreaterThan(10);
     expect(marks.find((m) => m.key === 'nvidia-dgx-spark:128')).toMatchObject({ gb: 128, priceUsd: 6950, status: 'compromise' });
-    expect(marks.find((m) => m.key === 'nvidia-dgx-spark:64:x2')).toMatchObject({ gb: 128, priceUsd: null, label: '2 × NVIDIA DGX Spark · 64 GB each · 128 GB pooled' });
+    expect(marks.find((m) => m.key === 'nvidia-dgx-spark:64:x2')).toMatchObject({ gb: 128, priceUsd: 9998, label: '2 × NVIDIA DGX Spark · 64 GB each · 128 GB pooled' });
     expect(atlas.rows).toEqual([16, 24, 32, 36, 48, 64, 96, 128, 256, 512]);
     expect(atlas.hasOwnMachines).toBe(true);
     const map = buyingMap(atlas, 'Q4', ANY, toggles);

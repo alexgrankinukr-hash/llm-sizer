@@ -218,7 +218,7 @@
       "price": { "usd": 5899.99, "what": "Microsoft's price, 128 GB / 1 TB", "as_of": "2026-10-18", "grade": "official", "sources": ["https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8"] },
       "memory_speed": { "gbs": 300, "text": "about 300 GB/s", "note": "LPDDR5X-9400 on a 256-bit bus; NVIDIA quotes 300 GB/s", "source": "https://www.storagereview.com/news/nvidia-rtx-spark-pre-orders-n1x-laptop-desktop-tdp-mxc-dgx-station-for-windows" },
       "usable": { "gb": 62.5, "text": "64 GB by default · 96 after a setting change and a restart", "note": "62.5 GB measured usable at the default", "alt": { "gb": 96, "text": "96 GB after a setting change", "when": "after the setting change" }, "source": "https://www.storagereview.com/review/microsoft-surface-laptop-ultra-for-business-review-rtx-spark-n1x" },
-      "speed": { "rule": "none", "none_reason": "Nobody has published a writing speed for these models on an RTX Spark, and the tool has no measured profile for its GPU. Tom's Hardware timed an agent task in minutes (Qwen 3.8 27B: 18.9 minutes against 24.7 for an M5 Max MacBook Pro), not tokens a second." },
+      "speed": { "rule": "none", "none_reason": "No profile is fitted for the RTX Spark's GPU, and this comparison shows only fitted profiles and published runs. The main table estimates these laptops from the DGX Spark's profile, as an assumption. Published runs on the same chip (ASUS ProArt P16, llama.cpp, Frandroid, 15 October 2026): Qwen 3.8 27B 16.0 to 16.3 tok/s, gpt-oss-120b 63.3, Qwen 3.8 Flash Next 25.6 with the GPU memory raised." },
       "measured": []
     },
     {

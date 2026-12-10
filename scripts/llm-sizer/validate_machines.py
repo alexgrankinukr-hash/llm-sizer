@@ -86,6 +86,31 @@ def validate(doc: dict) -> list[str]:
         elif price not in (None, {}):
             problems.append(f"{tag}: discontinued rows must have price_usd null")
         problems.extend(validate_gpu_bins(m, tag))
+        problems.extend(validate_gpu_memory(m, tag))
+    return problems
+
+
+def validate_gpu_memory(m: dict, tag: str) -> list[str]:
+    """gpu_memory_gb (Windows machines with one shared memory): the GPU's own memory per size as [as shipped, highest setting]."""
+    problems: list[str] = []
+    share = m.get("gpu_memory_gb")
+    if share is None:
+        return problems
+    if m["platform"] == "apple":
+        problems.append(f"{tag}: gpu_memory_gb is for non-Apple machines (macOS has its own limit rule)")
+    if not (isinstance(share, dict) and share):
+        return problems + [f"{tag}: gpu_memory_gb must be a non-empty object"]
+    for g in m["memory_options_gb"]:
+        if str(g) not in share:
+            problems.append(f"{tag}: gpu_memory_gb has no entry for {g} GB")
+    for k, v in share.items():
+        if not k.isdigit() or int(k) not in m["memory_options_gb"]:
+            problems.append(f"{tag}: gpu_memory_gb key {k} is not a memory option")
+            continue
+        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, int) and x > 0 for x in v) and v[0] <= v[1] < int(k)):
+            problems.append(f"{tag}: gpu_memory_gb {k} must be [as shipped, highest], whole GB, as shipped <= highest < the memory size")
+    if "price_source" in m and not (isinstance(m["price_source"], str) and m["price_source"].strip()):
+        problems.append(f"{tag}: price_source must be a non-empty string")
     return problems
 
 

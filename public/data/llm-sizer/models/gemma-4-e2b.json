@@ -137,8 +137,8 @@
    "first_seen": "2026-10-20"
   },
   {
-   "repo": "google/gemma-4-E2B-it",
-   "url": "https://huggingface.co/google/gemma-4-E2B-it",
+   "repo": "google/gemma-4-E2B",
+   "url": "https://huggingface.co/google/gemma-4-E2B",
    "format": "safetensors",
    "label": "BF16",
    "bits": 16.0,
@@ -150,8 +150,8 @@
    "first_seen": "2026-10-20"
   },
   {
-   "repo": "google/gemma-4-E2B",
-   "url": "https://huggingface.co/google/gemma-4-E2B",
+   "repo": "google/gemma-4-E2B-it",
+   "url": "https://huggingface.co/google/gemma-4-E2B-it",
    "format": "safetensors",
    "label": "BF16",
    "bits": 16.0,
@@ -185,9 +185,9 @@
  },
  "timestamps": {
   "first_seen": "2026-10-20T08:25:16.199323+00:00",
-  "last_checked": "2026-11-08T10:07:47.728763+00:00",
+  "last_checked": "2026-11-12T10:52:52.396374+00:00",
   "last_changed": "2026-10-20T08:25:16.199323+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "a662d35ef57baeba"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "8e09337433b32edb"
 }

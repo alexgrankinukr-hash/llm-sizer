@@ -4,7 +4,7 @@
  */
 import { CONTEXT_CHIPS, MEMORY_POLICY, Q8_REPACK_BITS, REF_4BIT, REF_8BIT, REF_MLX_4BIT, QUANTIZER_PREFERENCE, type MemoryPolicy } from './constants';
 import { findFixes, nominalBits } from './fix';
-import { availableMemory, breakdown, isSpecialBuild, loaderOn, neededMemory, tableOnSsdGb, verdictFor } from './memory';
+import { availableMemory, breakdown, fileTableOf, isSpecialBuild, loaderOn, neededMemory, tableOnSsdGb, verdictFor } from './memory';
 import { estimatePrefill } from './prefill';
 import { archClassOf, estimateSpeed, mlxContextGroupOf, speedSource } from './speed';
 import { clusterOf, dispatchCaveat } from './cluster';
@@ -12,8 +12,8 @@ import type { CellFlag, CellResult, Factors, Machine, ModelDetail, Quant, Runtim
 
 export * from './types';
 export * from './constants';
-export { availableMemory, breakdown, buffersGb, defaultCap, isSpecialBuild, kvBytesPerToken, kvCacheBytes, loaderOn, neededMemory, ngramTableShare, ramDecimalGb, residentGb, scratchGb, tableOnSsdGb, verdictFor } from './memory';
-export { accelerations, activeParams, archClassOf, attendedTokens, chipKey, estimateSpeed, feelsLike, floorMs, isMoe, mlxContextGroupOf, mlxGroupOf, quantFamilyOf, resolveChipProfile, resolveEfficiency, runtimeFactor, sparseBudgetOf, speedModelKind, speedSource, tierOf } from './speed';
+export { availableMemory, breakdown, buffersGb, defaultCap, fileTableOf, readBits, isSpecialBuild, kvBytesPerToken, kvCacheBytes, loaderOn, neededMemory, ngramTableShare, ramDecimalGb, residentGb, scratchGb, tableOnSsdGb, verdictFor } from './memory';
+export { accelerations, activeParams, archClassOf, attendedTokens, chipKey, estimateSpeed, expertRatioKey, expertRatioOn, feelsLike, floorMs, isMoe, mlxContextGroupOf, mlxGroupOf, quantFamilyOf, resolveChipProfile, resolveEfficiency, runtimeFactor, sparseBudgetOf, speedModelKind, speedSource, tierOf } from './speed';
 export { describeFix, fixCandidates, findFixes, nominalBits } from './fix';
 export { clusterMs, clusterOf, dispatchCaveat, linkClassOf, prefillClusterFactor, tensorAllowed, tensorCapable, termStatus } from './cluster';
 export type { Cluster } from './cluster';
@@ -100,7 +100,11 @@ export function evaluateCell(model: ModelDetail, machine: Machine, settings: Set
   // the n-gram table on the SSD is a fact about the build the cell reports: the ask, or the fix's build
   const loader = loaderOn(machine);
   const tableFlag = (q: Quant | SpecialBuild) => {
-    if (tableOnSsdGb(q, arch, loader) > 0) flags.push('table-on-ssd');
+    const file = fileTableOf(q, arch);
+    if (file) {
+      flags.push('table-on-ssd-lazy');
+      if (file.format === 'MXFP8') flags.push('table-mxfp8');
+    } else if (tableOnSsdGb(q, arch, loader) > 0) flags.push('table-on-ssd');
   };
 
   const need = neededMemory(quant, arch, ctx, settings.kvBits, availability.availableGb, policy, cluster, undefined, loader, mlxContextGroupOf(machine));

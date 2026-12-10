@@ -1,15 +1,15 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "flint",
- "name": "flint",
+ "name": "Flint (40B-A2.5B)",
  "provider": "RecursiveSI",
  "hf_repo": "RecursiveSI/flint",
  "url": "https://huggingface.co/RecursiveSI/flint",
  "variant": "instruct",
  "released": "2026-10-21",
  "params_total": 39785287456,
- "params_active": 1874690453,
- "params_active_source": "estimated",
+ "params_active": 2500000000,
+ "params_active_source": "override",
  "context_max": 262144,
  "native_bits": 16.0,
  "license": {
@@ -24,15 +24,17 @@
   "flint",
   "text-generation",
   "conversational",
+  "eval-results",
   "endpoints_compatible"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "laptop",
+ "rank": 11,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
  "notes": [
+  "About 2.5B active parameters per token, the output head included, of 39.8B, per the model card (the config-derived estimate was 1.9B).",
   "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
  ],
  "four_bit_native": false,
@@ -59,7 +61,7 @@
   "moe_intermediate": 512,
   "moe_layers": 49,
   "accel_mtp": false,
-  "accel_dflash_repo": null,
+  "accel_dflash_repo": "incoai/Flint-DFlash2-GGUF",
   "accel_dspark_repo": null,
   "conventional_assumed": true,
   "source": "config",
@@ -632,14 +634,14 @@
  },
  "special_builds": [],
  "drafts": {
-  "dflash": null,
+  "dflash": "incoai/Flint-DFlash2-GGUF",
   "dspark": null
  },
  "timestamps": {
   "first_seen": "2026-10-24T08:02:05.423683+00:00",
-  "last_checked": "2026-10-24T08:02:05.423683+00:00",
+  "last_checked": "2026-12-10T13:17:21.476853+00:00",
   "last_changed": "2026-10-24T08:02:05.423683+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "23b37f282cffdd28"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "db4be23bc9780895"
 }

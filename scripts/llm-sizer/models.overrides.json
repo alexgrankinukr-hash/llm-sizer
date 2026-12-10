@@ -1,176 +1,243 @@
 {
   "schema": "llm-sizer/models.overrides v1 — hand-maintained facts the Hugging Face API cannot express. Reviewed on every change; applied after discovery, so these values win.",
-  "updated": "2026-10-19",
+  "updated": "2026-12-10",
   "featured": [
+    {
+      "id": "qwen4-35b-a3b",
+      "hf_repo": "Qwen/Qwen4-35B-A3B",
+      "name": "Qwen 4 35B-A3B",
+      "tier": "laptop",
+      "rank": 1
+    },
     {
       "id": "qwen3.8-27b",
       "hf_repo": "Qwen/Qwen3.8-27B",
       "name": "Qwen 3.8 27B",
       "tier": "laptop",
-      "rank": 1
+      "rank": 2
+    },
+    {
+      "id": "inkling-2-mini",
+      "hf_repo": "thinkingmachines/Inkling-2-Mini",
+      "name": "Inkling 2 Mini (26B-A5B)",
+      "tier": "laptop",
+      "rank": 3
     },
     {
       "id": "qwen3.6-35b-a3b",
       "hf_repo": "Qwen/Qwen3.6-35B-A3B",
       "name": "Qwen 3.6 35B-A3B",
       "tier": "laptop",
-      "rank": 2
+      "rank": 4
     },
     {
       "id": "gemma-4-12b",
       "hf_repo": "google/gemma-4-12B-it",
       "name": "Gemma 4 12B",
       "tier": "laptop",
-      "rank": 3
+      "rank": 5
     },
     {
       "id": "gemma-4-26b-a4b",
       "hf_repo": "google/gemma-4-26B-A4B-it",
       "name": "Gemma 4 26B-A4B",
       "tier": "laptop",
-      "rank": 4
+      "rank": 6
     },
     {
       "id": "gemma-4-e4b",
       "hf_repo": "google/gemma-4-E4B-it",
       "name": "Gemma 4 E4B",
       "tier": "laptop",
-      "rank": 5
+      "rank": 7
     },
     {
       "id": "gpt-oss-20b",
       "hf_repo": "openai/gpt-oss-20b",
       "name": "gpt-oss-20b",
       "tier": "laptop",
-      "rank": 6
+      "rank": 8
     },
     {
       "id": "muse-glimmer-30b",
       "hf_repo": "meta-models/Muse-Glimmer-30B",
       "name": "Muse Glimmer 30B",
       "tier": "laptop",
-      "rank": 7
+      "rank": 9
+    },
+    {
+      "id": "minicpm-v-4.7-35b-a3b",
+      "hf_repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "name": "MiniCPM-V 4.7 35B-A3B",
+      "tier": "laptop",
+      "rank": 10
+    },
+    {
+      "id": "flint",
+      "hf_repo": "RecursiveSI/flint",
+      "name": "Flint (40B-A2.5B)",
+      "tier": "laptop",
+      "rank": 11
     },
     {
       "id": "gemma-4-31b",
       "hf_repo": "google/gemma-4-31B-it",
       "name": "Gemma 4 31B",
       "tier": "studio",
-      "rank": 8
+      "rank": 12
     },
     {
       "id": "qwen3-coder-next",
       "hf_repo": "Qwen/Qwen3-Coder-Next",
       "name": "Qwen3-Coder-Next",
       "tier": "studio",
-      "rank": 9
+      "rank": 13
     },
     {
       "id": "gpt-oss-120b",
       "hf_repo": "openai/gpt-oss-120b",
       "name": "gpt-oss-120b",
       "tier": "studio",
-      "rank": 10
+      "rank": 14
     },
     {
       "id": "mistral-small-4-119b-2603",
       "hf_repo": "mistralai/Mistral-Small-4-119B-2603",
       "name": "Mistral Small 4 (119B)",
       "tier": "studio",
-      "rank": 11
+      "rank": 15
     },
     {
-      "id": "nvidia-nemotron-3-super-120b-a12b",
-      "hf_repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-      "name": "Nemotron 3 Super 120B-A12B",
+      "id": "nvidia-nemotron-3.5-super-vl-120b-a12b",
+      "hf_repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+      "name": "Nemotron 3.5 Super VL 120B-A12B",
       "tier": "studio",
-      "rank": 12
+      "rank": 16
+    },
+    {
+      "id": "qwen3.5-122b-a10b",
+      "hf_repo": "Qwen/Qwen3.5-122B-A10B",
+      "name": "Qwen 3.5 122B-A10B",
+      "tier": "studio",
+      "rank": 17
     },
     {
       "id": "mistral-medium-3.5-128b",
       "hf_repo": "mistralai/Mistral-Medium-3.5-128B",
       "name": "Mistral Medium 3.5 (128B)",
       "tier": "studio",
-      "rank": 13
+      "rank": 18
     },
     {
       "id": "qwen3.8-flash-next",
       "hf_repo": "Qwen/Qwen3.8-Flash-Next",
       "name": "Qwen 3.8 Flash Next",
       "tier": "studio",
-      "rank": 14
+      "rank": 19
     },
     {
       "id": "deepseek-v4-flash-0731",
       "hf_repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
       "name": "DeepSeek V4 Flash (0731)",
       "tier": "studio",
-      "rank": 15
+      "rank": 20
     },
     {
       "id": "glm-5.3-flash",
       "hf_repo": "zai-org/GLM-5.3-Flash",
       "name": "GLM-5.3 Flash",
       "tier": "studio",
-      "rank": 16
+      "rank": 21
     },
     {
       "id": "qwen3.5-397b-a17b",
       "hf_repo": "Qwen/Qwen3.5-397B-A17B",
       "name": "Qwen 3.5 397B-A17B",
       "tier": "studio",
-      "rank": 17
+      "rank": 22
     },
     {
-      "id": "minimax-m3",
-      "hf_repo": "MiniMaxAI/MiniMax-M3",
-      "name": "MiniMax M3",
+      "id": "minimax-m3.1-flash",
+      "hf_repo": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "name": "MiniMax M3.1 Flash",
       "tier": "studio",
-      "rank": 18
+      "rank": 23
     },
     {
       "id": "nvidia-nemotron-3-ultra-550b-a55b",
       "hf_repo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
       "name": "Nemotron 3 Ultra 550B-A55B",
       "tier": "frontier",
-      "rank": 19
+      "rank": 24
     },
     {
-      "id": "glm-5.2",
-      "hf_repo": "zai-org/GLM-5.2",
-      "name": "GLM-5.2",
+      "id": "inkling-2-small",
+      "hf_repo": "thinkingmachines/Inkling-2-Small",
+      "name": "Inkling 2 Small (594B-A17B)",
       "tier": "frontier",
-      "rank": 20
+      "rank": 25
     },
     {
-      "id": "kimi-k2.6",
-      "hf_repo": "moonshotai/Kimi-K2.6",
-      "name": "Kimi K2.6",
+      "id": "glm-5.3",
+      "hf_repo": "zai-org/GLM-5.3",
+      "name": "GLM-5.3",
       "tier": "frontier",
-      "rank": 21
+      "rank": 26
+    },
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek V4.1 Flash (1017)",
+      "tier": "frontier",
+      "rank": 27
+    },
+    {
+      "id": "mistral-large-4-1t-a52b",
+      "hf_repo": "mistralai/Mistral-Large-4-1T-A52B",
+      "name": "Mistral Large 4 (1T-A52B)",
+      "tier": "frontier",
+      "rank": 28
     },
     {
       "id": "deepseek-v4-pro-0813",
       "hf_repo": "deepseek-ai/DeepSeek-V4-Pro-0813",
       "name": "DeepSeek V4 Pro (0813)",
       "tier": "frontier",
-      "rank": 22
+      "rank": 29
     },
     {
       "id": "kimi-k3",
       "hf_repo": "moonshotai/Kimi-K3",
       "name": "Kimi K3",
       "tier": "frontier",
-      "rank": 23
+      "rank": 30
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+      "name": "Kimi K3.1 Pro",
+      "tier": "frontier",
+      "rank": 31
     }
   ],
   "always_import": [
     "deepseek-ai/DeepSeek-V4-Flash",
     "deepseek-ai/DeepSeek-V4-Pro",
     "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
-    "mistralai/Devstral-Small-2-24B-Instruct-2512"
+    "mistralai/Devstral-Small-2-24B-Instruct-2512",
+    "MiniMaxAI/MiniMax-M3",
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "zai-org/GLM-5.2",
+    "moonshotai/Kimi-K2.6",
+    "utter-project/EuroLLM-22B-Instruct-2512",
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
   ],
   "models": {
+    "qwen4-35b-a3b": {
+      "notes": [
+        "56.8B parameters in all: the 36.3B model plus a 20.5B-parameter n-gram table (16 lookup tables of 10 million rows, read a few rows per word). 3B parameters are read per generated token. The table is 11.5 GB of the 32.2 GB MLX 4-bit file: oMLX loads it into memory when there is room and keeps it on the SSD when there is not (SSD N-gram Offload, switched on by itself when the model would not fit), so a 32 GB Mac runs the 4-bit file with about 21 GB in memory. With the table in memory it writes about 10 % faster. Hybrid attention: 10 of 40 layers keep a growing cache, and an index picks 2,048 cached tokens for each of them per word on MLX."
+      ]
+    },
     "qwen3.8-27b": {
       "notes": [
         "Hybrid linear/full attention: 16 of 64 layers keep a growing cache."
@@ -301,6 +368,74 @@
       "params_active": 4500000000,
       "notes": [
         "4.5B effective parameters per the model card: 8B with the per-layer embedding tables, which are looked up per token, not streamed."
+      ]
+    },
+    "inkling-2-mini": {
+      "params_active": 5400000000,
+      "context_max": 1048576,
+      "four_bit_native": true,
+      "notes": [
+        "5.4B effective active parameters per the model card: the middle 12 of its 24 layers run three times with shared weights, and each extra pass adds about 1.0B to what a token reads (26.4B in total).",
+        "Ships as one checkpoint of about 20 GB in mixed 4-bit and 8-bit precision (NVFP4 and MXFP8); larger files are re-packs of the same weights.",
+        "Hybrid local and global attention: 8 of its 48 layer passes keep a cache that grows with the context, the other 40 keep the last 1,024 tokens.",
+        "llama.cpp is charged a fixed 32 ms per token for the loop: owners' reports of November 2026 put it at about 18 to 23 tok/s on every Mac from an M1 Max to an M5 Max, the pace of something other than the memory. MLX apps do not pay it (Ollama 0.40.18 and oMLX run the loop on the GPU)."
+      ],
+      "arch_cost_class": "looped"
+    },
+    "inkling-2-small": {
+      "params_active": 17000000000,
+      "context_max": 1048576,
+      "four_bit_native": true,
+      "notes": [
+        "17B activated parameters per the model card (the config-derived estimate was 24.1B: the config carries no moe_intermediate_size, so the expert size was guessed).",
+        "Trained and shipped in 4-bit (NVFP4, about 393 GB); the maker also publishes an 8-bit checkpoint.",
+        "Hybrid local and global attention: 8 of its 48 layers keep a cache that grows with the context, the other 40 keep the last 1,024 tokens."
+      ]
+    },
+    "minimax-m3.1-flash": {
+      "params_total": 428000000000,
+      "params_active": 23000000000,
+      "notes": [
+        "About 428B parameters in total and 23B activated per token, per the model card. Hugging Face's own count (220B) reads the packed 4-bit expert tensors by the byte, two weights each."
+      ]
+    },
+    "mistral-large-4-1t-a52b": {
+      "params_total": 1000000000000,
+      "params_active": 52000000000,
+      "notes": [
+        "About 1 trillion parameters in total and 52B active per token (49B plus the embeddings and output layer), per the model card. The repository carries no parameter count, so the bits per weight of each file are worked out against the round 1T."
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "params_active": 104000000000,
+      "license_note": "Modified MIT: attribution required above $20M monthly revenue or 100M monthly users.",
+      "notes": [
+        "Native MXFP4 (4-bit) release; no larger-precision weights exist.",
+        "104B activated parameters of 2.8T, per the model card (the config-derived estimate was 112B)."
+      ],
+      "four_bit_native": true
+    },
+    "glm-5.3": {
+      "params_active": 40300000000,
+      "notes": [
+        "40.3B parameters read per generated token: the tensors have the shapes of GLM-5.2's (78 layers, 8 of 256 experts, the same 753.3B in total), whose count this is. The model card gives no count; the config-derived estimate was 54.0B."
+      ]
+    },
+    "flint": {
+      "params_active": 2500000000,
+      "notes": [
+        "About 2.5B active parameters per token, the output head included, of 39.8B, per the model card (the config-derived estimate was 1.9B)."
+      ]
+    },
+    "mimo-v2.6-flash-rl": {
+      "params_active": 15000000000,
+      "notes": [
+        "15B activated parameters of 309B, per the model card (the config-derived estimate was 17.4B)."
+      ]
+    },
+    "qwen3.5-122b-a10b": {
+      "notes": [
+        "122B in total and 10B activated, per the model card; 12 of its 48 layers keep a growing cache."
       ]
     }
   }

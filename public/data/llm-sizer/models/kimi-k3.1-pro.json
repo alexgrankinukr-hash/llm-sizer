@@ -1,0 +1,114 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "kimi-k3.1-pro",
+ "name": "Kimi K3.1 Pro",
+ "provider": "moonshotai",
+ "hf_repo": "moonshotai/Kimi-K3.1-Pro",
+ "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+ "variant": "instruct",
+ "released": "2026-11-02",
+ "params_total": 2780110363392,
+ "params_active": 104000000000,
+ "params_active_source": "override",
+ "context_max": 1048576,
+ "native_bits": 4.0,
+ "license": {
+  "name": "other",
+  "url": null,
+  "commercial": null,
+  "note": "Modified MIT: attribution required above $20M monthly revenue or 100M monthly users."
+ },
+ "tags": [
+  "transformers",
+  "safetensors",
+  "kimi_k31",
+  "text-generation",
+  "compressed-tensors",
+  "conversational",
+  "image-text-to-text",
+  "custom_code",
+  "eval-results",
+  "endpoints_compatible",
+  "8-bit"
+ ],
+ "featured": true,
+ "tier": "frontier",
+ "rank": 31,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [
+  "Native MXFP4 (4-bit) release; no larger-precision weights exist.",
+  "104B activated parameters of 2.8T, per the model card (the config-derived estimate was 112B)."
+ ],
+ "four_bit_native": true,
+ "architecture": {
+  "model_type": "kimi_linear",
+  "attention": "mla",
+  "layers": 93,
+  "kv_layers": 24,
+  "sliding_layers": 0,
+  "linear_layers": 69,
+  "kv_heads": 96,
+  "head_dim": 74,
+  "k_eq_v": false,
+  "kv_lora_rank": 512,
+  "rope_dim": 64,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 13824,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 217055232,
+  "hidden_size": 7168,
+  "experts_total": 896,
+  "experts_active": 16,
+  "experts_shared": 2,
+  "moe_intermediate": 3072,
+  "moe_layers": 92,
+  "accel_mtp": false,
+  "accel_dflash_repo": "modal-labs/Kimi-K3.1-Pro-DFlash2",
+  "accel_dspark_repo": "RedHatAI/Kimi-K3.1-Pro-DSpark",
+  "conventional_assumed": false,
+  "source": "config",
+  "config_sha": "e57d6d9b649b608f",
+  "notes": [
+   "experts work on a 3584-wide latent, not the 7168 hidden size"
+  ],
+  "kv_cache_gb_at_128k_8bit": 2.03
+ },
+ "quants": [
+  {
+   "repo": "moonshotai/Kimi-K3.1-Pro",
+   "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+   "format": "safetensors",
+   "label": "FP4",
+   "bits": 4.49,
+   "size_gb": 1561.29,
+   "size_bytes": 1561293160568,
+   "quantizer": "official",
+   "file_count": 96,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  }
+ ],
+ "reference": {
+  "q4": null,
+  "q8": null,
+  "mlx4": null,
+  "native": {
+   "repo": "moonshotai/Kimi-K3.1-Pro",
+   "label": "FP4"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": "modal-labs/Kimi-K3.1-Pro-DFlash2",
+  "dspark": "RedHatAI/Kimi-K3.1-Pro-DSpark"
+ },
+ "timestamps": {
+  "first_seen": "2026-11-29T21:56:47.637175+00:00",
+  "last_checked": "2026-12-10T13:17:49.771485+00:00",
+  "last_changed": "2026-11-29T21:56:47.637175+00:00"
+ },
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "0157f794aa64c5ad"
+}

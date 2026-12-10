@@ -72,11 +72,11 @@ function changeSignature(changes: Change[]): string {
   return changes.map((c) => (c.kind === 'quant' ? `quant:${c.quant.label}` : c.kind === 'ssdPaged' ? `ssd:${c.build.label}` : c.kind)).join('|');
 }
 
-export function describeFix(changes: Change[], requested: Quant | SpecialBuild, requestedContext: number, verdict: 'runs' | 'tight'): string {
+export function describeFix(changes: Change[], requested: Quant | SpecialBuild, requestedContext: number, verdict: 'runs' | 'tight', machine?: Pick<Machine, 'platform'>): string {
   const parts: string[] = [];
   for (const c of changes) {
     if (c.kind === 'closeApps') parts.push('runs if you close your apps');
-    else if (c.kind === 'override') parts.push('needs the macOS memory-limit override');
+    else if (c.kind === 'override') parts.push(machine && machine.platform !== 'apple' ? 'needs the GPU memory raised to its highest setting (NVIDIA app, then a restart)' : 'needs the macOS memory-limit override');
     else if (c.kind === 'context') parts.push(`at ${formatContext(c.tokens)} context instead of ${formatContext(requestedContext)}`);
     else if (c.kind === 'quant') {
       const nb = nominalBits(c.quant.label);
@@ -94,7 +94,7 @@ export interface FixSearchResult {
   nearestMiss: string | null;
 }
 
-function toFix(c: Candidate, requested: Quant | SpecialBuild, requestedContext: number): Fix {
+function toFix(c: Candidate, requested: Quant | SpecialBuild, requestedContext: number, machine?: Pick<Machine, 'platform'>): Fix {
   return {
     changes: c.changes,
     cost: c.cost,
@@ -102,13 +102,14 @@ function toFix(c: Candidate, requested: Quant | SpecialBuild, requestedContext: 
     need: c.need,
     availability: c.availability,
     contextTokens: c.contextTokens,
-    reason: describeFix(c.changes, requested, requestedContext, c.verdict),
+    reason: describeFix(c.changes, requested, requestedContext, c.verdict, machine),
   };
 }
 
 function search(model: ModelDetail, machine: Machine, settings: Settings, requested: Quant | SpecialBuild, requestedContext: number, floorBits: number, policy: MemoryPolicy): Candidate[] {
   const appsOptions: boolean[] = settings.workApps > 0 ? [false, true] : [false];
-  const overrideOptions: boolean[] = machine.platform === 'apple' && settings.override === false ? [false, true] : [false];
+  const hasLimit = machine.platform === 'apple' || !!machine.gpu_memory_gb; // macOS's GPU limit, or the GPU's own share on an RTX Spark
+  const overrideOptions: boolean[] = hasLimit && settings.override === false ? [false, true] : [false];
   const contexts = [requestedContext, ...CONTEXT_CHIPS.filter((c) => c < requestedContext)].sort((a, b) => b - a);
   const contextStep = (ctx: number) => contexts.indexOf(ctx);
   const quantOptions: (Quant | SpecialBuild)[] = [requested, ...fixCandidates(model, requested, floorBits), ...(model.special_builds ?? [])];
@@ -168,7 +169,7 @@ function nearestMissText(model: ModelDetail, machine: Machine, settings: Setting
   const loader = loaderOn(machine);
   const inMemory = (q: Quant | SpecialBuild) => residentGb(q) - tableOnSsdGb(q, model.architecture, loader);
   const smallest = pool.reduce((a, b) => (inMemory(b) < inMemory(a) ? b : a));
-  const best = availableMemory(machine, { memoryGb: settings.memoryGb, workApps: 0, override: machine.platform === 'apple' ? 1 : settings.override, machines: settings.machines, split: settings.split }, policy);
+  const best = availableMemory(machine, { memoryGb: settings.memoryGb, workApps: 0, override: machine.platform === 'apple' || machine.gpu_memory_gb ? 1 : settings.override, machines: settings.machines, split: settings.split }, policy);
   const need = neededMemory(smallest, model.architecture, requestedContext, settings.kvBits, best.availableGb, policy, clusterOf(settings), undefined, loader, mlxContextGroupOf(machine));
   const table = tableOnSsdGb(smallest, model.architecture, loader) > 0 ? ` (${formatGb(inMemory(smallest))} in memory, its n-gram table on the SSD)` : '';
   const label = isSpecialBuild(smallest) ? `"${smallest.label}" (${formatGb(smallest.resident_gb)} in memory)` : `${smallest.label}${nominalBits(smallest.label) ? ` (${nominalBits(smallest.label)}-bit)` : ''} at ${formatGb(residentGb(smallest))}${table}`;
@@ -179,7 +180,7 @@ function nearestMissText(model: ModelDetail, machine: Machine, settings: Setting
 export function findFixes(model: ModelDetail, machine: Machine, settings: Settings, requested: Quant | SpecialBuild, requestedContext: number, policy: MemoryPolicy = MEMORY_POLICY): FixSearchResult {
   const floor = settings.qualityFloorBits;
   const candidates = search(model, machine, settings, requested, requestedContext, floor, policy);
-  const fix = candidates[0] ? toFix(candidates[0], requested, requestedContext) : null;
+  const fix = candidates[0] ? toFix(candidates[0], requested, requestedContext, machine) : null;
   const alternatives: Fix[] = [];
   if (fix) {
     // other ways in: not the winning fix plus something extra, and one entry per distinct change set
@@ -192,7 +193,7 @@ export function findFixes(model: ModelDetail, machine: Machine, settings: Settin
       if (kept.some((k) => k.every((x) => keys.includes(x)))) continue; // never "an earlier option plus something extra"
       seen.add(sig);
       kept.push(keys);
-      alternatives.push(toFix(c, requested, requestedContext));
+      alternatives.push(toFix(c, requested, requestedContext, machine));
       if (alternatives.length === 3) break;
     }
   }
@@ -201,7 +202,7 @@ export function findFixes(model: ModelDetail, machine: Machine, settings: Settin
     const relaxed = search(model, machine, settings, requested, requestedContext, 0, policy).filter((c) =>
       c.changes.some((ch) => ch.kind === 'quant' && (nominalBits(ch.quant.label) ?? 0) < floor),
     );
-    belowFloor = relaxed[0] ? toFix(relaxed[0], requested, requestedContext) : null;
+    belowFloor = relaxed[0] ? toFix(relaxed[0], requested, requestedContext, machine) : null;
   }
   const nearestMiss = fix ? null : nearestMissText(model, machine, settings, requested, requestedContext, floor, policy);
   return { fix, alternatives, belowFloor, nearestMiss };

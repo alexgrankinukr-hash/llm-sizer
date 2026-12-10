@@ -31,7 +31,7 @@
  ],
  "featured": true,
  "tier": "studio",
- "rank": 8,
+ "rank": 12,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -830,7 +830,7 @@
    "url": "https://huggingface.co/ggml-org/gemma-4-31B-GGUF",
    "format": "gguf",
    "label": "Q8_0",
-   "bits": 7.99,
+   "bits": 8.35,
    "size_gb": 32.64,
    "size_bytes": 32635657984,
    "quantizer": "ggml-org",
@@ -960,7 +960,7 @@
    "url": "https://huggingface.co/ggml-org/gemma-4-31B-GGUF",
    "format": "gguf",
    "label": "BF16",
-   "bits": 15.03,
+   "bits": 15.71,
    "size_gb": 61.41,
    "size_bytes": 61413170944,
    "quantizer": "ggml-org",
@@ -1021,19 +1021,6 @@
    "first_seen": "2026-09-02"
   },
   {
-   "repo": "google/gemma-4-31B-it",
-   "url": "https://huggingface.co/google/gemma-4-31B-it",
-   "format": "safetensors",
-   "label": "BF16",
-   "bits": 16.0,
-   "size_gb": 62.55,
-   "size_bytes": 62546338248,
-   "quantizer": "official",
-   "file_count": 2,
-   "qat": false,
-   "first_seen": "2026-09-02"
-  },
-  {
    "repo": "google/gemma-4-31B",
    "url": "https://huggingface.co/google/gemma-4-31B",
    "format": "safetensors",
@@ -1045,6 +1032,19 @@
    "file_count": 2,
    "qat": false,
    "first_seen": "2026-10-20"
+  },
+  {
+   "repo": "google/gemma-4-31B-it",
+   "url": "https://huggingface.co/google/gemma-4-31B-it",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 62.55,
+   "size_bytes": 62546338248,
+   "quantizer": "official",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-09-02"
   }
  ],
  "reference": {
@@ -1072,9 +1072,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:26:35.130576+00:00",
-  "last_checked": "2026-11-09T11:16:44.024536+00:00",
+  "last_checked": "2026-12-10T13:17:33.458872+00:00",
   "last_changed": "2026-10-21T08:27:24.074180+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "4440bf28ac16f912"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "e5375ee55d65ffc8"
 }

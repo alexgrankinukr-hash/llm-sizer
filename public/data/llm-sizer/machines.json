@@ -1,6 +1,6 @@
 {
   "schema": "llm-sizer/machines v1 — hand-curated; one row per family × chip bin with distinct memory bandwidth; field definitions and sources: https://github.com/alexgrankinukr-hash/llm-sizer-data",
-  "data_as_of": "2026-09-02",
+  "data_as_of": "2026-11-29",
   "machines": [
     {
       "id": "macbook-air-m1",
@@ -551,15 +551,67 @@
       ],
       "platform": "apple",
       "interconnect": "thunderbolt4",
+      "status": "discontinued",
+      "price_usd": null,
+      "notes": "14-inch only (Oct 2025). Replaced on 2026-10-28 by the M6 model at the same prices; Apple's MacBook Pro pages list the M6 as the base 14-inch chip (read 2026-11-29).",
+      "sources": [
+        "https://support.apple.com/en-us/125405",
+        "https://www.apple.com/macbook-pro/specs/",
+        "https://www.apple.com/shop/buy-mac/macbook-pro/14-inch"
+      ]
+    },
+    {
+      "id": "macbook-pro-m6-16gb",
+      "kind": "mac",
+      "family": "MacBook Pro",
+      "chip": "M6 (16 GB)",
+      "generation": "M6",
+      "year": 2026,
+      "memory_options_gb": [
+        16
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 153,
+      "gpu_cores": [
+        12
+      ],
+      "platform": "apple",
+      "interconnect": "thunderbolt4",
       "status": "current",
       "price_usd": {
-        "16": 1999,
+        "16": 1999
+      },
+      "notes": "14-inch only, on sale since 2026-10-28. 16 GB configuration: Apple lists 153 GB/s memory bandwidth (170 GB/s for 24/32 GB). 12-core CPU and GPU, 1 TB base SSD, Thunderbolt 4. $1,999 on Apple's store on 2026-11-29.",
+      "sources": [
+        "https://www.apple.com/macbook-pro/specs/",
+        "https://www.apple.com/shop/buy-mac/macbook-pro/14-inch"
+      ]
+    },
+    {
+      "id": "macbook-pro-m6",
+      "kind": "mac",
+      "family": "MacBook Pro",
+      "chip": "M6 (24/32 GB)",
+      "generation": "M6",
+      "year": 2026,
+      "memory_options_gb": [
+        24,
+        32
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 170,
+      "gpu_cores": [
+        12
+      ],
+      "platform": "apple",
+      "interconnect": "thunderbolt4",
+      "status": "current",
+      "price_usd": {
         "24": 2199,
         "32": 2399
       },
-      "notes": "14-inch only (Oct 2025). Prices reflect the 2026-06-25 US increase (from $1,599 to $1,999 base) and a 1TB base SSD; memory +$200 per step per Apple's configurator on 2026-09-02.",
+      "notes": "14-inch only, on sale since 2026-10-28. 24/32 GB configurations: 170 GB/s (16 GB is 153 GB/s). 32 GB with 1 TB is $2,399 (Apple, 2026-11-18); 24 GB is one $200 memory step above the $1,999 base, the same ladder the M5 model had. Thunderbolt 4.",
       "sources": [
-        "https://support.apple.com/en-us/125405",
         "https://www.apple.com/macbook-pro/specs/",
         "https://www.apple.com/shop/buy-mac/macbook-pro/14-inch"
       ]
@@ -1174,9 +1226,9 @@
       "price_usd": {
         "96": 5499,
         "256": 9499,
-        "512": null
+        "512": 22299
       },
-      "notes": "Announced 2026-08-25; ships 2026-09-22. Apple states 1.2TB/s for both the 64-core and 80-core GPU bins (Wikipedia: 1228.8GB/s theoretical). 256GB is +$4,000 on either bin; 80-core GPU bin is +$1,300. 512GB requires the 36-core CPU / 80-core GPU bin, ships late October 2026 and is unpriced as of 2026-09-02. The +$1,300 for the 80-core GPU bin was re-checked on Apple's configurator on 2026-09-24.",
+      "notes": "Announced 2026-08-25; ships 2026-09-22. Apple states 1.2TB/s for both the 64-core and 80-core GPU bins (Wikipedia: 1228.8GB/s theoretical). 256GB is +$4,000 on either bin; 80-core GPU bin is +$1,300. 512GB requires the 36-core CPU / 80-core GPU bin; on sale since 2026-10-29 at $22,299 with a 1 TB SSD (Apple's configurator, re-read 2026-11-18). The +$1,300 for the 80-core GPU bin was re-checked on Apple's configurator on 2026-09-24.",
       "sources": [
         "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/",
         "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
@@ -1260,21 +1312,73 @@
       "gpu_cores_by_gb": {
         "32": 10
       },
+      "platform": "apple",
+      "interconnect": "thunderbolt4",
+      "status": "discontinued",
+      "price_usd": null,
+      "notes": "24-inch (2024). Replaced by the M6 iMac; Apple's iMac pages list only the M6 on 2026-11-29. 32GB came only with the 10-core GPU model.",
+      "sources": [
+        "https://support.apple.com/en-us/121557",
+        "https://www.apple.com/imac/specs/",
+        "https://www.apple.com/shop/buy-mac/imac"
+      ]
+    },
+    {
+      "id": "imac-m6-16gb",
+      "kind": "mac",
+      "family": "iMac",
+      "chip": "M6 (16 GB)",
+      "generation": "M6",
+      "year": 2026,
+      "memory_options_gb": [
+        16
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 153,
+      "gpu_cores": [
+        10,
+        12
+      ],
       "gpu_upgrade_usd": {
-        "16": 200,
-        "24": 200
+        "16": 200
       },
       "platform": "apple",
       "interconnect": "thunderbolt4",
       "status": "current",
       "price_usd": {
-        "16": 1499,
-        "24": 1699,
-        "32": 2099
+        "16": 1499
       },
-      "notes": "24-inch. Still Apple's current iMac on 2026-09-02 (no M5/M6 iMac shipped yet). Prices reflect the 2026-06-25 US increase (base from $1,299 to $1,499). 32GB requires the 10-core GPU model ($1,699 + $400) and showed as 'currently unavailable' in the US configurator on 2026-09-02; 24GB is +$200 on the 8-core model. The 10-core GPU model (four Thunderbolt ports) is +$200 at 16GB and 24GB (Apple's configurator, 2026-09-24).",
+      "notes": "24-inch. 16 GB configuration: 153 GB/s (Apple states up to 170 GB/s, reached at 24/32 GB, as on the other M6 Macs). The $1,499 model has a 10-core CPU and 10-core GPU and two Thunderbolt ports; the 12-core model is $1,699 at the same 16 GB and 256 GB (Apple's store, 2026-11-29).",
       "sources": [
-        "https://support.apple.com/en-us/121557",
+        "https://www.apple.com/imac/specs/",
+        "https://www.apple.com/shop/buy-mac/imac"
+      ]
+    },
+    {
+      "id": "imac-m6",
+      "kind": "mac",
+      "family": "iMac",
+      "chip": "M6 (24/32 GB)",
+      "generation": "M6",
+      "year": 2026,
+      "memory_options_gb": [
+        24,
+        32
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 170,
+      "gpu_cores": [
+        12
+      ],
+      "platform": "apple",
+      "interconnect": "thunderbolt4",
+      "status": "current",
+      "price_usd": {
+        "24": null,
+        "32": 2299
+      },
+      "notes": "24-inch. 24/32 GB configurations: 170 GB/s. 32 GB with 512 GB is $2,299 on the 12-core model (Apple, 2026-11-18). The 24 GB price was not read from Apple's configurator, so it is left empty.",
+      "sources": [
         "https://www.apple.com/imac/specs/",
         "https://www.apple.com/shop/buy-mac/imac"
       ]
@@ -1324,15 +1428,104 @@
       "interconnect": "connectx7-200gbe",
       "status": "current",
       "price_usd": {
-        "64": null,
+        "64": 4999,
         "128": 6950
       },
-      "notes": "64GB or 128GB LPDDR5x coherent unified memory on a 256-bit bus, 273GB/s at both sizes (NVIDIA's specifications). gpu_cores is empty: the GB10 GPU has 6,144 CUDA cores, not comparable to Apple GPU core counts. ConnectX-7 200Gb/s lets two units pair. 128GB: launched 2025-10-15 at $3,999; NVIDIA raised it to $4,699 on 2026-02-23; NVIDIA's store lists it at $6,950 on 2026-10-05 (out of stock that day; the rise was reported on 2026-10-02). 64GB: announced by NVIDIA on 2026-10-02, sold only by partners (Acer, ASUS, Dell, Gigabyte, HP, MSI) from 2026-10-23, starting at $4,999; unpriced here until it is on sale. Partner-branded 128GB GB10 boxes (ASUS, Dell, HP, Lenovo etc.) are priced separately and are not this row.",
+      "notes": "64GB or 128GB LPDDR5x coherent unified memory on a 256-bit bus, 273GB/s at both sizes (NVIDIA's specifications). gpu_cores is empty: the GB10 GPU has 6,144 CUDA cores, not comparable to Apple GPU core counts. ConnectX-7 200Gb/s lets two units pair. 128GB: launched 2025-10-15 at $3,999; NVIDIA raised it to $4,699 on 2026-02-23; NVIDIA's store lists it at $6,950 on 2026-10-05 (out of stock that day; the rise was reported on 2026-10-02). 64GB: announced by NVIDIA on 2026-10-02 and sold only by partners (Acer, ASUS, Dell, Gigabyte, HP, MSI) since 2026-10-23; $4,999 is NVIDIA's stated starting price, and the partner boxes cost more (Dell Pro Max with GB10, 64 GB / 2 TB: $5,751 on Dell's store on 2026-11-23). Partner-branded 128GB GB10 boxes (ASUS, Dell, HP, Lenovo etc.) are priced separately and are not this row.",
       "sources": [
         "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
         "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/",
         "https://blogs.nvidia.com/blog/local-ai-dgx-spark-64gb-sync/",
-        "https://www.xda-developers.com/nvidias-dgx-spark-is-getting-a-64gb-ram-variant-to-make-running-local-models-better-than-ever/"
+        "https://www.xda-developers.com/nvidias-dgx-spark-is-getting-a-64gb-ram-variant-to-make-running-local-models-better-than-ever/",
+        "https://www.dell.com/en-us/shop/Workstation/spd/DellProMaxwithGB10FCM1"
+      ]
+    },
+    {
+      "id": "rtx-spark-laptop-18c",
+      "kind": "prebuilt",
+      "family": "RTX Spark laptop",
+      "chip": "N1X (18-core)",
+      "generation": "N1X",
+      "year": 2026,
+      "memory_options_gb": [
+        24,
+        32
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 300,
+      "gpu_cores": [],
+      "gpu_memory_gb": {
+        "24": [
+          8,
+          8
+        ],
+        "32": [
+          14,
+          16
+        ]
+      },
+      "platform": "cuda",
+      "interconnect": "none",
+      "status": "current",
+      "price_usd": {
+        "24": 2400,
+        "32": 3000
+      },
+      "price_source": "store prices read in October and November 2026",
+      "notes": "Windows on Arm laptops on NVIDIA's N1X chip, the 18-core version with 5,120 CUDA cores, sold with 24 or 32 GB (ASUS ProArt P14 and P16, Dell XPS 16, HP OmniBook, Lenovo Yoga, Microsoft Surface Laptop Ultra). One memory shared by the CPU and the GPU, LPDDR5X on a 256-bit bus, about 300 GB/s (NVIDIA's porting guide; reviewers measured 249 to 309). gpu_memory_gb is the memory Windows gives the GPU as its own, as shipped and at the highest setting of the NVIDIA app (ComputerBase's table); a restart is needed to change it. Prices are the lowest store price read per size: 24 GB $2,399.99 (ASUS ProArt P14 at Best Buy, 2026-11-19; Microsoft's Surface is $2,599.99), 32 GB $2,999.99 (Lenovo Yoga Pro 9n and HP OmniBook X 14, reported 2026-10-12). gpu_cores is empty: CUDA cores are not comparable to Apple GPU cores.",
+      "sources": [
+        "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/uma/index.html",
+        "https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/seite-3",
+        "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8",
+        "https://9to5toys.com/?p=1244295",
+        "https://www.tomsguide.com/computing/laptops/nvidia-rtx-spark-laptop-preorders-are-live-heres-where-to-buy-them"
+      ]
+    },
+    {
+      "id": "rtx-spark-laptop",
+      "kind": "prebuilt",
+      "family": "RTX Spark laptop",
+      "chip": "N1X (20-core)",
+      "generation": "N1X",
+      "year": 2026,
+      "memory_options_gb": [
+        48,
+        64,
+        128
+      ],
+      "memory_kind": "unified",
+      "bandwidth_gbs": 300,
+      "gpu_cores": [],
+      "gpu_memory_gb": {
+        "48": [
+          22,
+          32
+        ],
+        "64": [
+          30,
+          48
+        ],
+        "128": [
+          62,
+          96
+        ]
+      },
+      "platform": "cuda",
+      "interconnect": "none",
+      "status": "current",
+      "price_usd": {
+        "48": 3700,
+        "64": 4300,
+        "128": 5900
+      },
+      "price_source": "store prices read in October and November 2026",
+      "notes": "Windows on Arm laptops on NVIDIA's N1X chip, the full 20-core version with 6,144 CUDA cores (the DGX Spark's GPU design), sold with 48, 64 or 128 GB; a few makers also sell it with 32 GB. About 300 GB/s. gpu_memory_gb is the memory Windows gives the GPU as its own, as shipped and at the highest setting of the NVIDIA app (ComputerBase's table: 22/32, 30/48 and 62/96 GB); beyond it a model spills into shared memory, which NVIDIA's guide says can be slower, so the tool does not count it (Frandroid's 64 GB laptop showed 55.9 GB to CUDA with 48 GB set, its 128 GB one 109.7 GiB with 91 set). Prices: 48 GB $3,699.99 (ASUS ProArt P14, ASUS store, 2026-10-12), 64 GB $4,299.99 and 128 GB $5,899.99 (Microsoft Surface Laptop Ultra, Microsoft Store, 2026-11-23 and 2026-10-18). Lower prices were reported and not confirmed on a store page: a 64 GB Lenovo Yoga 9n 2-in-1 at $3,749.99, a 128 GB HP OmniBook X 14 at $5,109.",
+      "sources": [
+        "https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/uma/index.html",
+        "https://www.computerbase.de/artikel/notebooks/nvidia-rtx-spark-n1x-test.99679/seite-3",
+        "https://www.frandroid.com/test/3283093_test-nvidia-rtx-spark",
+        "https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8",
+        "https://eshop.asus.com/us/31148-us-cnf-auto.html"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "deepseek-v4.1-flash-1017",
- "name": "DeepSeek-V4.1-Flash-1017",
+ "name": "DeepSeek V4.1 Flash (1017)",
  "provider": "deepseek-ai",
  "hf_repo": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
  "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -24,15 +24,17 @@
   "deepseek_v41",
   "text-generation",
   "image-text-to-text",
+  "conversational",
   "eval-results",
   "endpoints_compatible",
   "8-bit",
   "fp8",
-  "deploy:azure"
+  "deploy:azure",
+  "deploy:sagemaker"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "frontier",
+ "rank": 27,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -64,7 +66,7 @@
   "moe_layers": 40,
   "accel_mtp": true,
   "accel_dflash_repo": null,
-  "accel_dspark_repo": null,
+  "accel_dspark_repo": "sirfyyn/DeepSeek-V4.1-Flash-1017-DSpark-FLE-GGUF",
   "conventional_assumed": true,
   "source": "config",
   "config_sha": "0110b6f9349cf640",
@@ -79,7 +81,7 @@
    "label": "UD-IQ1_S",
    "bits": 2.44,
    "size_gb": 232.98,
-   "size_bytes": 232979608475,
+   "size_bytes": 232979608420,
    "quantizer": "unsloth",
    "file_count": 5,
    "qat": false,
@@ -92,11 +94,24 @@
    "label": "UD-IQ1_M",
    "bits": 2.62,
    "size_gb": 250.4,
-   "size_bytes": 250404346779,
+   "size_bytes": 250404346724,
    "quantizer": "unsloth",
    "file_count": 5,
    "qat": false,
    "first_seen": "2026-10-20"
+  },
+  {
+   "repo": "ggml-org/DeepSeek-V4.1-Flash-1017-GGUF",
+   "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1017-GGUF",
+   "format": "gguf",
+   "label": "Q2_K_S",
+   "bits": 3.12,
+   "size_gb": 298.01,
+   "size_bytes": 298014272320,
+   "quantizer": "ggml-org",
+   "file_count": 6,
+   "qat": false,
+   "first_seen": "2026-11-12"
   },
   {
    "repo": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
@@ -118,11 +133,24 @@
    "label": "UD-Q2_K_XL",
    "bits": 3.51,
    "size_gb": 334.79,
-   "size_bytes": 334793544895,
+   "size_bytes": 334793544836,
    "quantizer": "unsloth",
    "file_count": 7,
    "qat": false,
    "first_seen": "2026-10-20"
+  },
+  {
+   "repo": "ggml-org/DeepSeek-V4.1-Flash-1017-GGUF",
+   "url": "https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1017-GGUF",
+   "format": "gguf",
+   "label": "Q2_K",
+   "bits": 3.51,
+   "size_gb": 334.82,
+   "size_bytes": 334819289920,
+   "quantizer": "ggml-org",
+   "file_count": 6,
+   "qat": false,
+   "first_seen": "2026-11-12"
   },
   {
    "repo": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
@@ -221,13 +249,13 @@
  "special_builds": [],
  "drafts": {
   "dflash": null,
-  "dspark": null
+  "dspark": "sirfyyn/DeepSeek-V4.1-Flash-1017-DSpark-FLE-GGUF"
  },
  "timestamps": {
   "first_seen": "2026-10-19T08:44:08.718782+00:00",
-  "last_checked": "2026-11-08T10:07:46.856417+00:00",
+  "last_checked": "2026-12-10T13:17:25.845770+00:00",
   "last_changed": "2026-10-19T08:44:08.718782+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "91a553a71e166f98"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "86e5480e217713db"
 }

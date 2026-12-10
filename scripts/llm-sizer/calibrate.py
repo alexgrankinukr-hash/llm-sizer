@@ -187,6 +187,14 @@ def main() -> int:
         a.update({"t0_ms": v["t0_ms"], "b_eff_ratio": v["b_eff_ratio"]})
         if chip == "M5 Ultra":
             a["note"] = f"{a['note']}; fixed-cost model: {v['note']}"
+    # RTX Spark laptops (the N1X chip): the same GPU design as the DGX Spark's GB10 with faster memory. No plain-file triplet is
+    # published for it, so it takes the Spark's fitted share of bandwidth and fixed cost as a labelled assumption; the published
+    # RTX Spark runs it is checked against are in METHODOLOGY section 7 and engine.test.ts.
+    spark = chips.get("DGX Spark")
+    if spark and spark.get("b_eff_ratio") is not None:
+        assumed["N1X"] = {"value": spark["value"], "measured": False, "tier": "spark", "generation": None,
+                          "note": "the DGX Spark's measured profile (the same GPU design); of the published RTX Spark runs, Qwen 3.8 27B, Qwen 3.6 35B-A3B and gpt-oss-120b are within 9 % of the estimate and Qwen 3.8 Flash Next is a third under it",
+                          "t0_ms": spark["t0_ms"], "b_eff_ratio": spark["b_eff_ratio"]}
     legacy_view = {"efficiency": {"by_chip": chips, "assumed": assumed, "by_tier": tiers}, "runtime": RUNTIME_FACTORS}
     speed_model, fit_report = fit_speed_model(profiles, assumed_prof, tier_prof, validation, legacy_view)
     speed_model = {
@@ -197,7 +205,7 @@ def main() -> int:
                      "+ (attention_ms_per_32k[attention] + mlx attention_ms_per_32k[chip generation: pre_m5 | m5plus]) × attended ÷ 32768 "
                      "+ mlx index_ms_per_32k[chip generation] × context ÷ 32768 (sparse-attention models on MLX); tok/s = 1000 ÷ ms. "
                      "attended = the context, or a sparse-attention model's budget on MLX (constants.ts:SPARSE_ATTENTION, 2,048 for Flash Next); the cache in GB read per token counts the attended tokens"),
-        "_classes": "dense | moe (mixture of experts) | moe_hybrid (mixture of experts with linear-attention layers) | moe_latent (mixture of experts with MLA or latent attention) | deepseek_v4 (per-model override) | flash_next (the n-gram-table architecture, Qwen 3.8 Flash Next)",
+        "_classes": "dense | moe (mixture of experts) | moe_hybrid (mixture of experts with linear-attention layers) | moe_latent (mixture of experts with MLA or latent attention) | deepseek_v4 (per-model override) | flash_next (the n-gram-table architecture, Qwen 3.8 Flash Next) | looped (per-model override: a looped transformer in llama.cpp, Inkling 2 Mini; assumed from owner reports until a benchmark is published)",
         "_groups": "MLX overhead groups: dense | small_active_moe_m4plus (under 6B active, M4 generation and newer) | small_active_moe_pre_m4 | moe_other; the two small_active groups take the expert-layer rule wherever the model has a layer count, and their overhead factors only where it has none. MLX context-cost groups: pre_m5 (M1 to M4, and any chip whose generation is not known) | m5plus (M5 and newer)",
         **speed_model,
         "bin_checks": bin_checks,

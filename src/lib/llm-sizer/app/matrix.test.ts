@@ -51,8 +51,8 @@ describe('the first screen', () => {
     expect(layout.rails[0].price).toBe('from $899');
     expect(layout.rows[2].cells[0].ariaLabel).toBe('Qwen 3.8 27B on Mac mini · M6 32 GB: runs');
     expect(layout.rows.find((r) => r.key === 'nvidia-dgx-spark:128')!.price).toBe('$6,950');
-    expect(layout.rows.find((r) => r.key === 'nvidia-dgx-spark:64')!.price).toBeNull(); // not on sale until 2026-10-23
-    expect(layout.rails[2].price).toBe('from $6,950');
+    expect(layout.rows.find((r) => r.key === 'nvidia-dgx-spark:64')!.price).toBe('$4,999'); // through partners since 2026-10-23
+    expect(layout.rails[2].price).toBe('from $4,999');
     expect(layout.toggles.work).toBe('nothing else running');
     expect(layout.footnotes.length).toBeGreaterThanOrEqual(0);
   });
@@ -103,7 +103,7 @@ describe('a linked pool in the table', () => {
     expect(matrix.rows.find((r) => r.key === 'nvidia-dgx-spark:128:x2')?.linked).toEqual({ count: 2, split: 'layer' });
     const rail = layout.rails.find((r) => r.groupId === 'nvidia-dgx-spark')!;
     expect(rail.label).toBe('2 × NVIDIA DGX Spark');
-    expect(rail.price).toBe('from $13,900');
+    expect(rail.price).toBe('from $9,998');
     const row = layout.rows.find((r) => r.key === 'nvidia-dgx-spark:128:x2')!;
     expect(row.sizeLabel).toBe('128 GB each · 256 GB pooled');
     expect(row.price).toBe('$13,900');

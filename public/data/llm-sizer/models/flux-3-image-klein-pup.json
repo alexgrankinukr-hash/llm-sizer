@@ -81,7 +81,7 @@
    "label": "Q4_K_M",
    "bits": 4.79,
    "size_gb": 5.63,
-   "size_bytes": 5629109472,
+   "size_bytes": 5629109248,
    "quantizer": "unsloth",
    "file_count": 1,
    "qat": false,
@@ -107,7 +107,7 @@
    "label": "UD-Q4_K_XL",
    "bits": 5.07,
    "size_gb": 5.97,
-   "size_bytes": 5966095584,
+   "size_bytes": 5966095360,
    "quantizer": "unsloth",
    "file_count": 1,
    "qat": false,
@@ -120,7 +120,7 @@
    "label": "Q6_K",
    "bits": 6.26,
    "size_gb": 7.36,
-   "size_bytes": 7359259872,
+   "size_bytes": 7359259648,
    "quantizer": "unsloth",
    "file_count": 1,
    "qat": false,
@@ -166,19 +166,6 @@
    "first_seen": "2026-10-19"
   },
   {
-   "repo": "black-forest-labs/flux-3-image-klein-pup",
-   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-pup",
-   "format": "safetensors",
-   "label": "BF16",
-   "bits": 16.0,
-   "size_gb": 18.82,
-   "size_bytes": 18819722392,
-   "quantizer": "official",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-10-19"
-  },
-  {
    "repo": "mlx-community/flux-3-image-klein-pup-bf16",
    "url": "https://huggingface.co/mlx-community/flux-3-image-klein-pup-bf16",
    "format": "mlx",
@@ -187,6 +174,19 @@
    "size_gb": 18.82,
    "size_bytes": 18819722392,
    "quantizer": "mlx-community",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-10-19"
+  },
+  {
+   "repo": "black-forest-labs/flux-3-image-klein-pup",
+   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-pup",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 18.82,
+   "size_bytes": 18819722392,
+   "quantizer": "official",
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-10-19"
@@ -217,9 +217,9 @@
  },
  "timestamps": {
   "first_seen": "2026-10-19T08:43:58.367742+00:00",
-  "last_checked": "2026-10-19T08:43:58.367742+00:00",
+  "last_checked": "2026-11-11T10:40:26.614721+00:00",
   "last_changed": "2026-10-19T08:43:58.367742+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "3ef7225d07fc431d"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "1e42b5fedac77f62"
 }

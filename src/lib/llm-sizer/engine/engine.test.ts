@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogRows, contextChips, customMachine, customModelQuick, defaultQuant, evaluateCell, evaluateModelAcrossMachines, kvCacheBytes, nominalBits } from './index';
+import { availableMemory, catalogRows, contextChips, customMachine, customModelQuick, defaultQuant, evaluateCell, evaluateModelAcrossMachines, kvCacheBytes, nominalBits } from './index';
 import { loadFactors, loadMachines, loadModel, machineById } from './__fixtures__/load';
 import type { Settings } from './types';
 
@@ -280,9 +280,92 @@ describe('the matrix (METHODOLOGY §9 with the data\'s numbers)', () => {
         expect(r.fix.contextTokens).toBeLessThanOrEqual(131072);
         for (const c of r.fix.changes) {
           if (c.kind === 'quant') expect(nominalBits(c.quant.label) ?? 0).toBeGreaterThanOrEqual(2);
-          if (c.kind === 'override') expect(r.machine.platform).toBe('apple');
+          if (c.kind === 'override') expect(r.machine.platform === 'apple' || !!r.machine.gpu_memory_gb).toBe(true); // macOS's limit, or an RTX Spark's GPU share
         }
       }
     }
+  });
+});
+
+describe('Inkling 2 Mini, a looped model (0.18.0)', () => {
+  const ink = loadModel('inkling-2-mini');
+  const mbp = machineById('macbook-pro-m5-max-40c');
+  const mini = machineById('mac-mini-m6');
+
+  it('reads 5.4B per token and keeps a growing cache on 8 of its 48 layer passes', () => {
+    expect(ink.params_active).toBe(5_400_000_000);
+    expect(ink.context_max).toBe(1048576);
+    expect(ink.architecture).toMatchObject({ layers: 24, kv_layers: 8, sliding_layers: 40, window_size: 1024, moe_layers: 48, full_bytes_per_token_8bit: 16384, arch_cost_class: 'looped' });
+    // 128K at FP16: 4.3 GB on the 8 global passes, 0.17 GB for the 1,024-token window of the other 40 (12.9 GB when every layer was counted)
+    expect(kvCacheBytes(ink.architecture, 131072, 16) / 1e9).toBeCloseTo(4.46, 1);
+    expect(contextChips(ink)).toEqual([8192, 32768, 131072, 262144]);
+  });
+
+  it('llama.cpp pays the loop (an assumed 32 ms a token), MLX does not', () => {
+    const gguf = evaluateCell(ink, mbp, s(128), factors);
+    const mlx = evaluateCell(ink, mbp, s(128, { runtime: 'mlx' }), factors);
+    expect(gguf.quant?.label).toBe('Q4_K_M');
+    expect(gguf.speed.tokS!).toBeGreaterThan(21);
+    expect(gguf.speed.tokS!).toBeLessThan(24);
+    expect(mlx.quant?.label).toBe('MLX-4bit');
+    expect(mlx.speed.tokS!).toBeGreaterThan(56);
+    expect(mlx.speed.tokS!).toBeLessThan(61);
+    expect(factors.speed_model!.architecture_cost_ms.looped).toMatchObject({ value: 32, source: 'assumed' });
+  });
+
+  it('runs on a 32 GB Mac at 32K and at 128K', () => {
+    expect(evaluateCell(ink, mini, s(32), factors).verdict).toBe('runs');
+    expect(evaluateCell(ink, mini, s(32, { contextTokens: 131072 }), factors).verdict).toBe('runs');
+    expect(evaluateCell(ink, mini, s(24), factors).verdict).toBe('compromise');
+  });
+});
+
+describe('RTX Spark laptops: the GPU has a share of the memory, and the model has to fit in it (0.19.0)', () => {
+  const big = machineById('rtx-spark-laptop');
+  const small = machineById('rtx-spark-laptop-18c');
+  const av = (m: typeof big, gb: number, over: Partial<Settings> = {}) => availableMemory(m, { memoryGb: gb, workApps: 0, override: false, ...over });
+
+  it('as shipped Windows gives the GPU about half; the limit switch stands for the highest setting of the NVIDIA app', () => {
+    // ComputerBase's table, in the machine's own GB: 8/8, 14/16, 22/32, 30/48, 62/96
+    expect([av(small, 24), av(small, 32), av(big, 48), av(big, 64), av(big, 128)].map((a) => Number(a.availableGb.toFixed(1)))).toEqual([8.6, 15.0, 23.6, 32.2, 66.6]);
+    expect([av(small, 24, { override: 1 }), av(small, 32, { override: 1 }), av(big, 48, { override: 1 }), av(big, 64, { override: 1 }), av(big, 128, { override: 1 })].map((a) => Number(a.availableGb.toFixed(1)))).toEqual([8.6, 17.2, 34.4, 51.5, 103.1]);
+    expect(av(big, 128)).toMatchObject({ binding: 'cap', osGb: 8 });
+    expect(av(big, 128).capPct!).toBeCloseTo(62 / 128, 3);
+    // your own apps come out of Windows' side first: 16 GB of them leave a 128 GB laptop's GPU share alone, and squeeze a 24 GB one
+    expect(av(big, 128, { workApps: 16 }).availableGb).toBeCloseTo(66.6, 1);
+    expect(av(small, 24, { workApps: 16 })).toMatchObject({ binding: 'apps' });
+    // the DGX Spark, with no share table, is what it was
+    expect(av(machineById('nvidia-dgx-spark'), 128).capPct).toBeNull();
+  });
+
+  it('the estimate is the DGX Spark profile at 300 GB/s, held against the published RTX Spark runs', () => {
+    const run = (id: string, label: string, gb: number, over: Partial<Settings> = {}) => {
+      const m = loadModel(id);
+      return evaluateCell(m, big, s(gb, { contextTokens: 4096, quant: m.quants.find((q) => q.label === label)!, ...over }), factors);
+    };
+    // Qwen 3.8 27B Q4_K_M: 16.0 to 16.3 tok/s (Frandroid, ComputerBase, 2026-10-15)
+    const qwen = run('qwen3.8-27b', 'Q4_K_M', 64);
+    expect(qwen.verdict).toBe('runs');
+    expect(qwen.speed.tokS!).toBeGreaterThan(15.4);
+    expect(qwen.speed.tokS!).toBeLessThan(16.6);
+    expect(qwen.speed.efficiencySource).toBe('assumed');
+    expect(qwen.flags).toContain('unmeasured-chip');
+    // Qwen 3.6 35B-A3B: 74.8 (Frandroid); gpt-oss-120b MXFP4: 63.3 (Frandroid)
+    expect(run('qwen3.6-35b-a3b', 'Q4_K_M', 128).speed.tokS! / 74.8).toBeGreaterThan(0.88);
+    expect(run('qwen3.6-35b-a3b', 'Q4_K_M', 128).speed.tokS! / 74.8).toBeLessThan(1.0);
+    expect(run('gpt-oss-120b', 'MXFP4', 128, { override: 1 }).speed.tokS! / 63.3).toBeGreaterThan(1.0);
+    expect(run('gpt-oss-120b', 'MXFP4', 128, { override: 1 }).speed.tokS! / 63.3).toBeLessThan(1.12);
+    // reading borrows the DGX Spark's constant: 676 tok/s where Frandroid read 911 at a 512-token prompt, on the low side and labelled
+    expect(qwen.prefill!.tokS!).toBeGreaterThan(640);
+    expect(qwen.prefill!.tokS!).toBeLessThan(720);
+  });
+
+  it('a model too big for the share as shipped names the NVIDIA app, not macOS', () => {
+    const flash = loadModel('qwen3.8-flash-next');
+    const cell = evaluateCell(flash, big, s(128, { contextTokens: 4096, quant: flash.quants.find((q) => q.label === 'UD-IQ4_XS')! }), factors);
+    expect(cell.verdict).toBe('compromise');
+    expect(cell.fix!.changes.map((c) => c.kind)).toEqual(['override']);
+    expect(cell.fix!.reason).toMatch(/GPU memory raised to its highest setting \(NVIDIA app, then a restart\)/);
+    expect(evaluateCell(flash, big, s(128, { contextTokens: 4096, override: 1, quant: flash.quants.find((q) => q.label === 'UD-IQ4_XS')! }), factors).verdict).toBe('tight');
   });
 });

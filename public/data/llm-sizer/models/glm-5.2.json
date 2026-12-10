@@ -29,9 +29,9 @@
   "eval-results",
   "endpoints_compatible"
  ],
- "featured": true,
- "tier": "frontier",
- "rank": 20,
+ "featured": false,
+ "tier": null,
+ "rank": null,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -62,8 +62,8 @@
   "moe_intermediate": 2048,
   "moe_layers": 75,
   "accel_mtp": true,
-  "accel_dflash_repo": "m8than/GLM-5.2-DFlash2-B12-Writer",
-  "accel_dspark_repo": "AlayaNeW/GLM-5.2-DSpark",
+  "accel_dflash_repo": "m8than/GLM-5.2-DFlash2-B12",
+  "accel_dspark_repo": "Anbeeld/GLM-5.2-DSpark-GGUF",
   "conventional_assumed": false,
   "source": "config",
   "config_sha": "8eadd3d97490703b",
@@ -456,14 +456,14 @@
  },
  "special_builds": [],
  "drafts": {
-  "dflash": "m8than/GLM-5.2-DFlash2-B12-Writer",
-  "dspark": "AlayaNeW/GLM-5.2-DSpark"
+  "dflash": "m8than/GLM-5.2-DFlash2-B12",
+  "dspark": "Anbeeld/GLM-5.2-DSpark-GGUF"
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:29:51.274032+00:00",
-  "last_checked": "2026-11-09T11:16:53.851047+00:00",
+  "last_checked": "2026-12-10T13:18:25.914651+00:00",
   "last_changed": "2026-09-02T20:29:51.274032+00:00"
  },
- "generated_at": "2026-11-09T11:17:01+00:00",
- "sha": "1d62f85bfabf9909"
+ "generated_at": "2026-12-10T13:18:27+00:00",
+ "sha": "bb256428fe7f5654"
 }

@@ -54,6 +54,9 @@ export function prefillConstant(pf: PrefillFactors, machine: Pick<Machine, 'chip
   const names = [machine.chip, machine.family ?? '', (machine.family ?? '').replace(/^NVIDIA\s+/i, '')];
   const row = names.map((n) => pf.by_chip[n]).find((r) => r);
   if (row) return { k: row.value, source: 'measured', cores: null, perCore: null, generation: null };
+  // an RTX Spark (N1X) has no plain-file reading row of its own: it borrows the DGX Spark's, the same GPU design (speed_model.py:prefill_constant)
+  const borrowed = machine.platform === 'cuda' && /spark/i.test(`${machine.family ?? ''} ${machine.chip}`) ? pf.by_chip['DGX Spark'] : undefined;
+  if (borrowed) return { k: borrowed.value, source: 'assumed', cores: null, perCore: null, generation: null };
   return { k: null, source: 'none', cores: null, perCore: null, generation: null };
 }
 

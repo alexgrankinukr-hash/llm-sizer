@@ -64,7 +64,7 @@
   "moe_layers": 43,
   "accel_mtp": true,
   "accel_dflash_repo": null,
-  "accel_dspark_repo": "Lucebox/DeepSeek-V4-Flash-0731-DSpark-GGUF",
+  "accel_dspark_repo": "singulared/DeepSeek-V4-Flash-0731-DSpark-GGUF",
   "conventional_assumed": false,
   "source": "config",
   "config_sha": "bd2c2daff7fb54a2",
@@ -339,13 +339,13 @@
  "special_builds": [],
  "drafts": {
   "dflash": null,
-  "dspark": "Lucebox/DeepSeek-V4-Flash-0731-DSpark-GGUF"
+  "dspark": "singulared/DeepSeek-V4-Flash-0731-DSpark-GGUF"
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:25:08.769191+00:00",
-  "last_checked": "2026-12-10T13:17:23.442798+00:00",
+  "last_checked": "2026-12-20T09:13:12.092788+00:00",
   "last_changed": "2026-09-02T20:25:08.769191+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "1ccbe22c4f6fadc4"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "b1348a26cdf20273"
 }

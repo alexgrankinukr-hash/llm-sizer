@@ -7,10 +7,10 @@
  *    + a context term; tok/s = 1000 ÷ ms. scripts/llm-sizer/speed_model.py mirrors it function for function.
  *  - multiplier model, anything else: bandwidth × efficiency × runtime factor ÷ bytes per token.
  */
-import { BYTES_PER_GB, EXPERT_LAYER_OWN_RATIO, MLX_DENSE_SPLIT_B, MLX_FADE_TOKENS, SMALL_ACTIVE_B, SPARSE_ATTENTION } from './constants';
-import { isSpecialBuild, kvBytesPerToken, readBits } from './memory';
+import { BYTES_PER_GB, EXPERT_LAYER_OWN_RATIO, MLX_DENSE_SPLIT_B, MLX_FADE_TOKENS, SMALL_ACTIVE_B, SPARSE_ATTENTION, SPARSE_OWN_TERMS } from './constants';
+import { isSpecialBuild, kvBytesPerToken, readBits, tableOnSsdGb } from './memory';
 import { clusterMs, linkClassOf, termStatus, type Cluster } from './cluster';
-import type { MlxContextGroup, Acceleration, ArchClass, Architecture, ClusterSpeed, ExpertLayerTerms, Factors, KvBits, Machine, MlxGroup, ModelDetail, Platform, Quant, QuantFamily, Runtime, SpecialBuild, Speed, SpeedModel } from './types';
+import type { MlxContextGroup, Acceleration, ArchClass, Architecture, ClusterSpeed, ExpertLayerTerms, Factors, FittedTerm, KvBits, Machine, MlxGroup, ModelDetail, Platform, Quant, QuantFamily, Runtime, SparseArchTerms, SpecialBuild, Speed, SpeedModel } from './types';
 
 /** `M5 Max (40-core GPU)` → `M5 Max`: the chip name without its bin. */
 export function chipKey(chip: string): string {
@@ -225,8 +225,39 @@ export function mlxExpertMs(sm: SpeedModel, chip: string, moeLayers: number | nu
 export function expertRatioOn(el: ExpertLayerTerms, chip: string, modelType: string | null | undefined): number {
   const key = expertRatioKey(modelType);
   const entry = key ? el.by_architecture?.[key] : undefined;
-  if (!entry || !(entry.chips ?? []).some((c) => chip.trim().startsWith(c))) return 1;
+  if (!entry) return 1;
+  // a chip with a value of its own (0.21: the M5 Ultra, assumed from a paired comparison) takes it
+  const own = Object.entries(entry.by_chip ?? {}).find(([c]) => chip.trim().startsWith(c));
+  if (own) return own[1].value;
+  if (!(entry.chips ?? []).some((c) => chip.trim().startsWith(c))) return 1;
   return entry.value;
+}
+
+/** The SPARSE_OWN_TERMS prefix a model type falls under, or null (speed_model.py:sparse_own_key). */
+export function sparseOwnKey(modelType: string | null | undefined): string | null {
+  const type = modelType ?? '';
+  return SPARSE_OWN_TERMS.find((p) => type.startsWith(p)) ?? null;
+}
+
+/** An architecture's own sparse-attention terms in the factors, or null (speed_model.py:sparse_own_terms). */
+export function sparseOwnTerms(sm: SpeedModel, modelType: string | null | undefined): SparseArchTerms | null {
+  const key = sparseOwnKey(modelType);
+  return (key && sm.mlx.sparse_by_architecture?.[key]) || null;
+}
+
+/**
+ * A term fitted per chip generation (speed_model.py:generation_term): the chip generation's own value; a generation with
+ * none takes the smallest fitted value as a floor, marked provisional (the M2 to M4 between a measured M1 and M5, or a
+ * newer chip); a chip whose generation cannot be read takes the largest, the conservative one.
+ */
+export function generationTerm(byGeneration: Record<string, FittedTerm>, chip: string): { value: number | null; provisional: boolean; from: string | null } {
+  const vals = new Map<number, number>();
+  for (const [k, v] of Object.entries(byGeneration)) if (/^M\d+$/.test(k)) vals.set(Number(k.slice(1)), v.value);
+  if (!vals.size) return { value: null, provisional: true, from: null };
+  const g = generationNumber(chip);
+  if (g !== null && vals.has(g)) return { value: vals.get(g)!, provisional: false, from: `M${g}` };
+  const pick = [...vals.entries()].reduce((a, b) => ((g === null ? b[1] > a[1] : b[1] < a[1]) ? b : a));
+  return { value: pick[1], provisional: true, from: `M${pick[0]}` };
 }
 
 /** The layers that carry experts: the config's MoE layer count, else every layer. */
@@ -258,6 +289,14 @@ export interface FloorParts {
   attnMs: number;
   /** the index pass alone (0 unless a sparse model runs on MLX) */
   indexMs: number;
+  /** an architecture's own step once the context passes its index budget, part of attnMs (0.21) */
+  stepMs?: number;
+  /** an architecture's own read of its n-gram table's rows from the SSD, part of fixedMs (0.21) */
+  ssdMs?: number;
+  /** the step and index terms come from another generation's value: none has been measured on this one (0.21) */
+  sparseProvisional?: boolean;
+  /** the generation whose step and index values a provisional chip takes */
+  sparseFrom?: string | null;
   ms: number;
   archCostMs: number;
   mlxFactor: number;
@@ -293,6 +332,7 @@ export function floorMs(
   mlxCtx: MlxContextGroup = 'pre_m5',
   expert: { chip: string; moeLayers: number | null | undefined; modelType?: string | null } | null = null,
   sparseBudget: number | null = null,
+  tableOnSsd = false,
 ): FloorParts {
   const bEff = profile.bEffRatio * bandwidthGbs;
   const readMs = (gbPerToken / bEff) * 1000 * readFactor(sm, family, platform);
@@ -304,10 +344,41 @@ export function floorMs(
   const attnKey = attention && attention in sm.attention_ms_per_32k ? attention : 'gqa';
   const mlxCtxMs = isMlx ? (sm.mlx.attention_ms_per_32k[mlxCtx] ?? sm.mlx.attention_ms_per_32k.pre_m5).value : 0;
   const attended = attendedTokens(contextTokens, runtime, sparseBudget);
-  // a sparse model's index scores every cached token before the attention reads its budget
-  const indexMs = isMlx && sparseBudget !== null ? (sm.mlx.index_ms_per_32k?.[mlxCtx]?.value ?? 0) * (contextTokens / CONTEXT_UNIT) : 0;
-  const attnMs = ((sm.attention_ms_per_32k[attnKey]?.value ?? 0) + mlxCtxMs) * (attended / CONTEXT_UNIT) + indexMs;
-  return { readMs, fixedMs, attnMs, indexMs, ms: readMs + fixedMs + attnMs, archCostMs, mlxFactor, ...(rule ? { expertLayerMs: rule.perLayer, ...(rule.ratio !== 1 ? { expertRatio: rule.ratio } : {}) } : {}) };
+  // a sparse model's index scores every cached token before the attention reads its budget; an architecture with terms
+  // of its own also pays a step once the context passes the budget, and its SSD table read (0.21)
+  const own = isMlx && sparseBudget !== null ? sparseOwnTerms(sm, expert?.modelType) : null;
+  let indexMs = 0;
+  let stepMs = 0;
+  let ssdMs = 0;
+  let sparseProvisional = false;
+  let sparseFrom: string | null = null;
+  if (own) {
+    const chip = expert?.chip ?? '';
+    const index = generationTerm(own.index_ms_per_32k, chip);
+    indexMs = (index.value ?? 0) * (contextTokens / CONTEXT_UNIT);
+    sparseProvisional = index.provisional;
+    sparseFrom = index.from;
+    if (contextTokens > (sparseBudget ?? Infinity)) {
+      const step = generationTerm(own.step_ms, chip);
+      stepMs = step.value ?? 0;
+      sparseProvisional = sparseProvisional || step.provisional;
+    }
+    if (tableOnSsd && own.ssd_table_ms) ssdMs = own.ssd_table_ms.value;
+  } else if (isMlx && sparseBudget !== null) {
+    indexMs = (sm.mlx.index_ms_per_32k?.[mlxCtx]?.value ?? 0) * (contextTokens / CONTEXT_UNIT);
+  }
+  const attnMs = ((sm.attention_ms_per_32k[attnKey]?.value ?? 0) + mlxCtxMs) * (attended / CONTEXT_UNIT) + indexMs + stepMs;
+  return {
+    readMs,
+    fixedMs: fixedMs + ssdMs,
+    attnMs,
+    indexMs,
+    ms: readMs + fixedMs + ssdMs + attnMs,
+    archCostMs,
+    mlxFactor,
+    ...(own ? { stepMs, ssdMs, sparseProvisional, sparseFrom } : {}),
+    ...(rule ? { expertLayerMs: rule.perLayer, ...(rule.ratio !== 1 ? { expertRatio: rule.ratio } : {}) } : {}),
+  };
 }
 
 function accelerationEntry(factors: Factors, key: string): { min: number; median: number; max: number } | null {
@@ -470,7 +541,7 @@ function estimateFloor(
   if (machine.bandwidth_gbs <= 0 || gbPerToken <= 0) return base;
 
   const expertLayers = expertLayersOf(model);
-  const parts = floorMs(profile, machine.bandwidth_gbs, gbPerToken, family, cls, runtime, group, model.architecture?.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: expertLayers, modelType: model.architecture?.model_type }, sparseBudget);
+  const parts = floorMs(profile, machine.bandwidth_gbs, gbPerToken, family, cls, runtime, group, model.architecture?.attention, contextTokens, sm, machine.platform, mlxContextGroupOf(machine), { chip: machine.chip, moeLayers: expertLayers, modelType: model.architecture?.model_type }, sparseBudget, runtime === 'mlx' && tableOnSsdGb(quant, model.architecture, 'mlx') > 0);
   if (parts.expertLayerMs !== undefined)
     notes.push(
       parts.expertRatio !== undefined
@@ -479,12 +550,22 @@ function estimateFloor(
     );
   else if (runtime === 'mlx' && parts.mlxFactor < 1) notes.push('MLX trims the fixed cost per token on this model');
   else if (runtime === 'mlx' && parts.mlxFactor > 1) notes.push('MLX adds fixed cost per token on this model');
+  if (parts.ssdMs) notes.push(`the n-gram table is read from the SSD, as the memory counts it: ${parts.ssdMs.toFixed(2)} ms a word; with the table in memory (${tableOnSsdGb(quant, model.architecture, 'mlx').toFixed(1)} GB more) it writes faster`);
   if (sparseBudget !== null && contextTokens > sparseBudget) {
+    const picking = (parts.stepMs ?? 0) + parts.indexMs;
     notes.push(
-      runtime === 'mlx'
-        ? `sparse attention: each word reads the ${sparseBudget.toLocaleString('en-US')} cached tokens its index picks, not the whole context, so MLX writing barely slows as the context grows`
-        : 'charged for reading the whole context: no long-context llama.cpp run shows it using the model\'s sparse-attention index',
+      runtime !== 'mlx'
+        ? 'charged for reading the whole context: no long-context llama.cpp run shows it using the model\'s sparse-attention index'
+        : parts.stepMs !== undefined
+          ? `sparse attention: each word reads the ${sparseBudget.toLocaleString('en-US')} cached tokens its index picks; picking them costs ${picking.toFixed(1)} ms a word at this length, and more as the context grows`
+          : `sparse attention: each word reads the ${sparseBudget.toLocaleString('en-US')} cached tokens its index picks, not the whole context, so MLX writing barely slows as the context grows`,
     );
+    if (runtime === 'mlx' && parts.sparseProvisional)
+      notes.push(
+        generationNumber(machine.chip) === null
+          ? `provisional: this chip's generation is not known, so picking the tokens is charged at the largest cost measured (the ${parts.sparseFrom ?? 'oldest'}'s)`
+          : `provisional: no long-context run on this chip generation yet, so picking the tokens is charged at the smallest cost measured on another generation (the ${parts.sparseFrom ?? 'newest'}'s), a floor; one measured run here would settle it`,
+      );
   }
   let tokS = parts.ms > 0 ? 1000 / parts.ms : null;
   let clusterInfo: ClusterSpeed | undefined;

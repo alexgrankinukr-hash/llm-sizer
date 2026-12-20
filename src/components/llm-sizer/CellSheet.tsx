@@ -276,8 +276,9 @@ export function CellSheet(props: CellSheetProps) {
                           ? `${result.prefill.parts.cores} GPU cores × ${result.prefill.parts.perCore} tokens·B/s per core (the ${result.prefill.parts.generation} generation, ${result.prefill.source === 'measured' ? 'fitted on this chip\'s measured rows' : result.prefill.source === 'generation' ? 'fitted on its generation, no rows for this chip' : 'assumed from the newest measured generation'})`
                           : `a per-machine constant of ${Math.round(result.prefill.parts.k)} tokens·B/s`}
                         {result.prefill.parts.kquant !== 1 ? ` × ${result.prefill.parts.kquant} for a K-quant file` : ''}
-                        {result.prefill.parts.classFactor !== 1 ? ` × ${result.prefill.parts.classFactor} for a ${result.prefill.parts.cls.replace('_', ' ')} model` : ''}
-                        {result.prefill.parts.mlx !== 1 ? ` × ${result.prefill.parts.mlx} on MLX` : ''}
+                        {result.prefill.parts.ownFactor
+                          ? ` × ${result.prefill.parts.ownFactor}, this model's own measured MLX rate on this generation`
+                          : `${result.prefill.parts.classFactor !== 1 ? ` × ${result.prefill.parts.classFactor} for a ${result.prefill.parts.cls.replace('_', ' ')} model` : ''}${result.prefill.parts.mlx !== 1 ? ` × ${result.prefill.parts.mlx} on MLX` : ''}`}
                         {` ÷ ${result.prefill.parts.activeB.toFixed(1)}B active parameters. The rate halves after ${formatContext(Math.round(result.prefill.d0 ?? 0))} tokens of context, so a long prompt waits more than its length.`}
                       </>
                     )}

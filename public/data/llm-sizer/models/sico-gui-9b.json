@@ -222,7 +222,7 @@
    "repo": "bartowski/Sico-GUI-9B-GGUF",
    "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 4.93,
    "size_gb": 5.8,
    "size_bytes": 5800286880,
@@ -235,7 +235,7 @@
    "repo": "bartowski/Sico-GUI-9B-GGUF",
    "url": "https://huggingface.co/bartowski/Sico-GUI-9B-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 4.93,
    "size_gb": 5.8,
    "size_bytes": 5800286880,
@@ -400,6 +400,6 @@
   "last_checked": "2026-12-09T16:21:23.348386+00:00",
   "last_changed": "2026-12-09T16:21:23.348386+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "d4a49283b12b3b19"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "d5a44ffc33110f85"
 }

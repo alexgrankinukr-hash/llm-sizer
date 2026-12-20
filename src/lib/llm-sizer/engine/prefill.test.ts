@@ -24,7 +24,7 @@ describe('prefill parity with speed_model.py', () => {
       const k = prefillConstant(pf, { chip: c.chip, family: c.chip, gpu_cores: c.gpu_cores ? [c.gpu_cores] : [], platform: c.platform });
       expect(k.source, c.id).toBe(c.expected_source);
       expect(k.k, c.id).toBeCloseTo(c.expected_k, 6);
-      const tokS = prefillTokS(pf, k.k!, c.quant_label, c.format, c.arch_class, c.runtime, c.active_params_b, c.mlx_group);
+      const tokS = prefillTokS(pf, k.k!, c.quant_label, c.format, c.arch_class, c.runtime, c.active_params_b, c.mlx_group, c.model_id);
       expect(tokS, c.id).toBeCloseTo(c.expected_tok_s, 2);
       const d0 = prefillD0(pf, { id: c.model_id, architecture: { kv_layers: c.kv_layers, layers: c.layers } as never }, c.runtime).d0;
       expect(d0, c.id).toBeCloseTo(c.expected_d0, 2);

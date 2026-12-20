@@ -23,6 +23,6 @@ def test_every_case_reproduces():
         assert abs(gb - c["gb_per_token"]) < 1e-5, c["id"]
         fam = quant_family(c["quant_label"], "mlx" if c["runtime"] == "mlx" else "gguf")
         ms = decode_ms(c["profile"], c["bandwidth_gbs"], gb, fam, c["arch_class"], c["runtime"], c["mlx_group"], c["attention"], c["context_tokens"], sm, c.get("platform", "apple"), c.get("mlx_ctx", "pre_m5"),
-                       c["chip"], c.get("moe_layers"), budget, c.get("model_type"))
+                       c["chip"], c.get("moe_layers"), budget, c.get("model_type"), c.get("table_on_ssd", False))
         assert abs(ms - c["expected_ms"]) < 0.002, (c["id"], ms, c["expected_ms"])
         assert abs(1000 / ms - c["expected_tok_s"]) < 0.05, c["id"]

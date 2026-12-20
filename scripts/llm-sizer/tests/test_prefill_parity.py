@@ -20,7 +20,7 @@ def test_every_case_reproduces():
         assert source == c["expected_source"], c["id"]
         assert abs(k - c["expected_k"]) < 1e-6, c["id"]
         pf = dict(PF); pf["_mlx_group"] = c["mlx_group"]
-        tok = prefill_tok_s(pf, k, c["quant_label"], c["format"], c["arch_class"], c["runtime"], c["active_params_b"])
+        tok = prefill_tok_s(pf, k, c["quant_label"], c["format"], c["arch_class"], c["runtime"], c["active_params_b"], c.get("model_id"))
         assert abs(tok - c["expected_tok_s"]) < 0.002, c["id"]
         d0 = prefill_d0(PF, c["kv_layers"], c["layers"], c["runtime"], c["model_id"])
         assert abs(d0 - c["expected_d0"]) < 0.002, c["id"]

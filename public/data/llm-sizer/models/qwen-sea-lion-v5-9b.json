@@ -1,0 +1,133 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "qwen-sea-lion-v5-9b",
+ "name": "Qwen-SEA-LION-v5-9B",
+ "provider": "aisingapore",
+ "hf_repo": "aisingapore/Qwen-SEA-LION-v5-9B",
+ "url": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B",
+ "variant": "instruct",
+ "released": "2026-11-13",
+ "params_total": 9653104368,
+ "params_active": 9653104368,
+ "params_active_source": "dense",
+ "context_max": 262144,
+ "native_bits": 16.0,
+ "license": {
+  "name": "mit",
+  "url": null,
+  "commercial": true,
+  "note": null
+ },
+ "tags": [
+  "transformers",
+  "safetensors",
+  "qwen3_5",
+  "image-text-to-text",
+  "conversational",
+  "en",
+  "zh",
+  "my",
+  "id",
+  "fil",
+  "ms",
+  "ta",
+  "th",
+  "vi",
+  "dataset:aisingapore/SEA-Instruct-2602",
+  "endpoints_compatible"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [],
+ "four_bit_native": false,
+ "architecture": {
+  "model_type": "qwen3_5_text",
+  "attention": "gqa",
+  "layers": 32,
+  "kv_layers": 8,
+  "sliding_layers": 0,
+  "linear_layers": 24,
+  "kv_heads": 4,
+  "head_dim": 256,
+  "k_eq_v": false,
+  "kv_lora_rank": null,
+  "rope_dim": null,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 16384,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 25165824,
+  "hidden_size": 4096,
+  "experts_total": null,
+  "experts_active": null,
+  "experts_shared": null,
+  "moe_intermediate": null,
+  "moe_layers": null,
+  "accel_mtp": true,
+  "accel_dflash_repo": null,
+  "accel_dspark_repo": null,
+  "conventional_assumed": false,
+  "source": "config",
+  "config_sha": "ee57a187ae37e09e",
+  "notes": [],
+  "kv_cache_gb_at_128k_8bit": 2.17
+ },
+ "quants": [
+  {
+   "repo": "mlx-community/Qwen-SEA-LION-v5-9B-4bit",
+   "url": "https://huggingface.co/mlx-community/Qwen-SEA-LION-v5-9B-4bit",
+   "format": "mlx",
+   "label": "MLX-4bit",
+   "bits": 4.93,
+   "size_gb": 5.95,
+   "size_bytes": 5950221560,
+   "quantizer": "mlx-community",
+   "file_count": 2,
+   "qat": false,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "repo": "aisingapore/Qwen-SEA-LION-v5-9B",
+   "url": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v5-9B",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 16.0,
+   "size_gb": 19.31,
+   "size_bytes": 19306310880,
+   "quantizer": "official",
+   "file_count": 4,
+   "qat": false,
+   "first_seen": "2026-12-19"
+  }
+ ],
+ "reference": {
+  "q4": {
+   "repo": "mlx-community/Qwen-SEA-LION-v5-9B-4bit",
+   "label": "MLX-4bit"
+  },
+  "q8": null,
+  "mlx4": {
+   "repo": "mlx-community/Qwen-SEA-LION-v5-9B-4bit",
+   "label": "MLX-4bit"
+  },
+  "native": {
+   "repo": "aisingapore/Qwen-SEA-LION-v5-9B",
+   "label": "BF16"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": null,
+  "dspark": null
+ },
+ "timestamps": {
+  "first_seen": "2026-12-19T09:02:18.839938+00:00",
+  "last_checked": "2026-12-19T09:02:18.839938+00:00",
+  "last_changed": "2026-12-19T09:02:18.839938+00:00"
+ },
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "3e29eca793311fdc"
+}

@@ -57,6 +57,11 @@ LADDER_MIN_PROMPT = 4096
 LADDER_MIN_SPAN = 8
 SHARE_REF = 0.25
 PROVISIONAL_D0 = 20000
+# Models whose own MLX ladders set their reading terms (0.21). Qwen 4 35B-A3B's 2,048-token index keeps its reading far
+# flatter than the full-attention ladders the MLX D0 comes from (an M5 Max halves its rate past 355K tokens, not 96K), and
+# on the M1 and M2 its reading does not pay the dense-model MLX factor: its ladders set its own D0 (context.by_model) and,
+# per generation group with a ladder, its own MLX reading factor, class × MLX together (mlx_by_model).
+OWN_LADDER_MODELS = ("qwen4-35b-a3b",)
 
 
 def mlx_group_of_chip(chip: str) -> str:
@@ -70,7 +75,8 @@ def mlx_group_of_chip(chip: str) -> str:
 
 
 def ladder_sources(lad: dict) -> set[str]:
-    return {u for u in [lad.get("source")] + [p.get("source") for p in lad["points"]] if u}
+    """The web sources of a ladder; a run measured here names its machine instead of a link and is left out of the list."""
+    return {u for u in [lad.get("source")] + [p.get("source") for p in lad["points"]] if u and u.startswith("https://")}
 
 
 def fit_ladder(lad: dict) -> dict:
@@ -354,6 +360,34 @@ def main() -> int:
             ratio = p0 * sw["params_active_b"] / (ref_plain * kqf)
             classes[sw["arch_class"]] = {"factor": round(ratio, 2), "n": 1, "range": [round(ratio, 2), round(ratio, 2)],
                                           "examples": [f"{sw['model']} on {sw['chip']} {sw['gpu_cores']}-core at an empty context: {p0} tok/s ({ratio:.2f} of the dense rate)"]}
+    # a model's own MLX ladders (OWN_LADDER_MODELS): its own D0 from the ladders that fit one, then each ladder's short-prompt
+    # rate at that D0 against the plain-GGUF constant of its chip and cores, per generation group
+    mlx_by_model: dict[str, dict] = {}
+    for mid in OWN_LADDER_MODELS:
+        lads = [lf for lf in ladder_fits if lf.get("model_id") == mid and lf["runtime"] == "mlx" and not lf["report_only"]]
+        own_d0 = [lf["d0"] for lf in lads if lf["d0"]]
+        if own_d0:
+            d0_by_model.setdefault(mid, {})["mlx"] = {"d0_tokens": round(med(own_d0)), "n_points": sum(lf["n_points"] for lf in lads if lf["d0"]),
+                                                      "range": [round(min(own_d0)), round(max(own_d0))], "source": "its own MLX ladders"}
+        d0m = (d0_by_model.get(mid, {}).get("mlx") or {}).get("d0_tokens")
+        ratios: dict[str, list[float]] = defaultdict(list)
+        examples: dict[str, list[str]] = defaultdict(list)
+        for lf in lads:
+            ref_plain = dense_gguf_reference(lf["chip"], lf["gpu_cores"])
+            if not ref_plain or not lf["rates"]:
+                continue
+            if lf["r0_from"] != "its own fit" and d0m:
+                lf["r0"] = round(statistics.median(v * (1 + n / (2 * d0m)) for n, v in lf["rates"]), 1)
+                lf["r0_from"] = "the model's own D0"
+            if not lf["r0"]:
+                continue
+            group = mlx_group_of_chip(lf["chip"])
+            ratio = lf["r0"] * lf["params_active_b"] / ref_plain
+            ratios[group].append(ratio)
+            examples[group].append(f"{lf['model']} on {lf['chip']} {lf['gpu_cores']}-core ({lf['app']}): {round(lf['r0'])} tok/s at a short prompt, {ratio:.2f} of the plain-GGUF constant")
+        if ratios:
+            mlx_by_model[mid] = {g: {"factor": round(med(v), 2), "n": len(v), "range": [round(min(v), 2), round(max(v), 2)], "examples": examples[g]}
+                                 for g, v in sorted(ratios.items())}
     mlx = {g: {"factor": round(med(v), 2), "n": len(v), "range": [round(min(v), 2), round(max(v), 2)], "examples": mlx_examples[g]} for g, v in mlx_ratios.items()}
     for g, provisional in (("m1_m2", 0.65), ("m3_m4", 0.65), ("m5plus", 0.9)):
         if g not in mlx:
@@ -400,6 +434,7 @@ def main() -> int:
         "kquant": kquant,
         "class": classes,
         "mlx": mlx,
+        "mlx_by_model": mlx_by_model,
         "context": {"d0_tokens": gguf_ctx["d0_tokens"], "n_points": gguf_ctx["n_ladders"], "range": gguf_ctx["range"],
                     "attention_share_ref": share_ref,
                     "mlx": d0_summary(d0_by_runtime["mlx"], d0_gguf),
@@ -407,7 +442,7 @@ def main() -> int:
                     "note": ("D0 is the context depth at which the reading rate has halved, fitted per runtime on the measured ladders "
                              "(llama.cpp: d0_tokens, n_points = ladders; MLX: mlx), for a model with attention in a quarter of its layers; "
                              "other models scale D0 by their share of full-attention layers (assumed); a model with a published depth sweep "
-                             "of its own takes its own value on that runtime (by_model)")},
+                             "or MLX ladders of its own takes its own value on that runtime (by_model)")},
         "ladders": ladder_fits,
         "waits_tokens": [8192, 32768, 131072],
         "feels_like": [{"max_s": 3, "label": "instant"}, {"max_s": 15, "label": "short wait"}, {"max_s": 90, "label": "get a coffee"}, {"max_s": None, "label": "painful"}],

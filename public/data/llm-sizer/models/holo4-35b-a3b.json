@@ -281,7 +281,7 @@
    "repo": "bartowski/Hcompany_Holo4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.09,
    "size_gb": 22.32,
    "size_bytes": 22318512832,
@@ -294,7 +294,7 @@
    "repo": "bartowski/Hcompany_Holo4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Hcompany_Holo4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.09,
    "size_gb": 22.32,
    "size_bytes": 22318512832,
@@ -462,6 +462,6 @@
   "last_checked": "2026-11-25T12:31:57.032820+00:00",
   "last_changed": "2026-10-04T09:36:55.736861+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "e0366a48eb645f91"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "dc1ba20c76ee22f0"
 }

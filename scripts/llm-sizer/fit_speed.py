@@ -20,9 +20,9 @@ import sys
 from collections import defaultdict
 
 from common import PUBLIC_DATA_DIR, log
-from speed_model import (ARCH_CLASSES, EXPERT_LAYER_GROUPS, MLX_CONTEXT_GROUPS, MLX_GROUPS, arch_class, attended_tokens, decode_ms, expert_layer_rate,
-                         expert_ratio_key, gb_per_token, generation_number, legacy_tok_s, log_err, mlx_context_group, mlx_expert_ms, mlx_group, platform_of, quant_family, read_factor,
-                         sparse_budget, table_on_ssd_gb)
+from speed_model import (ARCH_CLASSES, CONTEXT_UNIT, EXPERT_LAYER_GROUPS, MLX_CONTEXT_GROUPS, MLX_GROUPS, SPARSE_OWN_TERMS, arch_class, attended_tokens, decode_ms,
+                         expert_layer_rate, expert_ratio, expert_ratio_key, gb_per_token, generation_number, legacy_tok_s, log_err, mlx_context_group, mlx_expert_ms, mlx_group,
+                         platform_of, quant_family, read_factor, sparse_budget, sparse_own_key, table_on_ssd_gb)
 
 # ---- gate and provisional values (METHODOLOGY §6.1) ---------------------------------------------------------
 GATE_HOLDOUT_MEDIAN = math.log(1.25)      # median |ln(pred/meas)| on held-out A/B rows
@@ -41,6 +41,14 @@ PROVISIONAL_MLX_INDEX = 0.5               # per 32K, a sparse model's index pass
 CLAMP_READ = (1.0, 1.4)
 CLAMP_MLX = (0.3, 1.6)
 SHORT_CONTEXT = 8192
+# An architecture's own expert-layer ratio on a chip none of its rows ran on, where a paired comparison says the generic
+# rate does not apply (0.21). Qwen 4 on the M5 Ultra: the oMLX board's 64-core M5 Ultra wrote 207.2 tok/s and the 40-core
+# M5 Max 166.8 with the same oQ4e-mtp file, MTP on, at 1K (sessions 4tahfkqb and z5gi0tqt), 1.24 times; the plain M5 Max
+# time ÷ 1.24 leaves the Ultra's 40 expert layers at 0.50 of the M5 rate. The generic rate put the Ultra below the Max.
+ASSUMED_ARCH_RATIOS = {
+    "qwen4_moe": {"M5 Ultra": {"value": 0.5, "n": 0, "source": "assumed",
+                               "note": "the 64-core M5 Ultra wrote 1.24x the 40-core M5 Max with the same oQ4e-mtp file and MTP on at 1K (oMLX 4tahfkqb, z5gi0tqt); the plain M5 Max time divided by that"}},
+}
 ASSUMED_PROFILES = {
     "M5 Ultra": {"b_eff_ratio": 0.85, "t0_ms": 1.5, "tier": "ultra", "generation": "M5",
                  "note": "unmeasured: 85 % of spec bandwidth (the Ultra tier's share) and the M5 generation's fixed cost; replace when measured"},
@@ -191,6 +199,7 @@ def prepare(rows: list[dict], profiles: dict, assumed: dict, tiers: dict) -> lis
         out.append({**r, "_profile": prof, "_profile_source": src, "_cls": cls, "_rt": rt, "_fam": fam, "_gb": gb, "_platform": platform_of(r["chip"]), "_budget": budget,
                     "_group": mlx_group(cls, r["active_params_b"], r["chip"]), "_mlx_ctx": mlx_context_group(r["chip"]), "_attn": arch.get("attention") or "gqa",
                     "_is_moe": (arch.get("experts_total") or 0) > 1, "_meas_ms": 1000.0 / r["tg"], "_model_type": arch.get("model_type"),
+                    "_table_ssd": r.get("ngram_table") == "ssd", "_series": r.get("series") or r["submission_id"],
                     "_moe_layers": (arch.get("moe_layers") or arch.get("layers")) if (arch.get("experts_total") or 0) > 1 else None})
     return out
 
@@ -216,7 +225,7 @@ def fitted(values: list[float], provisional: float, clamp: tuple[float, float] |
 def decode_row(r: dict, sm: dict) -> float:
     """decode_ms for a prepared row."""
     return decode_ms(r["_profile"], r["bandwidth_gbs"], r["_gb"], r["_fam"], r["_cls"], r["_rt"], r["_group"], r["_attn"], r["context_tokens"], sm,
-                     r["_platform"], r["_mlx_ctx"], r["chip"], r["_moe_layers"], r["_budget"], r["_model_type"])
+                     r["_platform"], r["_mlx_ctx"], r["chip"], r["_moe_layers"], r["_budget"], r["_model_type"], r["_table_ssd"])
 
 
 def fit_expert_layer(train: list[dict], sm: dict) -> dict:
@@ -242,7 +251,9 @@ def fit_expert_layer(train: list[dict], sm: dict) -> dict:
             continue
         key = expert_ratio_key(r["_model_type"])
         if key:
-            own[key].append(r)
+            # its ratio is set by runs that pay neither the index step nor the SSD table read (0.21): those are fitted after
+            if (r["_budget"] is None or r["context_tokens"] <= r["_budget"]) and not r["_table_ssd"]:
+                own[key].append(r)
             continue
         by[f"M{g}"].append(per_layer(r))
     rates = {g: fitted(v, 0.0, nd=3) for g, v in sorted(by.items(), key=lambda kv: int(kv[0][1:]))}
@@ -253,8 +264,72 @@ def fit_expert_layer(train: list[dict], sm: dict) -> dict:
         for key, rs in sorted(own.items()):
             ratios = [per_layer(r) / expert_layer_rate(out, r["chip"]) for r in rs]
             by_arch[key] = {**fitted(ratios, 1.0), "chips": sorted({r["chip"] for r in rs})}
+            if key in ASSUMED_ARCH_RATIOS:
+                by_arch[key]["by_chip"] = {c: dict(v) for c, v in ASSUMED_ARCH_RATIOS[key].items()}
         if by_arch:
             out["by_architecture"] = by_arch
+    return out
+
+
+def fit_sparse_own(train: list[dict], sm: dict) -> dict:
+    """An architecture's own sparse-attention terms on MLX (0.21), for each one in SPARSE_OWN_TERMS with rows. Its rows are
+    compared with the model without these terms (decode_ms without its entry: read, fixed cost with its own expert-layer
+    ratio, attention over the budget):
+      - ssd_table_ms: the median excess of its short rows (within the budget) run with the n-gram table on the SSD, on the
+        chips where its own ratio was fitted on rows with the table in memory, so the pair is like for like;
+      - per chip generation, over each series of rows from one machine and setup: index_ms_per_32k, the common slope of
+        the excess against the context past the budget; step_ms, each series' intercept above the budget less the excess
+        of its own short rows, so a series' level error cancels, the median over series.
+    A generation with no series of its own takes the smallest fitted value at run time, marked provisional
+    (speed_model.py:generation_term)."""
+    out: dict[str, dict] = {}
+    el = sm["mlx"].get("expert_layer") or {}
+    for key in SPARSE_OWN_TERMS:
+        rs = [r for r in train if r["_rt"] == "mlx" and r["_budget"] is not None and sparse_own_key(r["_model_type"]) == key]
+        if not rs:
+            continue
+        bare = {**sm, "mlx": {**sm["mlx"], "sparse_by_architecture": {k: v for k, v in (sm["mlx"].get("sparse_by_architecture") or {}).items() if k != key}}}
+        ssd_vals = [r["_meas_ms"] - decode_row(r, bare) for r in rs
+                    if r["_table_ssd"] and r["context_tokens"] <= r["_budget"] and expert_ratio(el, r["chip"], r["_model_type"]) != 1.0]
+        ssd = fitted(ssd_vals, 0.0)
+        series: dict[tuple[str, str], list[dict]] = defaultdict(list)
+        for r in rs:
+            g = generation_of(r["chip"])
+            if g:
+                series[(g, r["_series"])].append(r)
+        sxx: dict[str, float] = defaultdict(float)
+        sxy: dict[str, float] = defaultdict(float)
+        n_long: dict[str, int] = defaultdict(int)
+        prepared = []
+        for (g, name), srs in sorted(series.items()):
+            excess = [(r, r["_meas_ms"] - decode_row(r, bare) - (ssd["value"] if r["_table_ssd"] else 0.0)) for r in srs]
+            long_pts = [(r["context_tokens"] / CONTEXT_UNIT, e) for r, e in excess if r["context_tokens"] > r["_budget"]]
+            short = [e for r, e in excess if r["context_tokens"] <= r["_budget"]]
+            prepared.append((g, name, long_pts, short))
+            if len(long_pts) >= 2:
+                mx = sum(x for x, _ in long_pts) / len(long_pts)
+                my = sum(y for _, y in long_pts) / len(long_pts)
+                sxx[g] += sum((x - mx) ** 2 for x, _ in long_pts)
+                sxy[g] += sum((x - mx) * (y - my) for x, y in long_pts)
+                n_long[g] += len(long_pts)
+        index: dict[str, dict] = {}
+        steps: dict[str, list[tuple[float, int]]] = defaultdict(list)
+        for g in sorted(sxx, key=lambda k: int(k[1:])):
+            if sxx[g] > 0 and n_long[g] >= MIN_ROWS_TO_FIT:
+                index[g] = {"value": round(max(0.0, sxy[g] / sxx[g]), 2), "n": n_long[g], "source": "fitted"}
+        for g, name, long_pts, short in prepared:
+            if g not in index or not long_pts or not short:
+                continue
+            slope = index[g]["value"]
+            a = sum(y for _, y in long_pts) / len(long_pts) - slope * sum(x for x, _ in long_pts) / len(long_pts)
+            steps[g].append((a - sum(short) / len(short), len(long_pts) + len(short)))
+        step = {g: {"value": round(max(0.0, statistics.median(v for v, _ in vs)), 2), "n": sum(n for _, n in vs), "source": "fitted",
+                    **({"range": [round(min(v for v, _ in vs), 2), round(max(v for v, _ in vs), 2)]} if len(vs) > 1 else {})}
+                for g, vs in sorted(steps.items(), key=lambda kv: int(kv[0][1:]))}
+        if not index:
+            continue
+        out[key] = {"ssd_table_ms": ssd, "step_ms": step, "index_ms_per_32k": index,
+                    "rule": "a chip generation without its own value takes the smallest fitted one as a floor, marked provisional; a chip whose generation cannot be read takes the largest"}
     return out
 
 
@@ -358,7 +433,7 @@ def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict
         for ctx_group in MLX_CONTEXT_GROUPS:
             vals = []
             for r in train:
-                if r["_rt"] == "mlx" and r["context_tokens"] > SHORT_CONTEXT and r["_mlx_ctx"] == ctx_group and r["_budget"] is not None:
+                if r["_rt"] == "mlx" and r["context_tokens"] > SHORT_CONTEXT and r["_mlx_ctx"] == ctx_group and r["_budget"] is not None and not sparse_own_key(r["_model_type"]):
                     t0, read1, cost, units = parts(r)
                     expert = mlx_expert_ms(sm, r["chip"], r["_moe_layers"], r["_model_type"]) if r["_group"] in EXPERT_LAYER_GROUPS else None
                     fixed = expert if expert is not None else (t0 + cost) * sm["mlx"]["overhead_factor"][r["_group"]]["value"]
@@ -371,6 +446,11 @@ def fit_speed_model(profiles: dict, assumed: dict, tiers: dict, validation: dict
                 scale = attn_mlx[ctx_group]["value"] / attn_mlx[other]["value"] if attn_mlx[other]["value"] > 0 else 1.0
                 index[ctx_group] = {"value": round(index[other]["value"] * scale, 2), "n": 0, "source": "assumed",
                                     "note": f"no sparse-attention MLX row past 8K on this generation; the {other} value × {scale:.2f}, the ratio of the two generations' MLX attention costs"}
+        # 7. sparse-attention architectures with terms of their own (0.21): the SSD table read, the step past the index
+        #    budget and the growth per 32K, by chip generation
+        own_terms = fit_sparse_own(train, sm)
+        if own_terms:
+            sm["mlx"]["sparse_by_architecture"] = own_terms
 
     # ---- evaluation ---------------------------------------------------------------------------------------------
     evaluated = []
@@ -496,6 +576,12 @@ def render_report(sm: dict, report: dict, profiles: dict, tiers: dict, bin_check
         L.append(f"| MLX small mixtures: {k}'s ratio to its generation's rate | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
     for k, v in sm["mlx"]["index_ms_per_32k"].items():
         L.append(f"| MLX sparse-attention index {k} (ms per 32K) | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
+    for arch, t in (sm["mlx"].get("sparse_by_architecture") or {}).items():
+        v = t["ssd_table_ms"]
+        L.append(f"| {arch}: n-gram table read from the SSD (ms per word) | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
+        for name, label in (("step_ms", "step past the index budget (ms)"), ("index_ms_per_32k", "index cost (ms per 32K)")):
+            for g, v in t[name].items():
+                L.append(f"| {arch}: {label}, {g} | {v['value']} | {v.get('n', '')} | {v['source']} | {v.get('range', '')} |")
 
     g = report["gate"]
     L.append("\n## Errors (|ln(predicted ÷ measured)|, shown as a factor)\n")
@@ -538,7 +624,9 @@ def emit_cases(profiles: dict, assumed: dict, tiers: dict, sm: dict, validation:
              # 0.17.3: sparse attention, the M5 index term at 128K and the pre-M5 one (assumed) on a short row
              "omlx-community-m5max-flashnext-155", "omlx-kciie4ga-m4max-flashnext-140",
              # 0.20: an architecture's own expert-layer ratio on the chip it was fitted on, and the generic rate on one it was not
-             "omlx-rik07qtn-m5max40-qwen4-242", "omlx-9w81sw3l-m5pro16-qwen4-245"]
+             "omlx-rik07qtn-m5max40-qwen4-242", "omlx-9w81sw3l-m5pro16-qwen4-245",
+             # 0.21: Qwen 4's own sparse terms: the SSD table and the step on the M5 Max, the M1's terms, and the M4 on the floor
+             "aibridge-m5max128-qwen4-ssd-255", "omlx-qeuuhgsp-m1pro16-qwen4-263", "omlx-kkeb7esu-m410-qwen4-247"]
     cases = []
     for r in rows:
         if r["id"] not in picks:
@@ -547,7 +635,8 @@ def emit_cases(profiles: dict, assumed: dict, tiers: dict, sm: dict, validation:
         cases.append({"id": r["id"], "chip": r["chip"], "moe_layers": r["_moe_layers"], "platform": r["_platform"], "bandwidth_gbs": r["bandwidth_gbs"], "profile": {"t0_ms": r["_profile"]["t0_ms"], "b_eff_ratio": r["_profile"]["b_eff_ratio"]},
                       "active_params_b": r["active_params_b"], "bits": r["bits"], "kv_bytes_per_token_8bit": r["arch"]["kv_bytes_per_token_8bit"], "kv_bits": r.get("kv_bits", 16),
                       "context_tokens": r["context_tokens"], "quant_label": r["quant_label"], "runtime": r["_rt"], "arch_class": r["_cls"], "mlx_group": r["_group"], "mlx_ctx": r["_mlx_ctx"],
-                      "attention": r["_attn"], "sparse_budget": r["_budget"], "model_type": r["_model_type"], "gb_per_token": round(r["_gb"], 6), "expected_ms": round(ms, 3), "expected_tok_s": round(1000 / ms, 2)})
+                      "attention": r["_attn"], "sparse_budget": r["_budget"], "model_type": r["_model_type"], "table_on_ssd": r["_table_ssd"],
+                      "gb_per_token": round(r["_gb"], 6), "expected_ms": round(ms, 3), "expected_tok_s": round(1000 / ms, 2)})
     with open(path, "w") as f:
         json.dump({"schema": "llm-sizer/speed-cases v1 — parity fixtures emitted by fit_speed.py --emit-cases; the engine's speed-parity test must reproduce expected_ms", "cases": cases}, f, indent=1)
     log(f"wrote {len(cases)} parity cases to {path}")

@@ -74,6 +74,7 @@ export interface FittedTerm {
   range?: [number, number];
   /** the platforms a read factor applies on (fitted there); absent means everywhere */
   platforms?: Platform[];
+  note?: string;
 }
 
 /** How a model is split across linked machines (METHODOLOGY §4, §6.1). */
@@ -117,7 +118,19 @@ export interface ExpertLayerTerms {
   rows_by_generation?: Record<string, number>;
   groups?: string[];
   /** an architecture's own fitted ratio to its generation's rate, keyed on the model_type prefix (constants.ts EXPERT_LAYER_OWN_RATIO) */
-  by_architecture?: Record<string, FittedTerm & { chips?: string[] }>;
+  by_architecture?: Record<string, FittedTerm & { chips?: string[]; by_chip?: Record<string, FittedTerm> }>;
+}
+
+/**
+ * A sparse-attention architecture's own MLX context terms (0.21), keyed on the model_type prefix (constants.ts
+ * SPARSE_OWN_TERMS): the index pass per 32K of the whole context and the step once the context passes the index budget,
+ * each by chip generation ("M1", "M5"), and the read of the n-gram table's rows from the SSD.
+ */
+export interface SparseArchTerms {
+  ssd_table_ms?: FittedTerm;
+  step_ms: Record<string, FittedTerm>;
+  index_ms_per_32k: Record<string, FittedTerm>;
+  rule?: string;
 }
 
 export interface SpeedModel {
@@ -135,6 +148,7 @@ export interface SpeedModel {
     attention_ms_per_32k: Record<MlxContextGroup, FittedTerm>;
     expert_layer?: ExpertLayerTerms;
     index_ms_per_32k?: Record<MlxContextGroup, FittedTerm>;
+    sparse_by_architecture?: Record<string, SparseArchTerms>;
   };
   validation?: {
     holdout_rule?: string | null;
@@ -542,6 +556,8 @@ export interface PrefillFactors {
   class_by_model: Record<string, string>;
   /** MLX's reading rate against llama.cpp's plain files, by GPU generation group, fitted on prompts of 4K tokens and more */
   mlx: Record<PrefillMlxGroup, { factor: number; n: number; range?: [number, number]; note?: string }>;
+  /** a model's own MLX reading factor (class × MLX together) per generation group, fitted on its own MLX ladders, by model id (0.21) */
+  mlx_by_model?: Record<string, Partial<Record<PrefillMlxGroup, { factor: number; n: number; range?: [number, number]; examples?: string[] }>>>;
   /**
    * How the rate falls with the context already read: D0, the depth at which it has halved, for a model with attention in
    * `attention_share_ref` of its layers. `d0_tokens` is llama.cpp's (n_points = ladders fitted), `mlx` MLX's; a model with a
@@ -571,7 +587,8 @@ export interface Prefill {
   /** the same for a prompt that fills the column's context, with the rate at that depth */
   atContext: { tokens: number; seconds: number; rateTokS: number } | null;
   source: 'measured' | 'generation' | 'assumed' | 'none';
-  parts: { k: number; cores: number | null; perCore: number | null; generation: string | null; kquant: number; cls: string; classFactor: number; mlx: number; activeB: number; cluster: number } | null;
+  /** `ownFactor`: the model's own MLX reading factor on this generation (0.21), which replaces classFactor × mlx when set */
+  parts: { k: number; cores: number | null; perCore: number | null; generation: string | null; kquant: number; cls: string; classFactor: number; mlx: number; ownFactor?: number | null; activeB: number; cluster: number } | null;
   /** the same chip's larger GPU bin, when this row reads on a smaller one: its rate, its waits and Apple's price for it where known */
   upgrade: { cores: number; ratio: number; usd: number | null; tokS: number; waits: { tokens: number; seconds: number }[] } | null;
   notes: string[];

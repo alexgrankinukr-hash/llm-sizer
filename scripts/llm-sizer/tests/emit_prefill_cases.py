@@ -22,7 +22,7 @@ def main() -> int:
     doc = json.loads(PATH.read_text())
     for c in doc["cases"]:
         k, source, _ = prefill_constant(pf, c["chip"], c["gpu_cores"], c["platform"])
-        tok = prefill_tok_s({**pf, "_mlx_group": c["mlx_group"]}, k, c["quant_label"], c["format"], c["arch_class"], c["runtime"], c["active_params_b"])
+        tok = prefill_tok_s({**pf, "_mlx_group": c["mlx_group"]}, k, c["quant_label"], c["format"], c["arch_class"], c["runtime"], c["active_params_b"], c.get("model_id"))
         d0 = prefill_d0(pf, c["kv_layers"], c["layers"], c["runtime"], c.get("model_id"))
         c.update({"expected_k": round(k, 6), "expected_source": source, "expected_tok_s": round(tok, 3), "expected_d0": round(d0, 3),
                   "expected_wait_8k_s": round(first_word_wait_s(tok, d0, 8192), 4), "expected_wait_ctx_s": round(first_word_wait_s(tok, d0, c["context_tokens"]), 4),

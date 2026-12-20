@@ -70,9 +70,14 @@ export function prefillMlxGroupOf(machine: Pick<Machine, 'chip'>): PrefillMlxGro
   return g >= 5 ? 'm5plus' : g >= 3 ? 'm3_m4' : 'm1_m2';
 }
 
-/** Short-prompt tokens/s for one build (speed_model.py:prefill_tok_s). */
-export function prefillTokS(pf: PrefillFactors, k: number, quantLabel: string, format: 'gguf' | 'mlx', cls: string, runtime: Runtime, activeB: number, mlxGroup: PrefillMlxGroup): number {
+/**
+ * Short-prompt tokens/s for one build (speed_model.py:prefill_tok_s). On MLX a model with its own reading factor on the
+ * chip's generation group (`mlx_by_model`, fitted on its own MLX ladders) takes it in place of class × MLX (0.21).
+ */
+export function prefillTokS(pf: PrefillFactors, k: number, quantLabel: string, format: 'gguf' | 'mlx', cls: string, runtime: Runtime, activeB: number, mlxGroup: PrefillMlxGroup, modelId?: string): number {
   const kquant = runtime !== 'mlx' && format !== 'mlx' && !PLAIN_QUANTS.has(quantLabel.toUpperCase()) ? pf.kquant.factor : 1;
+  const own = runtime === 'mlx' && modelId ? pf.mlx_by_model?.[modelId]?.[mlxGroup] : undefined;
+  if (own) return (k * kquant * own.factor) / activeB;
   const classFactor = (pf.class[cls] ?? pf.class.dense).factor;
   const mlx = runtime === 'mlx' ? pf.mlx[mlxGroup].factor : 1;
   return (k * kquant * classFactor * mlx) / activeB;
@@ -140,7 +145,9 @@ export function estimatePrefill({ model, quant, machine, memoryGb, runtime, cont
   const classFactor = (pf.class[cls] ?? pf.class.dense).factor;
   const mlxGroup = prefillMlxGroupOf(machine);
   const mlx = runtime === 'mlx' ? pf.mlx[mlxGroup].factor : 1;
-  const single = (c.k * kquant * classFactor * mlx) / active;
+  // a model's own MLX reading factor on this generation group replaces class × MLX (0.21)
+  const own = runtime === 'mlx' && model.id ? pf.mlx_by_model?.[model.id]?.[mlxGroup] : undefined;
+  const single = (c.k * kquant * (own ? own.factor : classFactor * mlx)) / active;
   // linked machines: one machine's rate on a layer split (measured flat), scaled by an assumed exponent under tensor parallel
   const pooled = cluster && factors.cluster ? prefillClusterFactor(cluster.n, cluster.split, factors.cluster) : null;
   const clusterFactor = pooled?.factor ?? 1;
@@ -156,7 +163,8 @@ export function estimatePrefill({ model, quant, machine, memoryGb, runtime, cont
   if (c.source !== 'measured' && pf.chips_with_runs?.includes(bareChip(machine.chip))) notes.push(`measured reading runs of the ${bareChip(machine.chip)} are in the calibration data; sections 6.4 and 8 compare them with this estimate`);
   const clsRow = pf.class[cls];
   if (clsRow && clsRow.n === 0) notes.push(`the ${cls.replace('_', ' ')} prefill factor is assumed, no measured row yet`);
-  if (runtime === 'mlx' && pf.mlx[mlxGroup].n === 0) notes.push('the MLX prefill factor for this generation is assumed');
+  if (own) notes.push(`this model's own MLX reading rate on this generation, measured: ${own.factor.toFixed(2)} of the plain-file constant, where its class and the generation's MLX factor would give ${(classFactor * mlx).toFixed(2)}`);
+  else if (runtime === 'mlx' && pf.mlx[mlxGroup].n === 0) notes.push('the MLX prefill factor for this generation is assumed');
   if (d0Assumed) notes.push('how the rate falls with context is scaled from the measured runs by this model\'s share of attention layers');
   if (cluster && !factors.cluster) notes.push('no linked-machine terms in this data set: one machine\'s reading speed shown');
   if (pooled && cluster) {
@@ -169,7 +177,7 @@ export function estimatePrefill({ model, quant, machine, memoryGb, runtime, cont
     waits,
     atContext,
     source: c.source,
-    parts: { k: c.k, cores: c.cores, perCore: c.perCore, generation: c.generation, kquant, cls, classFactor, mlx, activeB: active, cluster: clusterFactor },
+    parts: { k: c.k, cores: c.cores, perCore: c.perCore, generation: c.generation, kquant, cls, classFactor, mlx, ownFactor: own?.factor ?? null, activeB: active, cluster: clusterFactor },
     upgrade,
     notes,
   };

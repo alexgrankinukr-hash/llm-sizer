@@ -299,7 +299,7 @@
    "repo": "bartowski/Kolibri-1-GGUF",
    "url": "https://huggingface.co/bartowski/Kolibri-1-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.1,
    "size_gb": 49.76,
    "size_bytes": 49759219968,
@@ -312,7 +312,7 @@
    "repo": "bartowski/Kolibri-1-GGUF",
    "url": "https://huggingface.co/bartowski/Kolibri-1-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.1,
    "size_gb": 49.76,
    "size_bytes": 49759219968,
@@ -464,6 +464,6 @@
   "last_checked": "2026-12-03T01:58:26.352136+00:00",
   "last_changed": "2026-10-18T07:56:57.194482+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "fcddc17bf4a54f82"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "35e59cc73bc00b8f"
 }

@@ -683,7 +683,7 @@
     "by_architecture": {
      "qwen4_moe": {
       "value": 0.42,
-      "n": 2,
+      "n": 3,
       "source": "fitted",
       "range": [
        0.38,
@@ -691,25 +691,71 @@
       ],
       "chips": [
        "M5 Max"
-      ]
+      ],
+      "by_chip": {
+       "M5 Ultra": {
+        "value": 0.5,
+        "n": 0,
+        "source": "assumed",
+        "note": "the 64-core M5 Ultra wrote 1.24x the 40-core M5 Max with the same oQ4e-mtp file and MTP on at 1K (oMLX 4tahfkqb, z5gi0tqt); the plain M5 Max time divided by that"
+       }
+      }
      }
+    }
+   },
+   "sparse_by_architecture": {
+    "qwen4_moe": {
+     "ssd_table_ms": {
+      "value": 0.74,
+      "n": 2,
+      "source": "fitted",
+      "range": [
+       0.7,
+       0.78
+      ]
+     },
+     "step_ms": {
+      "M1": {
+       "value": 1.45,
+       "n": 6,
+       "source": "fitted"
+      },
+      "M5": {
+       "value": 0.74,
+       "n": 7,
+       "source": "fitted"
+      }
+     },
+     "index_ms_per_32k": {
+      "M1": {
+       "value": 2.97,
+       "n": 5,
+       "source": "fitted"
+      },
+      "M5": {
+       "value": 0.98,
+       "n": 4,
+       "source": "fitted"
+      }
+     },
+     "rule": "a chip generation without its own value takes the smallest fitted one as a floor, marked provisional; a chip whose generation cannot be read takes the largest"
     }
    }
   },
   "validation": {
-   "holdout_rule": "family == gemma-4, or contributor == omlx with no row past 8K, by submission_id; the two oMLX M5 Max submissions that run past 8K (Qwen 3.8 27B to 64K, Nemotron 3 Super at 32K) train the M5-generation MLX context cost, the only long-context M5 rows there are; since 0.16 the oMLX community rows (contributor omlx-community, 2026-10) train on the chips of the 128 GB comparison (M5 Max, M4 Max, M2 Ultra) and hold out on the others (M5 Pro, M3 Ultra, the 64-core M1 Ultra, M5 Ultra), whole submissions; the 48-core M1 Ultra and the one plain M5 Ultra Flash Next session are report rows; since 0.17 the oMLX community rows scraped on 2026-10-19 (one row per model, chip and GPU bin, the median of the plain sessions within 10 % of that group's median, every run id in the note; a group validation.json already covers at 4K is not added) train on gpt-oss-20b, gpt-oss-120b and Qwen3-Coder-Next and hold out whole families, Qwen3.6-35B-A3B and Gemma 4, and every M5 Ultra row; since 0.20 the Qwen 4 35B-A3B rows from the oMLX community board (2026-12-04 and 05) follow the same chip rule: the M5 Max train its own expert-layer ratio, the M5 Pro, M4 and M1 Pro rows hold out, and Sebastian Raschka's DGX Spark llama.cpp rows hold out (they would move the hybrid-mixture GGUF cost every other hybrid shares)",
-   "n_train": 139,
-   "n_holdout": 71,
-   "train_median_err": 0.066,
-   "train_p90_err": 0.256,
-   "holdout_median_err": 0.127,
+   "holdout_rule": "family == gemma-4, or contributor == omlx with no row past 8K, by submission_id; the two oMLX M5 Max submissions that run past 8K (Qwen 3.8 27B to 64K, Nemotron 3 Super at 32K) train the M5-generation MLX context cost, the only long-context M5 rows there are; since 0.16 the oMLX community rows (contributor omlx-community, 2026-10) train on the chips of the 128 GB comparison (M5 Max, M4 Max, M2 Ultra) and hold out on the others (M5 Pro, M3 Ultra, the 64-core M1 Ultra, M5 Ultra), whole submissions; the 48-core M1 Ultra and the one plain M5 Ultra Flash Next session are report rows; since 0.17 the oMLX community rows scraped on 2026-10-19 (one row per model, chip and GPU bin, the median of the plain sessions within 10 % of that group's median, every run id in the note; a group validation.json already covers at 4K is not added) train on gpt-oss-20b, gpt-oss-120b and Qwen3-Coder-Next and hold out whole families, Qwen3.6-35B-A3B and Gemma 4, and every M5 Ultra row; since 0.20 the Qwen 4 35B-A3B rows from the oMLX community board (2026-12-04 and 05) follow the same chip rule: the M5 Max train its own expert-layer ratio, the M5 Pro, M4 and M1 Pro rows hold out, and Sebastian Raschka's DGX Spark llama.cpp rows hold out (they would move the hybrid-mixture GGUF cost every other hybrid shares); since 0.21 the Qwen 4 sparse terms train on the maintainer's own M5 Max runs (a short prompt with the n-gram table in memory and on the SSD, and documents of 8K to 103K with it on the SSD) and on the whole 16-core M1 Pro session (1K to 64K, 8-bit KV, the table on the SSD), which moves from holdout to train; the M5 Pro, M4 and DGX Spark Qwen 4 rows stay held out",
+   "n_train": 152,
+   "n_holdout": 70,
+   "train_median_err": 0.057,
+   "train_p90_err": 0.226,
+   "holdout_median_err": 0.118,
    "holdout_p90_err": 0.346,
-   "multiplier_holdout_median_err": 0.946,
-   "multiplier_train_median_err": 0.695,
+   "multiplier_holdout_median_err": 0.95,
+   "multiplier_train_median_err": 0.864,
    "gate": {
     "holdout_median_max": 0.223,
     "no_worse_than_multiplier_by": 0.262,
-    "holdout_median": 0.127,
+    "holdout_median": 0.118,
     "rows_worse": [],
     "passed": true
    },
@@ -1034,6 +1080,32 @@
     "note": "MLX rows measured at a prompt shorter than this carry the per-request start-up cost and do not set the MLX factor"
    }
   },
+  "mlx_by_model": {
+   "qwen4-35b-a3b": {
+    "m1_m2": {
+     "factor": 0.72,
+     "n": 1,
+     "range": [
+      0.72,
+      0.72
+     ],
+     "examples": [
+      "Qwen 4 35B-A3B on M1 Pro 16-core (oMLX 0.8.5, MTP off, 8-bit KV, the n-gram table on the SSD): 432 tok/s at a short prompt, 0.72 of the plain-GGUF constant"
+     ]
+    },
+    "m5plus": {
+     "factor": 0.84,
+     "n": 1,
+     "range": [
+      0.84,
+      0.84
+     ],
+     "examples": [
+      "Qwen 4 35B-A3B on M5 Max 40-core (oMLX 0.8.5): 5951 tok/s at a short prompt, 0.84 of the plain-GGUF constant"
+     ]
+    }
+   }
+  },
   "context": {
    "d0_tokens": 81781,
    "n_points": 3,
@@ -1062,9 +1134,20 @@
       ],
       "source": "https://heretik.io/qwen38-flash-next-262k-macbook/"
      }
+    },
+    "qwen4-35b-a3b": {
+     "mlx": {
+      "d0_tokens": 351799,
+      "n_points": 8,
+      "range": [
+       351799,
+       351799
+      ],
+      "source": "its own MLX ladders"
+     }
     }
    },
-   "note": "D0 is the context depth at which the reading rate has halved, fitted per runtime on the measured ladders (llama.cpp: d0_tokens, n_points = ladders; MLX: mlx), for a model with attention in a quarter of its layers; other models scale D0 by their share of full-attention layers (assumed); a model with a published depth sweep of its own takes its own value on that runtime (by_model)"
+   "note": "D0 is the context depth at which the reading rate has halved, fitted per runtime on the measured ladders (llama.cpp: d0_tokens, n_points = ladders; MLX: mlx), for a model with attention in a quarter of its layers; other models scale D0 by their share of full-attention layers (assumed); a model with a published depth sweep or MLX ladders of its own takes its own value on that runtime (by_model)"
   },
   "ladders": [
    {
@@ -2808,6 +2891,108 @@
     "report_only": false,
     "source": "per point",
     "plain_gguf_tok_s": null
+   },
+   {
+    "chip": "M5 Max",
+    "gpu_cores": 40,
+    "memory_gb": 128,
+    "model": "Qwen 4 35B-A3B",
+    "model_id": "qwen4-35b-a3b",
+    "quant": "MLX-4bit",
+    "runtime": "mlx",
+    "app": "oMLX 0.8.5",
+    "arch_class": "moe_hybrid",
+    "params_active_b": 3.0,
+    "attention_layers": 10,
+    "layers": 40,
+    "n_points": 8,
+    "rates": [
+     [
+      7926,
+      6070.0
+     ],
+     [
+      16036,
+      5792.0
+     ],
+     [
+      32363,
+      5965.0
+     ],
+     [
+      64914,
+      5533.0
+     ],
+     [
+      130031,
+      4861.0
+     ],
+     [
+      260290,
+      4239.0
+     ],
+     [
+      520657,
+      3311.0
+     ],
+     [
+      1041506,
+      2438.0
+     ]
+    ],
+    "r0": 5950.9,
+    "r0_from": "its own fit",
+    "d0": 351799,
+    "d0_ref": 351799,
+    "max_fit_err_pct": 4.8,
+    "report_only": false,
+    "source": "The AI Bridge: the maintainer's MacBook Pro M5 Max 128 GB (40-core GPU), oMLX 0.8.5, measured here",
+    "plain_gguf_tok_s": 7080.0
+   },
+   {
+    "chip": "M1 Pro",
+    "gpu_cores": 16,
+    "memory_gb": 32,
+    "model": "Qwen 4 35B-A3B",
+    "model_id": "qwen4-35b-a3b",
+    "quant": "MLX-oQ4e",
+    "runtime": "mlx",
+    "app": "oMLX 0.8.5, MTP off, 8-bit KV, the n-gram table on the SSD",
+    "arch_class": "moe_hybrid",
+    "params_active_b": 3.0,
+    "attention_layers": 10,
+    "layers": 40,
+    "n_points": 5,
+    "rates": [
+     [
+      4096,
+      380.9
+     ],
+     [
+      8192,
+      434.9
+     ],
+     [
+      16384,
+      422.2
+     ],
+     [
+      32768,
+      412.0
+     ],
+     [
+      65536,
+      410.1
+     ]
+    ],
+    "r0": 432.0,
+    "r0_from": "the model's own D0",
+    "d0": null,
+    "d0_ref": null,
+    "max_fit_err_pct": null,
+    "report_only": false,
+    "source": "https://omlx.ai/benchmarks/performance/qeuuhgsp",
+    "plain_gguf_tok_s": 597.3
    }
   ],
   "waits_tokens": [
@@ -2841,6 +3026,7 @@
    "https://heretik.io/qwen38-flash-next-262k-macbook/",
    "https://omlx.ai/benchmarks/performance/0evdzron",
    "https://omlx.ai/benchmarks/performance/0kcuzeek",
+   "https://omlx.ai/benchmarks/performance/0trqda7u",
    "https://omlx.ai/benchmarks/performance/11vp1obp",
    "https://omlx.ai/benchmarks/performance/162wxvml",
    "https://omlx.ai/benchmarks/performance/1cj8adju",
@@ -2910,6 +3096,7 @@
    "https://omlx.ai/benchmarks/performance/pqcpywvj",
    "https://omlx.ai/benchmarks/performance/q1qbilcu",
    "https://omlx.ai/benchmarks/performance/q30klq6u",
+   "https://omlx.ai/benchmarks/performance/qeuuhgsp",
    "https://omlx.ai/benchmarks/performance/qketz0br",
    "https://omlx.ai/benchmarks/performance/qoh81xh5",
    "https://omlx.ai/benchmarks/performance/r0plagoc",
@@ -3073,6 +3260,7 @@
   "https://lmsys.org/blog/2025-10-13-nvidia-dgx-spark/",
   "https://omlx.ai/benchmarks/performance/0evdzron",
   "https://omlx.ai/benchmarks/performance/0kcuzeek",
+  "https://omlx.ai/benchmarks/performance/0trqda7u",
   "https://omlx.ai/benchmarks/performance/11vp1obp",
   "https://omlx.ai/benchmarks/performance/162wxvml",
   "https://omlx.ai/benchmarks/performance/1cj8adju",
@@ -3142,6 +3330,7 @@
   "https://omlx.ai/benchmarks/performance/pqcpywvj",
   "https://omlx.ai/benchmarks/performance/q1qbilcu",
   "https://omlx.ai/benchmarks/performance/q30klq6u",
+  "https://omlx.ai/benchmarks/performance/qeuuhgsp",
   "https://omlx.ai/benchmarks/performance/qketz0br",
   "https://omlx.ai/benchmarks/performance/qoh81xh5",
   "https://omlx.ai/benchmarks/performance/r0plagoc",

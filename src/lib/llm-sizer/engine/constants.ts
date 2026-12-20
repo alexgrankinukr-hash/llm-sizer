@@ -139,6 +139,16 @@ export const SPARSE_ATTENTION: readonly { modelTypePrefix: string; budgetTokens:
  */
 export const EXPERT_LAYER_OWN_RATIO: readonly string[] = ['qwen4_moe'];
 
+/**
+ * Sparse-attention architectures whose MLX context costs are fitted on their own rows (0.21; `factors.json ›
+ * speed_model.mlx.sparse_by_architecture`, METHODOLOGY §6.1): picking the cached tokens costs a step once the context
+ * passes the index budget and a cost per 32K of the whole context after that, by chip generation, and reading the n-gram
+ * table's rows from the SSD costs a fixed time per word. Qwen 4 35B-A3B writes 151 tok/s on a short prompt on an M5 Max
+ * and 123.5 at 8K, 111.8 at 64K and 91.9 at 103K, so its writing does not hold flat the way Flash Next's does. Mirrored
+ * in speed_model.py.
+ */
+export const SPARSE_OWN_TERMS: readonly string[] = ['qwen4_moe'];
+
 /** "Runs" needs at most this share of the available memory; up to 100 % is "tight" (METHODOLOGY §5). */
 export const RUNS_HEADROOM = 0.9;
 

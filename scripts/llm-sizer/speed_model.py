@@ -63,6 +63,12 @@ SPARSE_ATTENTION = (("qwen4_exp", 2048), ("qwen4_moe", 2048))
 # 40 expert layers at about 0.4 of the rate every other small mixture on an M5 Max fits to. The ratio applies only on
 # the chips its train rows ran on: the held-out M5 Pro, M4 and M1 Pro runs sit at or above the generic rate
 EXPERT_LAYER_OWN_RATIO = ("qwen4_moe",)
+# sparse-attention architectures whose MLX context costs are fitted on their own rows (0.21; speed.ts:SPARSE_OWN_TERMS):
+# picking the cached tokens costs a step once the context passes the index budget and a cost per 32K of the whole context
+# after that, by chip generation, and reading the n-gram table's rows from the SSD costs a fixed time per word. Qwen 4
+# 35B-A3B writes 151 tok/s on a short prompt on an M5 Max and 123.5 at 8K, 111.8 at 64K and 91.9 at 103K, so its writing
+# does not hold flat the way Flash Next's does
+SPARSE_OWN_TERMS = ("qwen4_moe",)
 
 
 def quant_family(label: str, fmt: str | None = None) -> str:
@@ -148,6 +154,33 @@ def generation_number(chip: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def sparse_own_key(model_type: str | None) -> str | None:
+    """The SPARSE_OWN_TERMS prefix a model type falls under, or None (speed.ts:sparseOwnKey)."""
+    mt = str(model_type or "")
+    return next((p for p in SPARSE_OWN_TERMS if mt.startswith(p)), None)
+
+
+def sparse_own_terms(sm: dict, model_type: str | None) -> dict | None:
+    """An architecture's own sparse-attention terms in the factors, or None (speed.ts:sparseOwnTerms)."""
+    key = sparse_own_key(model_type)
+    return ((sm.get("mlx") or {}).get("sparse_by_architecture") or {}).get(key) if key else None
+
+
+def generation_term(by_gen: dict, chip: str) -> tuple[float | None, bool]:
+    """A term fitted per chip generation (speed.ts:generationTerm): the chip generation's own value; a generation with
+    none takes the smallest fitted value as a floor, marked provisional (the M2 to M4 between a measured M1 and M5, or a
+    newer chip); a chip whose generation cannot be read takes the largest, the conservative one. (value, provisional)."""
+    vals = {int(k[1:]): float(v["value"]) for k, v in by_gen.items() if re.fullmatch(r"M\d+", k)}
+    if not vals:
+        return None, True
+    g = generation_number(chip)
+    if g is not None and g in vals:
+        return vals[g], False
+    if g is None:
+        return max(vals.values()), True
+    return min(vals.values()), True
+
+
 def mlx_group(cls: str, active_b: float, chip: str) -> str:
     """Which MLX overhead factor applies (speed.ts:mlxGroupOf)."""
     if cls == "dense":
@@ -229,18 +262,26 @@ def expert_ratio(el: dict, chip: str, model_type: str | None) -> float:
     bins), else 1 (speed.ts:expertRatioOn)."""
     key = expert_ratio_key(model_type)
     entry = (el.get("by_architecture") or {}).get(key) if key else None
-    if not entry or not any(chip.strip().startswith(c) for c in entry.get("chips") or []):
+    if not entry:
+        return 1.0
+    # a chip with a value of its own (0.21: the M5 Ultra, assumed from a paired comparison) takes it
+    own = next((v for c, v in (entry.get("by_chip") or {}).items() if chip.strip().startswith(c)), None)
+    if own:
+        return float(own["value"])
+    if not any(chip.strip().startswith(c) for c in entry.get("chips") or []):
         return 1.0
     return float(entry["value"])
 
 
 def decode_ms(profile: dict, bandwidth_gbs: float, gb: float, fam: str, cls: str, runtime: str, group: str,
               attention: str, context_tokens: int, sm: dict, platform: str = "apple", mlx_ctx: str = "pre_m5",
-              chip: str = "", moe_layers: int | None = None, budget: int | None = None, model_type: str | None = None) -> float:
+              chip: str = "", moe_layers: int | None = None, budget: int | None = None, model_type: str | None = None,
+              table_on_ssd: bool = False) -> float:
     """Milliseconds per generated token under the floor model. `runtime` is 'mlx' or anything else (GGUF path);
     `mlx_ctx` is the chip's MLX context-cost group (mlx_context_group); `chip` and `moe_layers` feed the expert-layer
     rule for small mixtures on MLX; `budget` is a sparse model's (sparse_budget), and `gb` must count the cache over
-    attended_tokens(context_tokens, runtime, budget); `model_type` picks an architecture's own expert-layer ratio."""
+    attended_tokens(context_tokens, runtime, budget); `model_type` picks an architecture's own expert-layer ratio and its
+    own sparse terms; `table_on_ssd` charges an architecture's SSD table read when its n-gram table is on the SSD."""
     b_eff = profile["b_eff_ratio"] * bandwidth_gbs
     read = gb / b_eff * 1000 * read_factor(sm, fam, platform)
     is_mlx = runtime == "mlx"
@@ -253,13 +294,22 @@ def decode_ms(profile: dict, bandwidth_gbs: float, gb: float, fam: str, cls: str
     mlx_attn = sm["mlx"]["attention_ms_per_32k"]
     mlx_ctx_ms = (mlx_attn.get(mlx_ctx) or mlx_attn["pre_m5"])["value"] if is_mlx else 0.0
     attended = attended_tokens(context_tokens, runtime, budget)
-    # a sparse model's index scores every cached token before the attention reads its budget
-    index = 0.0
+    # a sparse model's index scores every cached token before the attention reads its budget; an architecture with terms
+    # of its own also pays a step once the context passes the budget, and its SSD table read (0.21)
+    index = step = ssd = 0.0
     if is_mlx and budget is not None:
-        idx = (sm["mlx"].get("index_ms_per_32k") or {}).get(mlx_ctx)
-        index = (idx["value"] if idx else 0.0) * context_tokens / CONTEXT_UNIT
-    attn = (sm["attention_ms_per_32k"][attn_key]["value"] + mlx_ctx_ms) * attended / CONTEXT_UNIT + index
-    return read + fixed + attn
+        own = sparse_own_terms(sm, model_type)
+        if own:
+            index = (generation_term(own["index_ms_per_32k"], chip)[0] or 0.0) * context_tokens / CONTEXT_UNIT
+            if context_tokens > budget:
+                step = generation_term(own["step_ms"], chip)[0] or 0.0
+            if table_on_ssd and own.get("ssd_table_ms"):
+                ssd = float(own["ssd_table_ms"]["value"])
+        else:
+            idx = (sm["mlx"].get("index_ms_per_32k") or {}).get(mlx_ctx)
+            index = (idx["value"] if idx else 0.0) * context_tokens / CONTEXT_UNIT
+    attn = (sm["attention_ms_per_32k"][attn_key]["value"] + mlx_ctx_ms) * attended / CONTEXT_UNIT + index + step
+    return read + fixed + ssd + attn
 
 
 def legacy_tok_s(eff: float | None, bandwidth_gbs: float, gb: float, runtime: str, is_moe: bool, total_b: float,
@@ -324,13 +374,18 @@ def prefill_mlx_group(chip: str) -> str:
     return "m5plus" if g >= 5 else ("m3_m4" if g >= 3 else "m1_m2")
 
 
-def prefill_tok_s(pf: dict, k: float, quant_label: str, fmt: str, cls: str, runtime: str, active_b: float) -> float:
-    """Short-prompt prefill tokens/s for one build on one chip."""
+def prefill_tok_s(pf: dict, k: float, quant_label: str, fmt: str, cls: str, runtime: str, active_b: float, model_id: str | None = None) -> float:
+    """Short-prompt prefill tokens/s for one build on one chip. On MLX a model with its own reading factor on the chip's
+    generation group (mlx_by_model, fitted on its own MLX ladders) takes it in place of class × MLX (0.21)."""
     kq = pf["kquant"]["factor"] if (runtime != "mlx" and fmt != "mlx" and quant_label.upper() not in PLAIN_QUANTS) else 1.0
     class_factor = pf["class"].get(cls, pf["class"]["dense"])["factor"]
     mlx = 1.0
     if runtime == "mlx":
-        mlx = pf["mlx"][pf.get("_mlx_group") or "m1_m2"]["factor"]
+        group = pf.get("_mlx_group") or "m1_m2"
+        own = ((pf.get("mlx_by_model") or {}).get(model_id or "") or {}).get(group)
+        if own:
+            return k * kq * own["factor"] / active_b
+        mlx = pf["mlx"][group]["factor"]
     return k * kq * class_factor * mlx / active_b
 
 

@@ -263,7 +263,7 @@
    "repo": "bartowski/LFM3-1.7B-GGUF",
    "url": "https://huggingface.co/bartowski/LFM3-1.7B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.16,
    "size_gb": 1.12,
    "size_bytes": 1115637312,
@@ -276,7 +276,7 @@
    "repo": "bartowski/LFM3-1.7B-GGUF",
    "url": "https://huggingface.co/bartowski/LFM3-1.7B-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.16,
    "size_gb": 1.12,
    "size_bytes": 1115637312,
@@ -493,6 +493,6 @@
   "last_checked": "2026-12-06T11:41:19.175104+00:00",
   "last_changed": "2026-10-28T09:32:12.960547+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "667c673142342afb"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "77a0c6a543540ba1"
 }

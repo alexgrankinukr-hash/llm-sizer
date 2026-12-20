@@ -252,7 +252,7 @@
    "repo": "bartowski/OmniDimen_OmniDimen-e-GGUF",
    "url": "https://huggingface.co/bartowski/OmniDimen_OmniDimen-e-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.01,
    "size_gb": 17.14,
    "size_bytes": 17137833760,
@@ -265,7 +265,7 @@
    "repo": "bartowski/OmniDimen_OmniDimen-e-GGUF",
    "url": "https://huggingface.co/bartowski/OmniDimen_OmniDimen-e-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.01,
    "size_gb": 17.14,
    "size_bytes": 17137833760,
@@ -430,6 +430,6 @@
   "last_checked": "2026-12-06T11:41:21.084406+00:00",
   "last_changed": "2026-12-06T11:41:21.084406+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "f0664e52e53c4f51"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "32e535ae8ab147f9"
 }

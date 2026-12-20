@@ -224,7 +224,7 @@
    "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
    "url": "https://huggingface.co/bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.22,
    "size_gb": 1.3,
    "size_bytes": 1297909312,
@@ -237,7 +237,7 @@
    "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
    "url": "https://huggingface.co/bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.22,
    "size_gb": 1.3,
    "size_bytes": 1297909312,
@@ -402,6 +402,6 @@
   "last_checked": "2026-12-03T01:58:22.745248+00:00",
   "last_changed": "2026-12-03T01:58:22.745248+00:00"
  },
- "generated_at": "2026-12-10T13:18:27+00:00",
- "sha": "9477683d8f810881"
+ "generated_at": "2026-12-20T09:14:09+00:00",
+ "sha": "e1f01b86e62f6948"
 }

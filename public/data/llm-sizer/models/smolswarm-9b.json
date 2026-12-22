@@ -221,7 +221,7 @@
    "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
    "url": "https://huggingface.co/bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 4.93,
    "size_gb": 5.8,
    "size_bytes": 5800294560,
@@ -234,7 +234,7 @@
    "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
    "url": "https://huggingface.co/bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 4.93,
    "size_gb": 5.8,
    "size_bytes": 5800294560,
@@ -399,6 +399,6 @@
   "last_checked": "2026-12-21T10:22:23.786029+00:00",
   "last_changed": "2026-12-21T10:22:23.786029+00:00"
  },
- "generated_at": "2026-12-22T16:12:29+00:00",
- "sha": "2f504933ac9b489d"
+ "generated_at": "2026-12-22T16:43:10+00:00",
+ "sha": "1fc11978ab0e2907"
 }

@@ -8,8 +8,8 @@
  "variant": "instruct",
  "released": "2026-10-17",
  "params_total": 763205315794,
- "params_active": 25173149515,
- "params_active_source": "estimated",
+ "params_active": 16000000000,
+ "params_active_source": "override",
  "context_max": 1048576,
  "native_bits": 8.0,
  "license": {
@@ -39,24 +39,25 @@
  "status": "active",
  "superseded_by": null,
  "notes": [
-  "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
+  "16B parameters active while writing, per DeepSeek's V4.1 Flash card; the tensor table gives 16.1B (the config-derived estimate was 25.2B, a floor of 2 % of a file that is a quarter lookup table). While reading, engines that support it use 8B; the reading estimate does not count on that.",
+  "4 of the 40 layers store the context and the others read it: 1,600 bytes per token at 8-bit, in line with the 890 at 4-bit on DeepSeek's card."
  ],
  "four_bit_native": false,
  "architecture": {
   "model_type": "deepseek_v41_text",
   "attention": "latent",
   "layers": 40,
-  "kv_layers": 40,
-  "sliding_layers": 0,
+  "kv_layers": 4,
+  "sliding_layers": 36,
   "linear_layers": 0,
   "kv_heads": 1,
   "head_dim": 512,
   "k_eq_v": false,
   "kv_lora_rank": null,
   "rope_dim": 64,
-  "window_size": null,
-  "full_bytes_per_token_8bit": 23040,
-  "sliding_bytes_per_token_8bit": 0,
+  "window_size": 128,
+  "full_bytes_per_token_8bit": 1600,
+  "sliding_bytes_per_token_8bit": 20480,
   "linear_state_bytes": 0,
   "hidden_size": 5120,
   "experts_total": 384,
@@ -67,11 +68,13 @@
   "accel_mtp": true,
   "accel_dflash_repo": null,
   "accel_dspark_repo": "sirfyyn/DeepSeek-V4.1-Flash-1017-DSpark-FLE-GGUF",
-  "conventional_assumed": true,
+  "conventional_assumed": false,
   "source": "config",
   "config_sha": "0110b6f9349cf640",
-  "notes": [],
-  "kv_cache_gb_at_128k_8bit": 3.02
+  "notes": [
+   "shared cache: 4 source layers store the context, the other 36 read it"
+  ],
+  "kv_cache_gb_at_128k_8bit": 0.21
  },
  "quants": [
   {
@@ -253,9 +256,9 @@
  },
  "timestamps": {
   "first_seen": "2026-10-19T08:44:08.718782+00:00",
-  "last_checked": "2026-12-22T16:12:16.766938+00:00",
+  "last_checked": "2026-12-22T16:42:48.808610+00:00",
   "last_changed": "2026-10-19T08:44:08.718782+00:00"
  },
- "generated_at": "2026-12-22T16:12:29+00:00",
- "sha": "3e4147ac44f1d7bc"
+ "generated_at": "2026-12-22T16:43:10+00:00",
+ "sha": "84f2d00c4b0ee96a"
 }

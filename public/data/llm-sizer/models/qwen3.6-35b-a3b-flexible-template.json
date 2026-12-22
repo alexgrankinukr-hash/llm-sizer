@@ -148,7 +148,7 @@
    "repo": "bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "url": "https://huggingface.co/bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 3.74,
    "size_gb": 16.8,
    "size_bytes": 16795650272,
@@ -161,7 +161,7 @@
    "repo": "bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "url": "https://huggingface.co/bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 3.74,
    "size_gb": 16.8,
    "size_bytes": 16795650272,
@@ -265,7 +265,7 @@
    "repo": "bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "url": "https://huggingface.co/bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.07,
    "size_gb": 22.8,
    "size_bytes": 22795471072,
@@ -278,7 +278,7 @@
    "repo": "bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "url": "https://huggingface.co/bartowski/distil-labs_Qwen3.6-35B-A3B-flexible-chat-template-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.07,
    "size_gb": 22.8,
    "size_bytes": 22795471072,
@@ -430,6 +430,6 @@
   "last_checked": "2026-12-01T20:47:45.826353+00:00",
   "last_changed": "2026-12-01T20:47:45.826353+00:00"
  },
- "generated_at": "2026-12-22T16:12:29+00:00",
- "sha": "8dd78f0b12ed9c6d"
+ "generated_at": "2026-12-22T16:43:10+00:00",
+ "sha": "1d80105b0d058493"
 }

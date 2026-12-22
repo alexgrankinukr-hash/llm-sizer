@@ -172,7 +172,7 @@
    "repo": "bartowski/FINAL-Bench_Darwin-35B-ZTC-ColdWeight-GGUF",
    "url": "https://huggingface.co/bartowski/FINAL-Bench_Darwin-35B-ZTC-ColdWeight-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28624250496,
@@ -185,7 +185,7 @@
    "repo": "bartowski/FINAL-Bench_Darwin-35B-ZTC-ColdWeight-GGUF",
    "url": "https://huggingface.co/bartowski/FINAL-Bench_Darwin-35B-ZTC-ColdWeight-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28624250496,
@@ -428,6 +428,6 @@
   "last_checked": "2026-12-14T18:57:03.193433+00:00",
   "last_changed": "2026-12-14T18:57:03.193433+00:00"
  },
- "generated_at": "2026-12-22T16:12:29+00:00",
- "sha": "82a2be8e187180d7"
+ "generated_at": "2026-12-22T16:43:10+00:00",
+ "sha": "fc6f2bc57643289c"
 }

@@ -158,19 +158,6 @@
    "first_seen": "2026-11-21"
   },
   {
-   "repo": "bartowski/Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "IQ2_S",
-   "bits": 3.36,
-   "size_gb": 11.07,
-   "size_bytes": 11068886080,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-24"
-  },
-  {
    "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -182,6 +169,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-21"
+  },
+  {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "IQ2_S",
+   "bits": 3.36,
+   "size_gb": 11.07,
+   "size_bytes": 11068886080,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-24"
   },
   {
    "repo": "unsloth/Inkling-2-Mini-GGUF",
@@ -249,19 +249,6 @@
    "first_seen": "2026-11-24"
   },
   {
-   "repo": "bartowski/Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "IQ3_XXS",
-   "bits": 4.03,
-   "size_gb": 13.31,
-   "size_bytes": 13306328128,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-24"
-  },
-  {
    "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -273,6 +260,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-21"
+  },
+  {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "IQ3_XXS",
+   "bits": 4.03,
+   "size_gb": 13.31,
+   "size_bytes": 13306328128,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-24"
   },
   {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
@@ -314,19 +314,6 @@
    "first_seen": "2026-11-21"
   },
   {
-   "repo": "bartowski/Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "IQ3_XS",
-   "bits": 4.17,
-   "size_gb": 13.77,
-   "size_bytes": 13765229632,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-24"
-  },
-  {
    "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -338,6 +325,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-21"
+  },
+  {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "IQ3_XS",
+   "bits": 4.17,
+   "size_gb": 13.77,
+   "size_bytes": 13765229632,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-24"
   },
   {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
@@ -548,19 +548,6 @@
    "first_seen": "2026-11-21"
   },
   {
-   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "Q4_K_S",
-   "bits": 5.11,
-   "size_gb": 16.87,
-   "size_bytes": 16869160000,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-21"
-  },
-  {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -572,6 +559,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-24"
+  },
+  {
+   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "Q4_K_S",
+   "bits": 5.11,
+   "size_gb": 16.87,
+   "size_bytes": 16869160000,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-21"
   },
   {
    "repo": "lmstudio-community/Inkling-2-Mini-MLX-4bit",
@@ -665,19 +665,6 @@
    "first_seen": "2026-11-26"
   },
   {
-   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "Q4_K_M",
-   "bits": 5.66,
-   "size_gb": 18.66,
-   "size_bytes": 18658096192,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-21"
-  },
-  {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -689,6 +676,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-24"
+  },
+  {
+   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "Q4_K_M",
+   "bits": 5.66,
+   "size_gb": 18.66,
+   "size_bytes": 18658096192,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-21"
   },
   {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
@@ -756,19 +756,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "Q5_K_M",
-   "bits": 6.43,
-   "size_gb": 21.22,
-   "size_bytes": 21216752704,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-21"
-  },
-  {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -780,6 +767,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-24"
+  },
+  {
+   "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "Q5_K_M",
+   "bits": 6.43,
+   "size_gb": 21.22,
+   "size_bytes": 21216752704,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-21"
   },
   {
    "repo": "unsloth/Inkling-2-Mini-GGUF",
@@ -808,19 +808,6 @@
    "first_seen": "2026-11-21"
   },
   {
-   "repo": "bartowski/Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "Q6_K_S",
-   "bits": 7.29,
-   "size_gb": 24.04,
-   "size_bytes": 24040830016,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-24"
-  },
-  {
    "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -832,6 +819,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-21"
+  },
+  {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "Q6_K_S",
+   "bits": 7.29,
+   "size_gb": 24.04,
+   "size_bytes": 24040830016,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-24"
   },
   {
    "repo": "bartowski/Inkling-2-Mini-GGUF",
@@ -951,19 +951,6 @@
    "first_seen": "2026-11-21"
   },
   {
-   "repo": "bartowski/Inkling-2-Mini-GGUF",
-   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
-   "format": "gguf",
-   "label": "BF16",
-   "bits": 15.83,
-   "size_gb": 52.23,
-   "size_bytes": 52226509632,
-   "quantizer": "bartowski",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-24"
-  },
-  {
    "repo": "bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "url": "https://huggingface.co/bartowski/thinkingmachines_Inkling-2-Mini-GGUF",
    "format": "gguf",
@@ -975,6 +962,19 @@
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-21"
+  },
+  {
+   "repo": "bartowski/Inkling-2-Mini-GGUF",
+   "url": "https://huggingface.co/bartowski/Inkling-2-Mini-GGUF",
+   "format": "gguf",
+   "label": "BF16",
+   "bits": 15.83,
+   "size_gb": 52.23,
+   "size_bytes": 52226509632,
+   "quantizer": "bartowski",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-24"
   }
  ],
  "reference": {
@@ -1002,9 +1002,9 @@
  },
  "timestamps": {
   "first_seen": "2026-11-21T10:52:51.960357+00:00",
-  "last_checked": "2026-12-22T10:00:13.807128+00:00",
+  "last_checked": "2026-12-22T16:12:06.032855+00:00",
   "last_changed": "2026-11-29T21:57:58.331660+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "b5dc5487368bbf0e"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "86d4eaab6ba5536a"
 }

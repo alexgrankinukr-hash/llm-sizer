@@ -33,7 +33,7 @@
  ],
  "featured": true,
  "tier": "frontier",
- "rank": 30,
+ "rank": 32,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -203,9 +203,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:28:57.198926+00:00",
-  "last_checked": "2026-12-22T10:00:07.110655+00:00",
+  "last_checked": "2026-12-22T16:11:56.583675+00:00",
   "last_changed": "2026-09-02T20:28:57.198926+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "5ce1d0014964df16"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "5b8f781d4ecb29ab"
 }

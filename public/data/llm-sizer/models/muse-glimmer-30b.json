@@ -1,7 +1,7 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "muse-glimmer-30b",
- "name": "Muse Glimmer 30B",
+ "name": "Muse-Glimmer-30B",
  "provider": "meta-models",
  "hf_repo": "meta-models/Muse-Glimmer-30B",
  "url": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
@@ -29,15 +29,13 @@
   "deploy:sagemaker",
   "deploy:azure"
  ],
- "featured": true,
- "tier": "laptop",
- "rank": 9,
+ "featured": false,
+ "tier": null,
+ "rank": null,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
- "notes": [
-  "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
- ],
+ "notes": [],
  "four_bit_native": false,
  "architecture": {
   "model_type": "muse_glimmer_text",
@@ -64,7 +62,7 @@
   "accel_mtp": false,
   "accel_dflash_repo": "z-lab/Muse-Glimmer-30B-DFlash2-GGUF",
   "accel_dspark_repo": "Anbeeld/Muse-Glimmer-30B-DSpark-GGUF",
-  "conventional_assumed": true,
+  "conventional_assumed": false,
   "source": "config",
   "config_sha": "895983101d062fa3",
   "notes": [],
@@ -838,9 +836,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:27:49.678978+00:00",
-  "last_checked": "2026-12-22T10:00:03.558841+00:00",
+  "last_checked": "2026-12-22T16:12:19.800700+00:00",
   "last_changed": "2026-09-02T20:27:49.678978+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "8143dd3f86ff3cfa"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "a225989d77622ad5"
 }

@@ -175,3 +175,26 @@ def test_muse_glimmer_15_layers(configs):
     assert (a.layers, a.kv_layers, a.sliding_layers, a.window_size) == (52, 13, 39, 2048)
     assert a.full_bytes_per_token_8bit == 13 * 2 * 2 * 128
     assert a.context_max == 1048576 and a.native_bits == 16 and not a.conventional_assumed
+
+
+def test_deepseek_v41_stores_the_context_on_its_source_layers(configs):
+    # layers 2, 8 and 14 store one row per two tokens, layer 20 one per token; a row is the 512-wide latent (its rotary part
+    # included) and a 128-wide index key. DeepSeek's card: 890 bytes per token at 4-bit, scales included
+    a = arch.classify(configs["deepseek-v4.1-flash-1214"])
+    assert (a.attention, a.layers, a.kv_layers, a.sliding_layers, a.window_size) == ("latent", 40, 4, 36, 128)
+    assert a.full_bytes_per_token_8bit == (512 + 128) * 2.5 == 1600
+    assert a.sliding_bytes_per_token_8bit == 40 * 512 and not a.conventional_assumed
+    assert gb(arch.kv_cache_bytes(a, 131072, kv_bits=16)) == 0.42
+
+
+def test_deepseek_v4_still_stores_it_on_every_layer(configs):
+    cfg = configs["deepseek-v4-flash"]
+    assert "kv_source_layer_ids" not in arch.unwrap(cfg)
+    assert arch.classify(cfg).kv_layers == 43
+
+
+def test_nemotron_h_pattern_counts_only_the_expert_blocks(configs):
+    cfg = configs["nemotron-labs-cascade-3-30b-a3b"]
+    a = arch.classify(cfg)
+    assert (a.layers, a.kv_layers, a.linear_layers, a.moe_layers) == (52, 6, 23, 23)
+    assert a.moe_layers == cfg["hybrid_override_pattern"].count("E")

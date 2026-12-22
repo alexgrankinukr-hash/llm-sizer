@@ -22,7 +22,7 @@ KNOWN_MODEL_TYPES = frozenset({
     "seed_oss", "lfm2", "lfm2_moe", "ernie4_5", "ernie4_5_moe", "dots1", "baichuan", "stablelm", "starcoder2",
     "bloom", "gptj", "gpt_neox", "gpt2", "opt", "mimo", "step3", "step3_text", "apertus", "bailing_moe",
     "inkling2", "inkling2_text", "inkling2_loop", "inkling2_loop_text", "nemotron_h_omni", "kimi_k31",
-    "muse_glimmer", "muse_glimmer_text", "mistral_large5",
+    "muse_glimmer", "muse_glimmer_text", "mistral_large5", "deepseek_v41", "deepseek_v41_text",
 })
 
 FULL_TYPES = {"full_attention", "deepseek_sparse_attention", "attention", "global_attention"}
@@ -271,9 +271,19 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
         # so the cache is never halved. k_eq_v stays on the record as an informational flag.
         per_layer = 2 * eff_kv_heads * eff_head_dim
     full_bytes = per_layer * full
+    kv_sources, ratios = cfg.get("kv_source_layer_ids"), cfg.get("compress_ratios")
+    shared_cache = attention == "latent" and isinstance(kv_sources, list) and bool(kv_sources) and isinstance(ratios, list)
+    if shared_cache:
+        # DeepSeek V4.1: a few source layers store the context, one row per `compress_ratio` tokens (the latent, its rotary part
+        # included, and an index key), and the other layers read those rows. Every layer keeps a short window of its own.
+        rows_per_token = sum(1 / ratios[i] for i in kv_sources if ratios[i])
+        full_bytes = int((int(head_dim) + int(cfg.get("index_head_dim") or 0)) * rows_per_token)
+        full, sliding = len(kv_sources), int(layers) - len(kv_sources)
+        window = _first(cfg, "sliding_window", "sliding_window_size")
+        notes.append(f"shared cache: {full} source layers store the context, the other {sliding} read it")
     swa_heads = _first(cfg, "swa_num_key_value_heads", default=kv_heads)
     swa_dim = _first(cfg, "swa_head_dim", default=head_dim)
-    sliding_bytes = 2 * int(swa_heads) * int(swa_dim) * sliding
+    sliding_bytes = int(head_dim) * int(layers) if shared_cache else 2 * int(swa_heads) * int(swa_dim) * sliding
 
     # --- linear / recurrent state (constant) --------------------------------------
     linear_state = 0
@@ -312,8 +322,8 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
             moe_layers = sum(1 for t in mlp_types if "moe" in str(t) or "sparse" in str(t))
         elif isinstance(freq, list) and freq:
             moe_layers = sum(1 for t in freq if t)
-        elif block_types:
-            moe_layers = sum(1 for t in block_types if str(t).lower() in ("moe", "e"))
+        elif block_types or pattern:   # Nemotron-H: only the expert blocks, whether the config lists the blocks or spells them ("MEMEM*…")
+            moe_layers = sum(1 for t in blocks if str(t).lower() in ("moe", "e"))
         if passes > 1:
             moe_layers += layer_passes - int(layers)   # a looped layer's experts run once per pass
     else:

@@ -246,7 +246,10 @@
     "utter-project/EuroLLM-22B-Instruct-2512",
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
     "meta-models/Muse-Glimmer-30B",
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
+    "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
   ],
   "models": {
     "qwen4-35b-a3b": {
@@ -502,9 +505,25 @@
       ]
     },
     "deepseek-v4.1-flash-1214": {
+      "params_active": 16000000000,
       "notes": [
         "The same tensors, layer by layer, as DeepSeek V4.1 Flash 1017: 552B backbone parameters plus two n-gram tables of 196.6B in all, which llama.cpp reads from the SSD.",
-        "The context memory shown is an upper bound. DeepSeek's own code keeps a growing cache on 4 of the 40 layers, which the others read (890 bytes per token at 4-bit, per the V4.1 Flash card); the tool counts all 40. DeepSeek also counts 16B parameters active while writing and 8B while reading, where the tool's estimate is 25.2B."
+        "16B parameters active while writing, per DeepSeek's V4.1 Flash card; the tensor table gives 16.1B (the config-derived estimate was 25.2B, a floor of 2 % of a file that is a quarter lookup table). While reading, engines that support it use 8B; the reading estimate does not count on that.",
+        "4 of the 40 layers store the context and the others read it: 1,600 bytes per token at 8-bit, in line with the 890 at 4-bit on DeepSeek's card."
+      ]
+    },
+    "deepseek-v4.1-flash-1017": {
+      "params_active": 16000000000,
+      "notes": [
+        "16B parameters active while writing, per DeepSeek's V4.1 Flash card; the tensor table gives 16.1B (the config-derived estimate was 25.2B, a floor of 2 % of a file that is a quarter lookup table). While reading, engines that support it use 8B; the reading estimate does not count on that.",
+        "4 of the 40 layers store the context and the others read it: 1,600 bytes per token at 8-bit, in line with the 890 at 4-bit on DeepSeek's card."
+      ]
+    },
+    "deepseek-v4.1-flash": {
+      "params_active": 16000000000,
+      "notes": [
+        "16B parameters active while writing, per DeepSeek's V4.1 Flash card; the tensor table gives 16.1B (the config-derived estimate was 25.2B, a floor of 2 % of a file that is a quarter lookup table). While reading, engines that support it use 8B; the reading estimate does not count on that.",
+        "4 of the 40 layers store the context and the others read it: 1,600 bytes per token at 8-bit, in line with the 890 at 4-bit on DeepSeek's card."
       ]
     }
   }

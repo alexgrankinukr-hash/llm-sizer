@@ -47,12 +47,11 @@
   "hi",
   "bn",
   "eval-results",
-  "fp8",
-  "deploy:azure"
+  "fp8"
  ],
  "featured": true,
  "tier": "studio",
- "rank": 15,
+ "rank": 16,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -898,9 +897,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:28:27.519783+00:00",
-  "last_checked": "2026-12-22T10:00:06.262613+00:00",
+  "last_checked": "2026-12-22T16:11:48.913144+00:00",
   "last_changed": "2026-10-21T08:27:27.727093+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "60c5ed6cb87aaff4"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "eb50333d0e6712f1"
 }

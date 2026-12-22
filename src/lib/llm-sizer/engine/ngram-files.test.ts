@@ -45,12 +45,12 @@ describe('DeepSeek V4.1 Flash: the Engram table stays on the SSD (METHODOLOGY §
     expect(need.ssdGb).toBe(202.76);
   });
 
-  it('the feedback case: a 512 GB M5 Ultra runs the Q8 file at 256K, about 322 GB, flagged MXFP8', () => {
+  it('the feedback case: a 512 GB M5 Ultra runs the Q8 file at 256K, about 311 GB, flagged MXFP8', () => {
     const ultra = machineById('mac-studio-m5-ultra');
     const cell = evaluateCell(v41, ultra, { ...base, memoryGb: 512, contextTokens: 262144, quant: quantByLabel(v41, 'UD-Q8_K_XL') }, factors);
     expect(cell.verdict).toBe('runs');
-    expect(cell.need.totalGb).toBeGreaterThan(315);
-    expect(cell.need.totalGb).toBeLessThan(330);
+    expect(cell.need.totalGb).toBeGreaterThan(308);
+    expect(cell.need.totalGb).toBeLessThan(314);
     expect(cell.flags).toEqual(expect.arrayContaining(['table-on-ssd-lazy', 'table-mxfp8']));
     expect(cell.flags).not.toContain('table-on-ssd');
   });

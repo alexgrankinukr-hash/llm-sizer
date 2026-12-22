@@ -43,7 +43,7 @@
  ],
  "featured": true,
  "tier": "studio",
- "rank": 16,
+ "rank": 17,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -189,19 +189,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-   "format": "safetensors",
-   "label": "NVFP4",
-   "bits": 4.82,
-   "size_gb": 75.01,
-   "size_bytes": 75010188240,
-   "quantizer": "official",
-   "file_count": 88,
-   "qat": false,
-   "first_seen": "2026-11-29"
-  },
-  {
    "repo": "unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
    "format": "safetensors",
@@ -210,6 +197,19 @@
    "size_gb": 75.01,
    "size_bytes": 75010188240,
    "quantizer": "unsloth",
+   "file_count": 88,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+   "format": "safetensors",
+   "label": "NVFP4",
+   "bits": 4.82,
+   "size_gb": 75.01,
+   "size_bytes": 75010188240,
+   "quantizer": "official",
    "file_count": 88,
    "qat": false,
    "first_seen": "2026-11-29"
@@ -328,9 +328,9 @@
  },
  "timestamps": {
   "first_seen": "2026-11-29T21:57:00.460669+00:00",
-  "last_checked": "2026-12-22T10:00:09.959521+00:00",
+  "last_checked": "2026-12-22T16:12:00.644588+00:00",
   "last_changed": "2026-11-29T21:57:00.460669+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "590166fee1876328"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "165a8d96c10da674"
 }

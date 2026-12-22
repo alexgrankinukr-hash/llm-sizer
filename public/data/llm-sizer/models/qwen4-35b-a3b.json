@@ -268,7 +268,7 @@
    "repo": "bartowski/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150176,
@@ -281,7 +281,7 @@
    "repo": "bartowski/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150176,
@@ -437,7 +437,7 @@
    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q4_K",
+   "label": "Q4_K_M",
    "bits": 4.63,
    "size_gb": 32.9,
    "size_bytes": 32897838496,
@@ -450,7 +450,7 @@
    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "Q4_K",
    "bits": 4.63,
    "size_gb": 32.9,
    "size_bytes": 32897838496,
@@ -850,19 +850,6 @@
    "first_seen": "2026-12-05"
   },
   {
-   "repo": "Qwen/Qwen4-35B-A3B-FP8",
-   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-   "format": "safetensors",
-   "label": "FP8",
-   "bits": 8.47,
-   "size_gb": 60.17,
-   "size_bytes": 60165780266,
-   "quantizer": "official",
-   "file_count": 33,
-   "qat": false,
-   "first_seen": "2026-12-10"
-  },
-  {
    "repo": "unsloth/Qwen4-35B-A3B-FP8",
    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-FP8",
    "format": "safetensors",
@@ -874,6 +861,19 @@
    "file_count": 33,
    "qat": false,
    "first_seen": "2026-12-08"
+  },
+  {
+   "repo": "Qwen/Qwen4-35B-A3B-FP8",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+   "format": "safetensors",
+   "label": "FP8",
+   "bits": 8.47,
+   "size_gb": 60.17,
+   "size_bytes": 60165780266,
+   "quantizer": "official",
+   "file_count": 33,
+   "qat": false,
+   "first_seen": "2026-12-10"
   },
   {
    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -953,9 +953,9 @@
  },
  "timestamps": {
   "first_seen": "2026-12-05T11:44:11.023517+00:00",
-  "last_checked": "2026-12-22T09:59:55.781620+00:00",
+  "last_checked": "2026-12-22T16:11:32.673402+00:00",
   "last_changed": "2026-12-05T11:44:11.023517+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "570adb8a04981a67"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "2a725d5d4c45342f"
 }

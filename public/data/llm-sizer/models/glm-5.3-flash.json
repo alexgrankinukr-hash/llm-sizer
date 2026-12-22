@@ -34,7 +34,7 @@
  ],
  "featured": true,
  "tier": "studio",
- "rank": 21,
+ "rank": 22,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
@@ -257,19 +257,6 @@
    "first_seen": "2026-09-02"
   },
   {
-   "repo": "unsloth/GLM-5.3-Flash-FP8",
-   "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-FP8",
-   "format": "safetensors",
-   "label": "FP8",
-   "bits": 8.17,
-   "size_gb": 328.34,
-   "size_bytes": 328337455672,
-   "quantizer": "unsloth",
-   "file_count": 62,
-   "qat": false,
-   "first_seen": "2026-09-02"
-  },
-  {
    "repo": "zai-org/GLM-5.3-Flash",
    "url": "https://huggingface.co/zai-org/GLM-5.3-Flash",
    "format": "safetensors",
@@ -278,6 +265,19 @@
    "size_gb": 328.34,
    "size_bytes": 328337455672,
    "quantizer": "official",
+   "file_count": 62,
+   "qat": false,
+   "first_seen": "2026-09-02"
+  },
+  {
+   "repo": "unsloth/GLM-5.3-Flash-FP8",
+   "url": "https://huggingface.co/unsloth/GLM-5.3-Flash-FP8",
+   "format": "safetensors",
+   "label": "FP8",
+   "bits": 8.17,
+   "size_gb": 328.34,
+   "size_bytes": 328337455672,
+   "quantizer": "unsloth",
    "file_count": 62,
    "qat": false,
    "first_seen": "2026-09-02"
@@ -347,9 +347,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-02T20:30:03.811239+00:00",
-  "last_checked": "2026-12-22T10:00:16.462436+00:00",
+  "last_checked": "2026-12-22T16:12:09.950219+00:00",
   "last_changed": "2026-09-02T20:30:03.811239+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "5995f0ddcee53214"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "0a04b6c86c392ab7"
 }

@@ -1,7 +1,7 @@
 {
  "schema": "llm-sizer/models v1",
  "id": "muse-glimmer-1.5-30b",
- "name": "Muse-Glimmer-1.5-30B",
+ "name": "Muse Glimmer 1.5 30B",
  "provider": "meta-models",
  "hf_repo": "meta-models/Muse-Glimmer-1.5-30B",
  "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
@@ -24,16 +24,17 @@
   "muse_glimmer",
   "image-text-to-text",
   "conversational",
+  "eval-results",
   "endpoints_compatible"
  ],
- "featured": false,
- "tier": null,
- "rank": null,
+ "featured": true,
+ "tier": "laptop",
+ "rank": 9,
  "gated": "false",
  "status": "active",
  "superseded_by": null,
  "notes": [
-  "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
+  "13 of its 52 layers keep a cache that grows with the context, the other 39 keep the last 2,048 tokens: the same in Meta's config.json and in the header of Meta's own GGUF file. The layers are those of Muse Glimmer 30B; the context limit goes from 128K to 1M."
  ],
  "four_bit_native": false,
  "architecture": {
@@ -61,7 +62,7 @@
   "accel_mtp": false,
   "accel_dflash_repo": "kaisers/Muse-Glimmer-1.5-30B-DFlash2-MLX-4bit",
   "accel_dspark_repo": null,
-  "conventional_assumed": true,
+  "conventional_assumed": false,
   "source": "config",
   "config_sha": "729d298675c39e9c",
   "notes": [],
@@ -342,6 +343,19 @@
    "first_seen": "2026-12-20"
   },
   {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+   "format": "gguf",
+   "label": "Q4_K",
+   "bits": 4.21,
+   "size_gb": 15.69,
+   "size_bytes": 15686273440,
+   "quantizer": "official",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-22"
+  },
+  {
    "repo": "lmstudio-community/Muse-Glimmer-1.5-30B-GGUF",
    "url": "https://huggingface.co/lmstudio-community/Muse-Glimmer-1.5-30B-GGUF",
    "format": "gguf",
@@ -418,6 +432,19 @@
    "file_count": 4,
    "qat": false,
    "first_seen": "2026-12-20"
+  },
+  {
+   "repo": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+   "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+   "format": "safetensors",
+   "label": "NVFP4",
+   "bits": 4.68,
+   "size_gb": 17.4,
+   "size_bytes": 17401429896,
+   "quantizer": "official",
+   "file_count": 5,
+   "qat": false,
+   "first_seen": "2026-12-22"
   },
   {
    "repo": "bartowski/Muse-Glimmer-1.5-30B-GGUF",
@@ -576,19 +603,6 @@
    "first_seen": "2026-12-20"
   },
   {
-   "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-   "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
-   "format": "gguf",
-   "label": "Q8_0",
-   "bits": 7.96,
-   "size_gb": 29.61,
-   "size_bytes": 29612982336,
-   "quantizer": "unsloth",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-12-20"
-  },
-  {
    "repo": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
    "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
    "format": "gguf",
@@ -597,6 +611,19 @@
    "size_gb": 29.61,
    "size_bytes": 29612982336,
    "quantizer": "ggml-org",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-20"
+  },
+  {
+   "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+   "format": "gguf",
+   "label": "Q8_0",
+   "bits": 7.96,
+   "size_gb": 29.61,
+   "size_bytes": 29612982336,
+   "quantizer": "unsloth",
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-12-20"
@@ -615,19 +642,6 @@
    "first_seen": "2026-12-20"
   },
   {
-   "repo": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
-   "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
-   "format": "gguf",
-   "label": "BF16",
-   "bits": 14.97,
-   "size_gb": 55.73,
-   "size_bytes": 55725521120,
-   "quantizer": "ggml-org",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-12-20"
-  },
-  {
    "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
    "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
    "format": "gguf",
@@ -636,6 +650,19 @@
    "size_gb": 55.73,
    "size_bytes": 55725521120,
    "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-12-20"
+  },
+  {
+   "repo": "ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+   "url": "https://huggingface.co/ggml-org/Muse-Glimmer-1.5-30B-GGUF",
+   "format": "gguf",
+   "label": "BF16",
+   "bits": 14.97,
+   "size_gb": 55.73,
+   "size_bytes": 55725521120,
+   "quantizer": "ggml-org",
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-12-20"
@@ -692,9 +719,9 @@
  },
  "timestamps": {
   "first_seen": "2026-12-20T09:13:54.116543+00:00",
-  "last_checked": "2026-12-21T10:22:33.380494+00:00",
+  "last_checked": "2026-12-22T16:11:44.254426+00:00",
   "last_changed": "2026-12-20T09:13:54.116543+00:00"
  },
- "generated_at": "2026-12-22T10:00:30+00:00",
- "sha": "b117760821adfca1"
+ "generated_at": "2026-12-22T16:12:29+00:00",
+ "sha": "cdd43edf83c40294"
 }

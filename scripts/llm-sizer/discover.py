@@ -255,16 +255,19 @@ class Discovery:
         if not featured and model_id in self.existing_models and base_known and base_known.get("model_id") not in (None, model_id):
             model_id = naming.slugify(work.org + "-" + naming.stem_key(work.stem))
 
-        cfg, cfg_err = self.hf.config(work.repo_id, info.sha)
+        ov = self.ov.get("models", {}).get(model_id, {})
+        # a maker that publishes no config.json (Mistral 5 ships params.json): the overrides name a published copy that has one
+        cfg, cfg_err = self.hf.config(ov["config_repo"], None) if ov.get("config_repo") else self.hf.config(work.repo_id, info.sha)
         if cfg is None and cfg_err == "gated" and not self.hf.token:
             cfg_err = "gated"
-        ov = self.ov.get("models", {}).get(model_id, {})
         a = None
         if cfg is not None:
             if not _looks_like_text_model(cfg):
                 self.record_repo(info, "rejected", reject_reason="not_a_text_model")
                 return
             a = archmod.classify(cfg)
+            if ov.get("native_bits"):   # the copy's precision is not the maker's
+                a.native_bits = float(ov["native_bits"])
         status = "needs_token" if (cfg is None and cfg_err == "gated") else "active"
         if ov.get("superseded_by"):
             status = "superseded"
@@ -363,8 +366,23 @@ class Discovery:
                  ao["full_bytes_per_token_8bit"], ao.get("accel_mtp", False), ["architecture from overrides"]),
             )
 
+        # files named by hand, whose repository names the rules skip (`-oQ4e-mtp`); their sizes are still read from the repository
+        by_hand = {b["repo"]: b for b in ov.get("builds", [])}
+        for repo_id, b in by_hand.items():
+            try:
+                binfo = self.hf.repo_info(repo_id)
+            except Exception as exc:  # noqa: BLE001
+                self.errors.append({"repo": repo_id, "stage": "builds", "error": f"{type(exc).__name__}: {exc}"})
+                continue
+            quants = naming.quants_from_files(binfo.siblings, b["format"], b["label"], None, params_total)
+            if quants:
+                self.record_repo(binfo, "quant", model_id=model_id)
+                self.upsert_quants(model_id, binfo.id, quants, binfo.org, params_total)
+
         # quantizations
         for cand_id, cand in sorted(work.quant_candidates.items()):
+            if cand_id in by_hand:
+                continue
             known = self.known.get(cand_id)
             if known and known["sha"] == cand.sha and known["kind"] in ("quant", "precision_variant", "rejected") and mode != "only" \
                     and not (known["kind"] == "rejected" and cand_id in work.resolved):

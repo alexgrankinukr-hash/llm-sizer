@@ -6,6 +6,7 @@ import type { Settings } from './types';
 
 const factors = loadFactors();
 const v41 = loadModel('deepseek-v4.1-flash-1017');
+const v41Dec = loadModel('deepseek-v4.1-flash-1214');
 const arch = v41.architecture;
 const base: Omit<Settings, 'memoryGb'> = { workApps: 0, override: false, contextTokens: 32768, kvBits: 16, runtime: 'gguf', qualityFloorBits: 2 };
 
@@ -25,7 +26,7 @@ describe('DeepSeek V4.1 Flash: the Engram table stays on the SSD (METHODOLOGY §
   it('every listed file sits inside its download, and the table is the same tensor at the same format', () => {
     for (const entry of NGRAM_TABLE_FILES) {
       for (const f of entry.files) {
-        const q = v41.quants.find((x) => x.repo === f.repo && x.label === f.label);
+        const q = [...v41.quants, ...v41Dec.quants].find((x) => x.repo === f.repo && x.label === f.label);
         expect(q, `${f.repo} ${f.label}`).toBeDefined();
         expect(f.tableGb).toBeLessThan(q!.size_gb);
       }
@@ -59,6 +60,16 @@ describe('DeepSeek V4.1 Flash: the Engram table stays on the SSD (METHODOLOGY §
     expect(cell.verdict).toBe('compromise');
     const fixed = cell.fix!.changes.find((c) => c.kind === 'quant');
     expect(fixed && fixed.kind === 'quant' ? fixed.quant.label : null).toBe('UD-IQ3_XXS');
+    expect(cell.flags).toContain('table-on-ssd-lazy');
+    expect(cell.flags).not.toContain('table-mxfp8');
+  });
+
+  it('the 1214 release: every GGUF file is listed, and the 4-bit one keeps its table in a format mainline llama.cpp reads', () => {
+    for (const q of v41Dec.quants.filter((x) => x.format === 'gguf')) expect(fileTableOf(q, v41Dec.architecture), `${q.repo} ${q.label}`).not.toBeNull();
+    expect(fileTableOf(quantByLabel(v41Dec, 'UD-Q4_K_XL'), v41Dec.architecture)).toMatchObject({ gb: 208.9, format: 'Q8_0' });
+    const cell = evaluateCell(v41Dec, machineById('mac-studio-m5-ultra'), { ...base, memoryGb: 512, quant: quantByLabel(v41Dec, 'UD-Q4_K_XL') }, factors);
+    expect(cell.verdict).toBe('runs');
+    expect(cell.need.weightsGb).toBeCloseTo(506.85 - 208.9, 2);
     expect(cell.flags).toContain('table-on-ssd-lazy');
     expect(cell.flags).not.toContain('table-mxfp8');
   });

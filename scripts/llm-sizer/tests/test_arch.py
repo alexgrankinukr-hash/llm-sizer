@@ -157,3 +157,21 @@ def test_kimi_k31_keeps_k3_cache_layout(configs):
     a = arch.classify(configs["kimi-k3.1-pro"])
     assert (a.attention, a.layers, a.kv_layers, a.linear_layers) == ("mla", 93, 24, 69)
     assert a.native_bits == 4 and not a.conventional_assumed
+
+
+def test_mistral_5_nano_from_the_published_copy(configs):
+    # Mistral ships params.json; the layers come from mlx-community's config.json (models.overrides.json: config_repo)
+    cfg = configs["nemochonk-nano-95b-a7b-preview"]
+    a = arch.classify(cfg)
+    blocks = cfg["text_config"]["hybrid_layer_pattern"]   # Mistral's own string: * attention, M linear, E experts, - dense
+    assert (a.kv_layers, a.linear_layers, a.moe_layers) == (blocks.count("*"), blocks.count("M"), blocks.count("E")) == (8, 32, 28)
+    assert (a.attention, a.kv_heads, a.head_dim) == ("gqa", 1, 256) and a.full_bytes_per_token_8bit == 8 * 2 * 256
+    assert (a.experts_total, a.experts_active) == (512, 10) and a.accel_mtp
+    assert a.context_max == 1048576 and not a.conventional_assumed
+
+
+def test_muse_glimmer_15_layers(configs):
+    a = arch.classify(configs["muse-glimmer-1.5-30b"])
+    assert (a.layers, a.kv_layers, a.sliding_layers, a.window_size) == (52, 13, 39, 2048)
+    assert a.full_bytes_per_token_8bit == 13 * 2 * 2 * 128
+    assert a.context_max == 1048576 and a.native_bits == 16 and not a.conventional_assumed

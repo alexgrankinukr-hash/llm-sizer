@@ -86,7 +86,7 @@ export const NGRAM_TABLES: readonly { modelTypePrefix: string; share: number }[]
 ];
 
 /** The table formats a GGUF file can store an n-gram table in; MXFP8 is the lossless copy of the checkpoint's own. */
-export type NgramTableFormat = 'IQ4_NL' | 'Q5_K' | 'Q6_K' | 'MXFP8';
+export type NgramTableFormat = 'IQ4_NL' | 'Q5_K' | 'Q6_K' | 'Q8_0' | 'MXFP8' | 'BF16';
 
 /**
  * GGUF files whose n-gram table llama.cpp reads from the SSD on any machine (METHODOLOGY §5), keyed on the config's
@@ -96,7 +96,7 @@ export type NgramTableFormat = 'IQ4_NL' | 'Q5_K' | 'Q6_K' | 'MXFP8';
  * llama.cpp memory-maps the file and, with `--lazy-mode on`, reads the few rows each word needs from the SSD
  * (V4.1 in mainline since 25 Oct 2026, PR #31086; Unsloth's guide). An MXFP8 table needs Unsloth's build (PR #30817):
  * mainline reads it as F8_E4M3 and writes wrong output without an error. Sizes read from each file's own tensor table,
- * 16 Nov 2026; a file not listed is counted whole. Mirrored in speed_model.py.
+ * 16 Nov 2026 (the 1214 files' on 22 Dec); a file not listed is counted whole. Mirrored in speed_model.py.
  */
 export const NGRAM_TABLE_FILES: readonly { modelTypePrefix: string; tableParams: number; files: readonly { repo: string; label: string; tableGb: number; format: NgramTableFormat }[] }[] = [
   {
@@ -114,6 +114,19 @@ export const NGRAM_TABLE_FILES: readonly { modelTypePrefix: string; tableParams:
       { repo: 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF', label: 'UD-Q8_K_XL', tableGb: 202.76, format: 'MXFP8' },
       { repo: 'ggml-org/DeepSeek-V4.1-Flash-1017-GGUF', label: 'Q2_K_S', tableGb: 110.6, format: 'IQ4_NL' },
       { repo: 'ggml-org/DeepSeek-V4.1-Flash-1017-GGUF', label: 'Q2_K', tableGb: 110.6, format: 'IQ4_NL' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-IQ1_S', tableGb: 110.6, format: 'IQ4_NL' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-IQ1_M', tableGb: 110.6, format: 'IQ4_NL' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-IQ2_XXS', tableGb: 135.17, format: 'Q5_K' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-Q2_K_XL', tableGb: 135.17, format: 'Q5_K' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-IQ3_XXS', tableGb: 161.28, format: 'Q6_K' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-IQ3_S', tableGb: 161.28, format: 'Q6_K' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-Q3_K_XL', tableGb: 208.9, format: 'Q8_0' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-Q4_K_XL', tableGb: 208.9, format: 'Q8_0' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'UD-Q8_K_XL', tableGb: 202.76, format: 'MXFP8' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'Q8_0', tableGb: 208.9, format: 'Q8_0' },
+      { repo: 'unsloth/DeepSeek-V4.1-Flash-1214-GGUF', label: 'BF16', tableGb: 393.23, format: 'BF16' },
+      { repo: 'ggml-org/DeepSeek-V4.1-Flash-1214-GGUF', label: 'Q2_K_S', tableGb: 110.6, format: 'IQ4_NL' },
+      { repo: 'ggml-org/DeepSeek-V4.1-Flash-1214-GGUF', label: 'Q2_K', tableGb: 110.6, format: 'IQ4_NL' },
     ],
   },
 ];

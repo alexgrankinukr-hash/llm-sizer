@@ -155,7 +155,7 @@
    "repo": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150720,
@@ -168,7 +168,7 @@
    "repo": "bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/ukisai_Swift-Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150720,
@@ -411,6 +411,6 @@
   "last_checked": "2026-12-13T17:22:34.035057+00:00",
   "last_changed": "2026-12-13T17:22:34.035057+00:00"
  },
- "generated_at": "2026-12-20T09:14:09+00:00",
- "sha": "4418260af2e14750"
+ "generated_at": "2026-12-22T10:00:30+00:00",
+ "sha": "a6b605e23a60829b"
 }

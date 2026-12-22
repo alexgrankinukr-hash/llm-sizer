@@ -22,6 +22,7 @@ KNOWN_MODEL_TYPES = frozenset({
     "seed_oss", "lfm2", "lfm2_moe", "ernie4_5", "ernie4_5_moe", "dots1", "baichuan", "stablelm", "starcoder2",
     "bloom", "gptj", "gpt_neox", "gpt2", "opt", "mimo", "step3", "step3_text", "apertus", "bailing_moe",
     "inkling2", "inkling2_text", "inkling2_loop", "inkling2_loop_text", "nemotron_h_omni", "kimi_k31",
+    "muse_glimmer", "muse_glimmer_text", "mistral_large5",
 })
 
 FULL_TYPES = {"full_attention", "deepseek_sparse_attention", "attention", "global_attention"}
@@ -305,7 +306,7 @@ def classify(raw_cfg: dict[str, Any]) -> Arch:
             notes.append("expert size taken from intermediate_size")
         dense_first = int(_first(cfg, "first_k_dense_replace", default=0) or 0)
         moe_layers = int(layers) - dense_first
-        mlp_types = cfg.get("mlp_layer_types")
+        mlp_types = cfg.get("mlp_layer_types") or cfg.get("ffn_layer_types")   # the second is Mistral 5's name for the same list
         freq = cfg.get("moe_layer_freq")
         if isinstance(mlp_types, list) and mlp_types:
             moe_layers = sum(1 for t in mlp_types if "moe" in str(t) or "sparse" in str(t))

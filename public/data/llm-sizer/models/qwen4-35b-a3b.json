@@ -268,7 +268,7 @@
    "repo": "bartowski/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150176,
@@ -281,7 +281,7 @@
    "repo": "bartowski/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150176,
@@ -437,7 +437,7 @@
    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q4_K",
+   "label": "Q4_K_M",
    "bits": 4.63,
    "size_gb": 32.9,
    "size_bytes": 32897838496,
@@ -450,7 +450,7 @@
    "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "Q4_K",
    "bits": 4.63,
    "size_gb": 32.9,
    "size_bytes": 32897838496,
@@ -953,9 +953,9 @@
  },
  "timestamps": {
   "first_seen": "2026-12-05T11:44:11.023517+00:00",
-  "last_checked": "2026-12-22T16:42:11.578559+00:00",
+  "last_checked": "2026-12-24T10:03:16.537204+00:00",
   "last_changed": "2026-12-05T11:44:11.023517+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "cf9aff82fcf67b42"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "18f510f7aa6aedb6"
 }

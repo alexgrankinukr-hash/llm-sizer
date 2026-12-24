@@ -150,7 +150,7 @@
    "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "IQ3_XS",
+   "label": "Q3_K_S",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150560,
@@ -163,7 +163,7 @@
    "repo": "bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/bottlecapai_ThinkingCap-Qwen4-35B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q3_K_S",
+   "label": "IQ3_XS",
    "bits": 4.03,
    "size_gb": 28.62,
    "size_bytes": 28618150560,
@@ -406,6 +406,6 @@
   "last_checked": "2026-12-16T14:10:33.022823+00:00",
   "last_changed": "2026-12-16T14:10:33.022823+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "a85ae2b07e287793"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "d4fea64c8a51a6e4"
 }

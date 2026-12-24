@@ -1,0 +1,165 @@
+{
+ "schema": "llm-sizer/models v1",
+ "id": "zonos3-small",
+ "name": "ZONOS3-Small",
+ "provider": "Zyphra",
+ "hf_repo": "Zyphra/ZONOS3-Small",
+ "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+ "variant": "instruct",
+ "released": "2026-12-17",
+ "params_total": 61486914496,
+ "params_active": 8622199089,
+ "params_active_source": "estimated",
+ "context_max": 16384,
+ "native_bits": 16.0,
+ "license": {
+  "name": "apache-2.0",
+  "url": null,
+  "commercial": true,
+  "note": null
+ },
+ "tags": [
+  "zonos3",
+  "safetensors",
+  "gguf",
+  "zonos3_small",
+  "text-to-audio",
+  "transformers",
+  "multimodal",
+  "omni",
+  "audio",
+  "speech",
+  "text-to-speech",
+  "tts",
+  "voice-cloning",
+  "voice-design",
+  "automatic-speech-recognition",
+  "asr",
+  "speech-translation",
+  "audio-captioning",
+  "audio-qa",
+  "sound-generation",
+  "music-generation",
+  "multilingual",
+  "moe",
+  "zonos",
+  "zyphra",
+  "any-to-any",
+  "af",
+  "am",
+  "ar",
+  "as"
+ ],
+ "featured": false,
+ "tier": null,
+ "rank": null,
+ "gated": "false",
+ "status": "active",
+ "superseded_by": null,
+ "notes": [
+  "architecture read from config, but the model family is unfamiliar — treat cache math as approximate"
+ ],
+ "four_bit_native": false,
+ "architecture": {
+  "model_type": "zonos3_small",
+  "attention": "gqa",
+  "layers": 48,
+  "kv_layers": 12,
+  "sliding_layers": 0,
+  "linear_layers": 36,
+  "kv_heads": 4,
+  "head_dim": 128,
+  "k_eq_v": false,
+  "kv_lora_rank": null,
+  "rope_dim": null,
+  "window_size": null,
+  "full_bytes_per_token_8bit": 12288,
+  "sliding_bytes_per_token_8bit": 0,
+  "linear_state_bytes": 28311552,
+  "hidden_size": 2560,
+  "experts_total": 256,
+  "experts_active": 8,
+  "experts_shared": 0,
+  "moe_intermediate": 2560,
+  "moe_layers": 47,
+  "accel_mtp": false,
+  "accel_dflash_repo": "wilsonzheng0327/ZONOS3-Small-dflash2",
+  "accel_dspark_repo": null,
+  "conventional_assumed": true,
+  "source": "config",
+  "config_sha": "84cbfbec9dbc267b",
+  "notes": [],
+  "kv_cache_gb_at_128k_8bit": 1.64
+ },
+ "quants": [
+  {
+   "repo": "mlx-community/ZONOS3-Small-nvfp4",
+   "url": "https://huggingface.co/mlx-community/ZONOS3-Small-nvfp4",
+   "format": "mlx",
+   "label": "MLX-NVFP4",
+   "bits": 5.26,
+   "size_gb": 40.41,
+   "size_bytes": 40410673768,
+   "quantizer": "mlx-community",
+   "file_count": 9,
+   "qat": false,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "repo": "mlx-community/ZONOS3-Small-8bit",
+   "url": "https://huggingface.co/mlx-community/ZONOS3-Small-8bit",
+   "format": "mlx",
+   "label": "MLX-8bit",
+   "bits": 9.11,
+   "size_gb": 69.98,
+   "size_bytes": 69980421272,
+   "quantizer": "mlx-community",
+   "file_count": 14,
+   "qat": false,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "repo": "Zyphra/ZONOS3-Small",
+   "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+   "format": "safetensors",
+   "label": "BF16",
+   "bits": 49.88,
+   "size_gb": 383.38,
+   "size_bytes": 383375848830,
+   "quantizer": "official",
+   "file_count": 108,
+   "qat": false,
+   "first_seen": "2026-12-24"
+  }
+ ],
+ "reference": {
+  "q4": {
+   "repo": "mlx-community/ZONOS3-Small-nvfp4",
+   "label": "MLX-NVFP4"
+  },
+  "q8": {
+   "repo": "mlx-community/ZONOS3-Small-8bit",
+   "label": "MLX-8bit"
+  },
+  "mlx4": {
+   "repo": "mlx-community/ZONOS3-Small-nvfp4",
+   "label": "MLX-NVFP4"
+  },
+  "native": {
+   "repo": "Zyphra/ZONOS3-Small",
+   "label": "BF16"
+  }
+ },
+ "special_builds": [],
+ "drafts": {
+  "dflash": "wilsonzheng0327/ZONOS3-Small-dflash2",
+  "dspark": null
+ },
+ "timestamps": {
+  "first_seen": "2026-12-24T10:03:45.366356+00:00",
+  "last_checked": "2026-12-24T10:03:45.366356+00:00",
+  "last_changed": "2026-12-24T10:03:45.366356+00:00"
+ },
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "7024e794eccd0b75"
+}

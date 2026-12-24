@@ -578,7 +578,7 @@
    "repo": "bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q6_K",
+   "label": "Q6_K_L",
    "bits": 8.47,
    "size_gb": 33.43,
    "size_bytes": 33433338080,
@@ -591,7 +591,7 @@
    "repo": "bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
    "url": "https://huggingface.co/bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
    "format": "gguf",
-   "label": "Q6_K_L",
+   "label": "Q6_K",
    "bits": 8.47,
    "size_gb": 33.43,
    "size_bytes": 33433338080,
@@ -769,9 +769,9 @@
  },
  "timestamps": {
   "first_seen": "2026-09-03T07:56:40.171977+00:00",
-  "last_checked": "2026-12-22T16:42:54.713262+00:00",
+  "last_checked": "2026-12-24T10:03:55.471356+00:00",
   "last_changed": "2026-09-03T07:56:40.171977+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "36084abe1604635f"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "6523a35a7295f2a9"
 }

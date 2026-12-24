@@ -123,19 +123,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
-   "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
-   "format": "gguf",
-   "label": "IQ2_XXS",
-   "bits": 2.35,
-   "size_gb": 22.02,
-   "size_bytes": 22018326464,
-   "quantizer": "lmstudio-community",
-   "file_count": 1,
-   "qat": false,
-   "first_seen": "2026-11-29"
-  },
-  {
    "repo": "unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
    "url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
    "format": "gguf",
@@ -144,6 +131,19 @@
    "size_gb": 22.02,
    "size_bytes": 22018326464,
    "quantizer": "unsloth",
+   "file_count": 1,
+   "qat": false,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+   "url": "https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-GGUF",
+   "format": "gguf",
+   "label": "IQ2_XXS",
+   "bits": 2.35,
+   "size_gb": 22.02,
+   "size_bytes": 22018326464,
+   "quantizer": "lmstudio-community",
    "file_count": 1,
    "qat": false,
    "first_seen": "2026-11-29"
@@ -301,9 +301,9 @@
  },
  "timestamps": {
   "first_seen": "2026-11-29T22:00:23.578006+00:00",
-  "last_checked": "2026-12-22T16:43:05.433853+00:00",
+  "last_checked": "2026-12-24T10:03:57.233107+00:00",
   "last_changed": "2026-11-29T22:00:23.578006+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "a7efad4ba3057140"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "15d9925e6ef20358"
 }

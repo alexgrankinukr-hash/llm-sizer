@@ -213,7 +213,7 @@
    "repo": "bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF",
    "url": "https://huggingface.co/bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF",
    "format": "gguf",
-   "label": "Q3_K_L",
+   "label": "IQ3_M",
    "bits": 4.63,
    "size_gb": 15.26,
    "size_bytes": 15260710304,
@@ -226,7 +226,7 @@
    "repo": "bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF",
    "url": "https://huggingface.co/bartowski/nokeepai_Inkling-2-Mini-Unbound-GGUF",
    "format": "gguf",
-   "label": "IQ3_M",
+   "label": "Q3_K_L",
    "bits": 4.63,
    "size_gb": 15.26,
    "size_bytes": 15260710304,
@@ -430,6 +430,6 @@
   "last_checked": "2026-11-24T13:30:46.129810+00:00",
   "last_changed": "2026-11-24T13:30:46.129810+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "69273495c8fde2cb"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "02f9312a813ca899"
 }

@@ -279,7 +279,7 @@
    "repo": "bartowski/Nex-N2.6-GGUF",
    "url": "https://huggingface.co/bartowski/Nex-N2.6-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.0,
    "size_gb": 200.83,
    "size_bytes": 200828233056,
@@ -292,7 +292,7 @@
    "repo": "bartowski/Nex-N2.6-GGUF",
    "url": "https://huggingface.co/bartowski/Nex-N2.6-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.0,
    "size_gb": 200.83,
    "size_bytes": 200828233056,
@@ -418,6 +418,6 @@
   "last_checked": "2026-11-17T11:40:33.084711+00:00",
   "last_changed": "2026-11-17T11:40:33.084711+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "99cf2c70d9992544"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "31730232a052658d"
 }

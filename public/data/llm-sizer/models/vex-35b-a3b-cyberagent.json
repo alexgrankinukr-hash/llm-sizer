@@ -284,7 +284,7 @@
    "repo": "bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
    "url": "https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
    "format": "gguf",
-   "label": "Q4_K_M",
+   "label": "IQ4_NL",
    "bits": 5.09,
    "size_gb": 22.32,
    "size_bytes": 22318513984,
@@ -297,7 +297,7 @@
    "repo": "bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
    "url": "https://huggingface.co/bartowski/j4n4_Vex-35B-A3B-CyberAgent-GGUF",
    "format": "gguf",
-   "label": "IQ4_NL",
+   "label": "Q4_K_M",
    "bits": 5.09,
    "size_gb": 22.32,
    "size_bytes": 22318513984,
@@ -449,6 +449,6 @@
   "last_checked": "2026-12-05T11:44:22.000772+00:00",
   "last_changed": "2026-12-05T11:44:22.000772+00:00"
  },
- "generated_at": "2026-12-22T16:43:10+00:00",
- "sha": "da2085d606ba2190"
+ "generated_at": "2026-12-24T10:04:00+00:00",
+ "sha": "0278248ebefbc78b"
 }
